@@ -1,0 +1,24 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {JSDOM}=require(process.env.BOOKBRIDGE_TEST_MODULES||'jsdom');
+const tick=()=>new Promise(r=>setTimeout(r,35));
+test('EPUB annotations use frame coordinates; optimistic paint rolls back on failure and releases handlers',async()=>{
+ const dom=new JSDOM('<div id="viewerContainer"><div id="viewer"></div><iframe></iframe></div>',{pretendToBeVisual:true,runScripts:'outside-only'}),w=dom.window,d=w.document,frame=d.querySelector('iframe'),doc=frame.contentDocument;
+ doc.body.textContent='Hello reader';frame.getBoundingClientRect=()=>({left:50,top:100});
+ doc.defaultView.Range.prototype.getClientRects=()=>[{left:20,top:30,width:100,height:20}];d.querySelector('#viewerContainer').getBoundingClientRect=()=>({left:0,top:0,width:400,height:800});
+ let marks=[],release,activations=0,errors=[];
+ const fake=async(path,opts)=>opts?.body?new Promise(r=>release=r):{ok:true,json:async()=>({marks})};
+ w.fetch=fake;w.eval(require('node:fs').readFileSync(require('node:path').join(__dirname,'../static/app.js'),'utf8'));
+ Object.assign(global,{document:d,window:w,CustomEvent:w.CustomEvent,MutationObserver:w.MutationObserver,ResizeObserver:class{observe(){}disconnect(){}},requestAnimationFrame:w.requestAnimationFrame.bind(w),fetch:fake});
+ const {createAnnotations}=await import('../static/reader/annotations.mjs');
+ const controller=createAnnotations({id:'a'.repeat(32),options:{colors:[{id:'yellow',value:'#ffff00'}],activation:JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../config.json'),'utf8')).ui.reader.gestures},labels:{error:'Failed'},onError:e=>errors.push(e),onActivate:(mark,detail)=>{activations++;assert.equal(detail.frame,frame);assert.equal(mark.anchor.quote,'Hello');}});
+ const anchor={scope:'epub:0',start:0,end:5,quote:'Hello'};controller.register({scope:anchor.scope,root:doc.body,frame});await tick();
+ let saving=controller.save(anchor,'yellow');await tick();assert.equal(d.querySelector('.annotation-layer').children.length,1,'paint before network response');
+ release({ok:false,json:async()=>({error:'Network failed'})});assert.equal(await saving,false);await tick();assert.equal(d.querySelector('.annotation-layer').children.length,0);assert.deepEqual(errors,['Network failed']);
+ saving=controller.save(anchor,'yellow');release({ok:true,json:async()=>({marks:[{id:'mark',anchor,color:'yellow'}]})});await saving;await tick();
+ const event=(type,x=25,y=35)=>doc.body.dispatchEvent(new w.MouseEvent(type,{bubbles:true,button:0,clientX:x,clientY:y}));
+ event('pointerdown');event('pointerup');assert.equal(activations,1);
+ const r=doc.createRange();r.selectNodeContents(doc.body);doc.getSelection().addRange(r);event('pointerdown');event('pointerup');assert.equal(activations,1,'selection preserved');doc.getSelection().removeAllRanges();
+ event('pointerdown');event('pointerup',80);assert.equal(activations,1,'drag ignored');
+ controller.destroy();event('pointerdown');event('pointerup');assert.equal(activations,1,'handlers disposed');
+ dom.window.close();for(const k of ['document','window','CustomEvent','MutationObserver','ResizeObserver','requestAnimationFrame','fetch'])delete global[k];
+});

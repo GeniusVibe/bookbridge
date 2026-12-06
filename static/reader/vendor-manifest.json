@@ -1,0 +1,20 @@
+[
+  {
+    "name": "epubjs",
+    "version": "0.3.93",
+    "source": "https://registry.npmjs.org/epubjs/-/epubjs-0.3.93.tgz",
+    "integrity": "sha512-c06pNSdBxcXv3dZSbXAVLE1/pmleRhOT6mXNZo6INKmvuKpYB65MwU/lO7830czCtjIiK9i+KR+3S+p0wtljrw==",
+    "bundle": "static/reader/epubjs/dist/epub.min.js",
+    "sha256": "06eae15745107b4aa508c95538275251f69bfb9f1175621fc458d9f42ed082d4",
+    "license": "static/reader/epubjs/license"
+  },
+  {
+    "name": "jszip",
+    "version": "3.10.2",
+    "source": "https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz",
+    "integrity": "sha512-3l+rb15IOWtUhU0H5MFqES/T6Kh7abYwjosBey/vD6hDt8zoEffkSC5Ws5SGtgVw3gBx2NEbhTeSW1+kWkpyTQ==",
+    "bundle": "static/reader/jszip/dist/jszip.min.js",
+    "sha256": "7f839b2d4688b845c105ebf5d2f9803075f91ea0fe72bdaac176c3a04dd3d2c1",
+    "license": "static/reader/jszip/LICENSE.markdown"
+  }
+]

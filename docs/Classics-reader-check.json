@@ -1,0 +1,225 @@
+{
+  "source_parse": [
+    {
+      "file": "alice.en.epub",
+      "blocks": 875,
+      "images": 1,
+      "seconds": 0.054
+    },
+    {
+      "file": "alice.en.txt",
+      "blocks": 877,
+      "images": 0,
+      "seconds": 0.015
+    },
+    {
+      "file": "war-and-peace.en.epub",
+      "blocks": 12165,
+      "images": 1,
+      "seconds": 0.851
+    },
+    {
+      "file": "captains-daughter.ru.fb2",
+      "blocks": 815,
+      "images": 1,
+      "seconds": 0.059
+    },
+    {
+      "file": "captains-daughter.ru.epub",
+      "blocks": 217,
+      "images": 1,
+      "seconds": 0.052
+    },
+    {
+      "file": "alice-illustrated.en.epub",
+      "blocks": 953,
+      "images": 38
+    }
+  ],
+  "visual_browser_verified": false,
+  "full_reader_goal_complete": false,
+  "actual_pdfjs": {
+    "actual_pdfjs_version": "6.4.299",
+    "pages": 79,
+    "sampled_pages": [
+      {
+        "page": 1,
+        "characters": 1116,
+        "images": 0
+      },
+      {
+        "page": 40,
+        "characters": 2026,
+        "images": 0
+      },
+      {
+        "page": 79,
+        "characters": 0,
+        "images": 1
+      }
+    ],
+    "visual_browser_verified": false
+  },
+  "library_imports": [
+    {
+      "file": "alice.en.epub",
+      "id": "fb72930b74534adb9f5acaa065c17ae0",
+      "format": "epub"
+    },
+    {
+      "file": "alice.en.txt",
+      "id": "29575bf93195443497e6843e50ab4d10",
+      "format": "txt"
+    },
+    {
+      "file": "war-and-peace.en.epub",
+      "id": "7506796dd26944d583b8a450fbdd9e42",
+      "format": "epub"
+    },
+    {
+      "file": "captains-daughter.ru.fb2",
+      "id": "7a5f219932fb4cab9b56d4b5a3d88d5c",
+      "format": "fb2"
+    },
+    {
+      "file": "captains-daughter.ru.epub",
+      "id": "02f0a43251504c189fc4ecef2c9a4564",
+      "format": "epub"
+    },
+    {
+      "file": "alice-illustrated.en.epub",
+      "id": "5a1577b9d75044849992cb40ed6edce5",
+      "format": "epub"
+    },
+    {
+      "file": "alice.en.converted.pdf",
+      "id": "358f0061fe184876a7263b4d750ef2dd",
+      "format": "pdf"
+    },
+    {
+      "file": "captains-daughter.ru.converted.docx",
+      "id": "09b1c728c8694349a38f216419f51021",
+      "format": "docx"
+    }
+  ],
+  "detected_reading_defects": [
+    {
+      "format": "djvu",
+      "case": "image-only 79-page classic conversion",
+      "result": "Existing text-layer requirement rejects reading before OCR; not yet fixed."
+    }
+  ],
+  "actual_classics_translation": [
+    {
+      "file": "alice.en.epub",
+      "source": "en",
+      "target": "ru",
+      "input": "Alice was beginning to get very tired of sitting by her sister on the bank, and\nof having nothing to do: once or twice she had peeped into the book her sister\nwas reading, but it had no pictures or conversations in it, “and what is the\nuse of a book,” thought Alice “without pictures or conversations?”.",
+      "result": {
+        "translation": "Алиса начала уставать от того, что сидела рядом со своей сестрой на берегу. Нечего делать: раз или два она заглядывала в книгу своей сестре читала, но в ней не было ни фотографий, ни разговоров, и что это такое. «Использование книги, — подумала Алиса, — без картинок или разговоров?»",
+        "seconds": 1.7,
+        "characters_per_second": 177.79,
+        "provider": "offline",
+        "model": "",
+        "warnings": [],
+        "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+      },
+      "seconds": 1.709
+    },
+    {
+      "file": "captains-daughter.ru.fb2",
+      "source": "ru",
+      "target": "en",
+      "input": "Отец мой, Андрей Петрович Гринев, в молодости своей служил при графе Минихе[3] и вышел в отставку премьер-майором[4] в 17… году.",
+      "result": {
+        "translation": "My father, Andrei Petrovich Grinev, served under Count Minikh in his youth[3] and retired as Prime Minister Major[4] in 17...",
+        "seconds": 1.34,
+        "characters_per_second": 95.32,
+        "provider": "offline",
+        "model": "",
+        "warnings": [],
+        "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+      },
+      "seconds": 1.348
+    }
+  ],
+  "pdf_modes_live_api": {
+    "modes_saved_and_restored": [
+      "pages",
+      "vertical",
+      "horizontal"
+    ],
+    "pages_first_middle_last": [
+      {
+        "page": 1,
+        "png_size": [
+          674,
+          872
+        ],
+        "bytes": 60234
+      },
+      {
+        "page": 40,
+        "png_size": [
+          674,
+          872
+        ],
+        "bytes": 92835
+      },
+      {
+        "page": 79,
+        "png_size": [
+          674,
+          872
+        ],
+        "bytes": 682560
+      }
+    ],
+    "position_saved_and_restored": true,
+    "original_unchanged": true,
+    "browser_visual_verified": false
+  },
+  "quality_findings": [
+    {
+      "direction": "ru-en",
+      "source": "премьер-майор",
+      "output": "Prime Minister Major",
+      "assessment": "Military rank mistranslated; offline translation is functional but literary quality is not accepted."
+    },
+    {
+      "direction": "en-ru",
+      "source": "pictures (illustrations in Alice)",
+      "output": "фотографии",
+      "assessment": "Contextual word choice is inaccurate for this edition."
+    }
+  ],
+  "scan_fix_local_probe": {
+    "format": "djvu",
+    "pages": 79,
+    "images": 79,
+    "translation_available": false,
+    "reading_extract_passed": true,
+    "live_api_pending": false
+  },
+  "scan_live_api": {
+    "pages": 79,
+    "sample_pages": [
+      1,
+      40,
+      79
+    ],
+    "source_png_passed": true,
+    "full_bilingual_rejected_without_text": true,
+    "convert_job": "5c507f611f70457f89201f134e08d7b2",
+    "converted_pdf_pages": 79,
+    "download_reopened": true,
+    "original_unchanged": true,
+    "library_total": 13,
+    "independent_review": {
+      "vendor": "Qwen",
+      "model": "qwen/qwen3.8-max",
+      "verdict": "APPROVED"
+    },
+    "browser_visual_verified": false
+  }
+}

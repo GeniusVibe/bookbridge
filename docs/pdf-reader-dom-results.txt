@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: reader DOM controller
+    # Subtest: restores page 3, pages mode + page-fit, wide spread, no transient post
+    ok 1 - restores page 3, pages mode + page-fit, wide spread, no transient post
+      ---
+      duration_ms: 177.378005
+      ...
+    # Subtest: mode change POSTs exact body, disabled while pending, re-enabled after
+    ok 2 - mode change POSTs exact body, disabled while pending, re-enabled after
+      ---
+      duration_ms: 50.184808
+      ...
+    # Subtest: failed save rolls back to saved pair and shows message
+    ok 3 - failed save rolls back to saved pair and shows message
+      ---
+      duration_ms: 34.942798
+      ...
+    # Subtest: resize preserves page; narrow viewport applies single spread
+    ok 4 - resize preserves page; narrow viewport applies single spread
+      ---
+      duration_ms: 28.601026
+      ...
+    # Subtest: keyboard: input/meta ignored natively, arrows turn, End clamps + posts
+    ok 5 - keyboard: input/meta ignored natively, arrows turn, End clamps + posts
+      ---
+      duration_ms: 33.916627
+      ...
+    # Subtest: touch: horizontal swipe turns, vertical/diagonal/selection/multitouch/cancel ignored
+    ok 6 - touch: horizontal swipe turns, vertical/diagonal/selection/multitouch/cancel ignored
+      ---
+      duration_ms: 25.215695
+      ...
+    # Subtest: theme only from same origin parent; find dispatches typed query
+    ok 7 - theme only from same origin parent; find dispatches typed query
+      ---
+      duration_ms: 28.952712
+      ...
+    # Subtest: TOC: empty label; dest button uses linkService, literal title, closes panel; options dialog
+    ok 8 - TOC: empty label; dest button uses linkService, literal title, closes panel; options dialog
+      ---
+      duration_ms: 78.292331
+      ...
+pdf_reader_dom: PASS 9/9
+    # Subtest: page jump invalid restores; fullscreen disabled; GET prefs error blocks load
+    ok 9 - page jump invalid restores; fullscreen disabled; GET prefs error blocks load
+      ---
+      duration_ms: 59.249514
+      ...
+    1..9
+ok 1 - reader DOM controller
+  ---
+  duration_ms: 521.227399
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 531.404922

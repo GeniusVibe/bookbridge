@@ -1,0 +1,273 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+test_all_books_view_contains_book_context (test_annotations.AnnotationTests.test_all_books_view_contains_book_context) ... ok
+test_anchor_validation_and_emoji_offsets (test_annotations.AnnotationTests.test_anchor_validation_and_emoji_offsets) ... ok
+test_config_rejects_invalid_palette_and_gestures (test_annotations.AnnotationTests.test_config_rejects_invalid_palette_and_gestures) ... ok
+test_invalid_colors_notes_and_disabled_plugin (test_annotations.AnnotationTests.test_invalid_colors_notes_and_disabled_plugin) ... ok
+test_persistence_update_delete_and_ownership (test_annotations.AnnotationTests.test_persistence_update_delete_and_ownership) ... ok
+test_docx_oversized_member_raises_before_open (test_archive_preflight.ExtractPreflightTests.test_docx_oversized_member_raises_before_open) ... ok
+test_entry_name_accepts_valid_and_rejects_traversal_symlink (test_archive_preflight.ExtractPreflightTests.test_entry_name_accepts_valid_and_rejects_traversal_symlink) ... ok
+test_epub_oversized_member_raises_before_open (test_archive_preflight.ExtractPreflightTests.test_epub_oversized_member_raises_before_open) ... ok
+test_read_member_enforces_cap_plus_one (test_archive_preflight.ExtractPreflightTests.test_read_member_enforces_cap_plus_one) ... ok
+test_source_hash_unchanged_after_extract_failure (test_archive_preflight.ExtractPreflightTests.test_source_hash_unchanged_after_extract_failure) ... ok
+test_source_size_cap_rejects_before_constructor (test_archive_preflight.ExtractPreflightTests.test_source_size_cap_rejects_before_constructor) ... ok
+test_access_token_refresh_failures_leave_old_account_intact (test_auth.AuthTests.test_access_token_refresh_failures_leave_old_account_intact) ... ok
+test_access_token_refresh_rotates_and_preserves_omitted_refresh_token (test_auth.AuthTests.test_access_token_refresh_rotates_and_preserves_omitted_refresh_token) ... ok
+test_begin_first_dynamic_login_pkce_redirect_and_fresh_state (test_auth.AuthTests.test_begin_first_dynamic_login_pkce_redirect_and_fresh_state) ... ok
+test_begin_retry_client_retained_after_exchange_error_and_reused (test_auth.AuthTests.test_begin_retry_client_retained_after_exchange_error_and_reused) ... chatgpt auth stage=code_exchange exception=RemoteError http=400
+ok
+test_begin_reuses_failed_retry_client_until_fresh (test_auth.AuthTests.test_begin_reuses_failed_retry_client_until_fresh) ... ok
+test_callback_client_mismatch_rejected (test_auth.AuthTests.test_callback_client_mismatch_rejected) ... chatgpt auth stage=verification exception=- http=0
+ok
+test_callback_malformed_or_nonfinite_expiry_or_invalid_scope_rejected_without_overwrite (test_auth.AuthTests.test_callback_malformed_or_nonfinite_expiry_or_invalid_scope_rejected_without_overwrite) ... chatgpt auth stage=code_exchange exception=- http=0
+chatgpt auth stage=code_exchange exception=- http=0
+chatgpt auth stage=code_exchange exception=- http=0
+ok
+test_callback_missing_nonce_or_invalid_signature_rejected_no_account (test_auth.AuthTests.test_callback_missing_nonce_or_invalid_signature_rejected_no_account) ... chatgpt auth stage=verification exception=MissingRequiredClaimError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=InvalidIssuerError http=0
+chatgpt auth stage=verification exception=InvalidAudienceError http=0
+chatgpt auth stage=verification exception=ExpiredSignatureError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=InvalidSignatureError http=0
+ok
+test_callback_missing_plan_scope_returns_false_and_disables_account (test_auth.AuthTests.test_callback_missing_plan_scope_returns_false_and_disables_account) ... ok
+test_callback_state_replay_after_valid_callback_denied (test_auth.AuthTests.test_callback_state_replay_after_valid_callback_denied) ... chatgpt auth stage=state exception=- http=0
+ok
+test_callback_valid_signature_and_required_claims_stores_account (test_auth.AuthTests.test_callback_valid_signature_and_required_claims_stores_account) ... ok
+test_callback_wrong_or_expired_state_denied_before_network (test_auth.AuthTests.test_callback_wrong_or_expired_state_denied_before_network) ... chatgpt auth stage=state exception=- http=0
+chatgpt auth stage=state exception=- http=0
+ok
+test_seed_expired_account_raises_invalid_grant_and_discards_tokens_locally (test_auth.AuthTests.test_seed_expired_account_raises_invalid_grant_and_discards_tokens_locally) ... chatgpt auth stage=refresh exception=RemoteError http=400
+chatgpt auth stage=refresh exception=RemoteError http=503
+ok
+test_settings_request_catches_httperror_and_masks_secret (test_auth.AuthTests.test_settings_request_catches_httperror_and_masks_secret) ... ok
+test_signout_empty_discovery_removes_active_and_keeps_simulated_other (test_auth.AuthTests.test_signout_empty_discovery_removes_active_and_keeps_simulated_other) ... chatgpt auth stage=revocation exception=KeyError http=0
+ok
+test_status_contains_only_semantic_fields (test_auth.AuthTests.test_status_contains_only_semantic_fields) ... ok
+test_status_http_error_excludes_oauth_values_and_secret_marker (test_auth.AuthTests.test_status_http_error_excludes_oauth_values_and_secret_marker) ... chatgpt auth stage=code_exchange exception=RemoteError http=400
+ok
+test_strict_jwt_algorithm_none_and_hs256_rejected (test_auth.AuthTests.test_strict_jwt_algorithm_none_and_hs256_rejected) ... chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+ok
+test_future_iat_nbf_beyond_skew_rejected (test_auth_clock.ClockTests.test_future_iat_nbf_beyond_skew_rejected) ... chatgpt auth stage=verification exception=ImmatureSignatureError http=0
+ok
+test_future_iat_nbf_within_skew_accepted (test_auth_clock.ClockTests.test_future_iat_nbf_within_skew_accepted) ... ok
+test_immature_message_advises_clock (test_auth_clock.ClockTests.test_immature_message_advises_clock) ... chatgpt auth stage=verification exception=ImmatureSignatureError http=0
+ok
+test_invalid_skew_values_rejected_without_account (test_auth_clock.ClockTests.test_invalid_skew_values_rejected_without_account) ... chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+chatgpt auth stage=verification exception=AuthError http=0
+ok
+test_recently_expired_beyond_skew_rejected (test_auth_clock.ClockTests.test_recently_expired_beyond_skew_rejected) ... chatgpt auth stage=verification exception=ExpiredSignatureError http=0
+ok
+test_zero_skew_rejects_any_future_iat (test_auth_clock.ClockTests.test_zero_skew_rejects_any_future_iat) ... chatgpt auth stage=verification exception=ImmatureSignatureError http=0
+ok
+test_bookmarks_do_not_touch_last_reading_position (test_bookmarks.BookmarkTests.test_bookmarks_do_not_touch_last_reading_position) ... ok
+test_concurrent_saves_of_same_location_leave_one_row (test_bookmarks.BookmarkTests.test_concurrent_saves_of_same_location_leave_one_row) ... ok
+test_cross_book_deletion_is_rejected_and_preserves_both (test_bookmarks.BookmarkTests.test_cross_book_deletion_is_rejected_and_preserves_both) ... ok
+test_duplicate_location_keeps_id_and_created (test_bookmarks.BookmarkTests.test_duplicate_location_keeps_id_and_created) ... ok
+test_duplicate_pdf_page_keeps_id_and_created (test_bookmarks.BookmarkTests.test_duplicate_pdf_page_keeps_id_and_created) ... ok
+test_invalid_removals_are_rejected_without_state_change (test_bookmarks.BookmarkTests.test_invalid_removals_are_rejected_without_state_change) ... ok
+test_invalid_save_bodies_are_rejected_without_state_change (test_bookmarks.BookmarkTests.test_invalid_save_bodies_are_rejected_without_state_change) ... ok
+test_label_limit_follows_configuration (test_bookmarks.BookmarkTests.test_label_limit_follows_configuration) ... ok
+test_list_marks_rejects_unknown_book (test_bookmarks.BookmarkTests.test_list_marks_rejects_unknown_book) ... ok
+test_location_types_are_not_interchangeable_across_formats (test_bookmarks.BookmarkTests.test_location_types_are_not_interchangeable_across_formats) ... ok
+test_marks_persist_across_reconnect (test_bookmarks.BookmarkTests.test_marks_persist_across_reconnect) ... ok
+test_pdf_page_bounds_and_value_types (test_bookmarks.BookmarkTests.test_pdf_page_bounds_and_value_types) ... ok
+test_save_list_remove_round_trip (test_bookmarks.BookmarkTests.test_save_list_remove_round_trip) ... ok
+test_all_book_formats_round_trip_with_photos (test_core.CoreTests.test_all_book_formats_round_trip_with_photos) ... ok
+test_incomplete_llm_response_rejected (test_core.CoreTests.test_incomplete_llm_response_rejected) ... ok
+test_incomplete_stream_rejected (test_core.CoreTests.test_incomplete_stream_rejected) ... ok
+test_native_docx_keeps_images_styles_and_original (test_core.CoreTests.test_native_docx_keeps_images_styles_and_original) ... ok
+test_oauth_rejects_unknown_state (test_core.CoreTests.test_oauth_rejects_unknown_state) ... chatgpt auth stage=state exception=- http=0
+ok
+test_pdf_full_and_bilingual_preserve_photos (test_core.CoreTests.test_pdf_full_and_bilingual_preserve_photos) ... ok
+test_pdf_translation_color_comes_from_layout_config (test_core.CoreTests.test_pdf_translation_color_comes_from_layout_config) ... ok
+test_source_prompt_injection_is_delimited_as_data (test_core.CoreTests.test_source_prompt_injection_is_delimited_as_data) ... ok
+test_cache_hit_bypasses_render (test_covers.CoverTests.test_cache_hit_bypasses_render) ... ok
+test_cache_symlink_not_read_and_source_unchanged (test_covers.CoverTests.test_cache_symlink_not_read_and_source_unchanged) ... ok
+test_config_dimensions_change_renders_fresh (test_covers.CoverTests.test_config_dimensions_change_renders_fresh) ... ok
+test_epub2_meta_cover_selected_blue (test_covers.CoverTests.test_epub2_meta_cover_selected_blue) ... ok
+test_epub3_properties_cover_selected_blue (test_covers.CoverTests.test_epub3_properties_cover_selected_blue) ... ok
+test_epub_without_cover_marker_is_none (test_covers.CoverTests.test_epub_without_cover_marker_is_none) ... ok
+test_fb2_bad_base64_none_and_no_leak_in_cover_warning (test_covers.CoverTests.test_fb2_bad_base64_none_and_no_leak_in_cover_warning) ... ok
+test_fb2_coverpage_binary_blue (test_covers.CoverTests.test_fb2_coverpage_binary_blue) ... ok
+test_http_library_cover_api_real_server (test_covers.CoverTests.test_http_library_cover_api_real_server) ... ok
+test_malicious_epub_cover_hrefs_return_none (test_covers.CoverTests.test_malicious_epub_cover_hrefs_return_none) ... ok
+test_pdf_first_page_red_and_bounded (test_covers.CoverTests.test_pdf_first_page_red_and_bounded) ... ok
+test_resource_bounds_reject_oversize_and_pixels (test_covers.CoverTests.test_resource_bounds_reject_oversize_and_pixels) ... ok
+test_save_config_rejects_invalid_and_keeps_bytes (test_covers.CoverTests.test_save_config_rejects_invalid_and_keeps_bytes) ... ok
+test_txt_without_cover_is_none (test_covers.CoverTests.test_txt_without_cover_is_none) ... ok
+test_appearance_save_preserves_models_and_other_settings (test_design.DesignTests.test_appearance_save_preserves_models_and_other_settings) ... ok
+test_controls_and_both_screens_share_theme_without_fixed_colors (test_design.DesignTests.test_controls_and_both_screens_share_theme_without_fixed_colors) ... ok
+test_invalid_theme_is_rejected_before_saving (test_design.DesignTests.test_invalid_theme_is_rejected_before_saving) ... ok
+test_light_primary_uses_dark_foreground (test_design.DesignTests.test_light_primary_uses_dark_foreground) ... ok
+test_old_snapshot_gains_new_fields_without_changing_saved_choices (test_design.DesignTests.test_old_snapshot_gains_new_fields_without_changing_saved_choices) ... ok
+test_one_primary_color_drives_controls_states_and_icon (test_design.DesignTests.test_one_primary_color_drives_controls_states_and_icon) ... ok
+test_cleanup_on_decode_failure (test_djvu_fidelity.TestDjvuFidelity.test_cleanup_on_decode_failure) ... ok
+test_geometry_and_native_pixels (test_djvu_fidelity.TestDjvuFidelity.test_geometry_and_native_pixels) ... ok
+test_malformed_dpi_raises (test_djvu_fidelity.TestDjvuFidelity.test_malformed_dpi_raises) ... ok
+test_malformed_page_count_raises (test_djvu_fidelity.TestDjvuFidelity.test_malformed_page_count_raises) ... ok
+test_missing_djvused_raises (test_djvu_fidelity.TestDjvuFidelity.test_missing_djvused_raises) ... ok
+test_pages_not_blank (test_djvu_fidelity.TestDjvuFidelity.test_pages_not_blank) ... ok
+test_zero_page_count_raises (test_djvu_fidelity.TestDjvuFidelity.test_zero_page_count_raises) ... ok
+test_backfill_ready_corrupt_document_and_other_book (test_library.LibraryTests.test_backfill_ready_corrupt_document_and_other_book) ... WARNING:root:Backfill failed for 55555555555555555555555555555555 (JSONDecodeError)
+ok
+test_cyrillic_casefold_and_like_literals (test_library.LibraryTests.test_cyrillic_casefold_and_like_literals) ... ok
+test_duplicate_backfill_keeps_positions_and_order (test_library.LibraryTests.test_duplicate_backfill_keeps_positions_and_order) ... ok
+test_duplicate_bytes_keep_first_book_and_sources (test_library.LibraryTests.test_duplicate_bytes_keep_first_book_and_sources) ... ok
+test_http_library_api_real_server (test_library.LibraryTests.test_http_library_api_real_server) ... WARNING:root:POST failed (ValueError)
+ok
+test_invalid_position_values_and_unknown_ids (test_library.LibraryTests.test_invalid_position_values_and_unknown_ids) ... ok
+test_pdf_pages_and_position_limits (test_library.LibraryTests.test_pdf_pages_and_position_limits) ... ok
+test_symlink_directory_and_original_rejected (test_library.LibraryTests.test_symlink_directory_and_original_rejected) ... ok
+test_text_pages_position_hash_and_persistence (test_library.LibraryTests.test_text_pages_position_hash_and_persistence) ... ok
+test_chat_actual_http_contract (test_models.APIContracts.test_chat_actual_http_contract) ... ok
+test_chatgpt_public_responses_http_contract (test_models.APIContracts.test_chatgpt_public_responses_http_contract) ... ok
+test_opencode_all_tools_disabled_over_http (test_models.APIContracts.test_opencode_all_tools_disabled_over_http) ... ok
+test_12b_does_not_start_on_8gb (test_models.ModelTests.test_12b_does_not_start_on_8gb) ... ok
+test_back_translation_cached_and_no_false_guarantee (test_models.ModelTests.test_back_translation_cached_and_no_false_guarantee) ... ok
+test_checker_failure_keeps_translation_exportable_and_explicit (test_models.ModelTests.test_checker_failure_keeps_translation_exportable_and_explicit) ... WARNING:root:Translation review unavailable (ValueError)
+ok
+test_empty_direct_translation_is_failure (test_models.ModelTests.test_empty_direct_translation_is_failure) ... ok
+test_equivalent_clock_formats_do_not_report_changed_numbers (test_models.ModelTests.test_equivalent_clock_formats_do_not_report_changed_numbers) ... ok
+test_google_raw_endpoint_does_not_reapply_chat_template (test_models.ModelTests.test_google_raw_endpoint_does_not_reapply_chat_template) ... ok
+test_google_uses_translation_template_without_json (test_models.ModelTests.test_google_uses_translation_template_without_json) ... ok
+test_invalid_model_template_does_not_save (test_models.ModelTests.test_invalid_model_template_does_not_save) ... ok
+test_llama_model_discovery_uses_openai_data_not_ollama_metadata (test_models.ModelTests.test_llama_model_discovery_uses_openai_data_not_ollama_metadata) ... ok
+test_managed_endpoint_is_derived_from_runtime_and_not_provider_copy (test_models.ModelTests.test_managed_endpoint_is_derived_from_runtime_and_not_provider_copy) ... ok
+test_model_paths_reject_traversal (test_models.ModelTests.test_model_paths_reject_traversal) ... ok
+test_quality_flags_omissions_and_wrong_language (test_models.ModelTests.test_quality_flags_omissions_and_wrong_language) ... ok
+test_quality_thresholds_are_configuration_driven (test_models.ModelTests.test_quality_thresholds_are_configuration_driven) ... ok
+test_runtime_api_key_not_exposed_in_snapshot (test_models.ModelTests.test_runtime_api_key_not_exposed_in_snapshot) ... ok
+test_unicode_chunking_is_lossless_and_bounded (test_models.ModelTests.test_unicode_chunking_is_lossless_and_bounded) ... ok
+test_devnull_descendant_cleanup (test_plugins.PluginTests.test_devnull_descendant_cleanup) ... ok
+test_disabled_plugin_is_never_loaded_or_executed (test_plugins.PluginTests.test_disabled_plugin_is_never_loaded_or_executed) ... ok
+test_duplicate_entry_points_are_not_loaded (test_plugins.PluginTests.test_duplicate_entry_points_are_not_loaded) ... ok
+test_empty_dict_rejected (test_plugins.PluginTests.test_empty_dict_rejected) ... WARNING:root:Plugin failed (id=test, type=ValueError)
+ok
+test_env_and_input_no_leak (test_plugins.PluginTests.test_env_and_input_no_leak) ... ok
+test_exact_65536_bytes_accepted (test_plugins.PluginTests.test_exact_65536_bytes_accepted) ... ok
+test_infinite_output_bounded_promptly (test_plugins.PluginTests.test_infinite_output_bounded_promptly) ... WARNING:root:Plugin failed (id=test, type=ValueError)
+ok
+test_invalid_utf8_safe_error (test_plugins.PluginTests.test_invalid_utf8_safe_error) ... ok
+test_malformed_json_safe_error (test_plugins.PluginTests.test_malformed_json_safe_error) ... ok
+test_nonzero_exit_rejected (test_plugins.PluginTests.test_nonzero_exit_rejected) ... WARNING:root:Plugin failed (id=test, type=ValueError)
+ok
+test_over_65536_bytes_rejected (test_plugins.PluginTests.test_over_65536_bytes_rejected) ... WARNING:root:Plugin failed (id=test, type=ValueError)
+ok
+test_real_hyphenation_plugin (test_plugins.PluginTests.test_real_hyphenation_plugin) ... ok
+test_real_language_plugin_via_installed_entry_point (test_plugins.PluginTests.test_real_language_plugin_via_installed_entry_point) ... ok
+test_stderr_flooding_no_deadlock (test_plugins.PluginTests.test_stderr_flooding_no_deadlock) ... ok
+test_timeout_kills_descendant_and_releases_lock (test_plugins.PluginTests.test_timeout_kills_descendant_and_releases_lock) ... WARNING:root:Plugin timed out (id=test)
+ok
+test_untrusted_native_plugin_cannot_be_enabled (test_plugins.PluginTests.test_untrusted_native_plugin_cannot_be_enabled) ... ok
+test_utf8_multibyte_overflow_rejected (test_plugins.PluginTests.test_utf8_multibyte_overflow_rejected) ... WARNING:root:Plugin failed (id=test, type=ValueError)
+ok
+test_valid_json (test_plugins.PluginTests.test_valid_json) ... ok
+test_version_mismatch_is_rejected (test_plugins.PluginTests.test_version_mismatch_is_rejected) ... ok
+test_configured_page_size_splits_document (test_preview.PreviewTests.test_configured_page_size_splits_document) ... ok
+test_empty_document_has_no_second_page (test_preview.PreviewTests.test_empty_document_has_no_second_page) ... ok
+test_invalid_page_size_rejected (test_preview.PreviewTests.test_invalid_page_size_rejected) ... ok
+test_invalid_page_values_rejected (test_preview.PreviewTests.test_invalid_page_values_rejected) ... ok
+test_missing_page_defaults_to_first (test_preview.PreviewTests.test_missing_page_defaults_to_first) ... ok
+test_out_of_range_page_rejected (test_preview.PreviewTests.test_out_of_range_page_rejected) ... ok
+test_pages_cover_document_once_with_metadata (test_preview.PreviewTests.test_pages_cover_document_once_with_metadata) ... ok
+test_cache_identity_hit_returns_same_path_without_rebuild (test_reader_books.PrepareEpubSourceTests.test_cache_identity_hit_returns_same_path_without_rebuild) ... ok
+test_invalid_kind_rejected (test_reader_books.PrepareEpubSourceTests.test_invalid_kind_rejected) ... ok
+test_sanitization_retains_content_and_strips_threats (test_reader_books.PrepareEpubSourceTests.test_sanitization_retains_content_and_strips_threats) ... ok
+test_bad_container_opf_path_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_bad_container_opf_path_rejected) ... ok
+test_duplicate_entry_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_duplicate_entry_rejected) ... ok
+test_encoded_traversal_entry_regression (test_reader_books.PrepareMaliciousArchiveTests.test_encoded_traversal_entry_regression) ... ok
+test_encrypted_entry_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_encrypted_entry_rejected) ... ok
+test_entity_declaration_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_entity_declaration_rejected) ... ok
+test_huge_compression_ratio_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_huge_compression_ratio_rejected) ... ok
+test_missing_spine_chapter_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_missing_spine_chapter_rejected) ... ok
+test_symlink_entry_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_symlink_entry_rejected) ... ok
+test_traversal_entry_rejected (test_reader_books.PrepareMaliciousArchiveTests.test_traversal_entry_rejected) ... ok
+test_done_epub_job_output_prepared (test_reader_books.PrepareOutputJobTests.test_done_epub_job_output_prepared) ... ok
+test_pdf_job_uses_pdf_engine (test_reader_books.PrepareOutputJobTests.test_pdf_job_uses_pdf_engine) ... ok
+test_done_txt_job_output_prepared (test_reader_books.PrepareOutputTxtHttpTests.test_done_txt_job_output_prepared) ... ok
+test_txt_105_paragraphs_native_pipeline (test_reader_books.PrepareTxtPipelineTests.test_txt_105_paragraphs_native_pipeline) ... ok
+test_reader_csp_header_differs_from_public_root (test_reader_books.ReaderCspHeaderTests.test_reader_csp_header_differs_from_public_root) ... ok
+test_reader_book_http_auth_mime_head_and_errors (test_reader_books.ReaderHttpTests.test_reader_book_http_auth_mime_head_and_errors) ... WARNING:root:Reader prepare failed (FileNotFoundError)
+ok
+test_post_location_via_http (test_reader_books.ReaderLocationHttpTests.test_post_location_via_http) ... WARNING:root:POST failed (ValueError)
+ok
+test_alice_sample_38_illustrations (test_reader_books.RealClassicsSampleTests.test_alice_sample_38_illustrations) ... ok
+test_corrupt_stored_location_warns_and_returns_none (test_reader_location.ReaderLocationTests.test_corrupt_stored_location_warns_and_returns_none) ... ok
+test_invalid_locations_leave_database_unchanged (test_reader_location.ReaderLocationTests.test_invalid_locations_leave_database_unchanged) ... ok
+test_legacy_schema_migrates_without_losing_data (test_reader_location.ReaderLocationTests.test_legacy_schema_migrates_without_losing_data) ... ok
+test_pdf_unknown_book_and_not_ready_book_are_rejected (test_reader_location.ReaderLocationTests.test_pdf_unknown_book_and_not_ready_book_are_rejected) ... ok
+test_set_position_does_not_erase_location (test_reader_location.ReaderLocationTests.test_set_position_does_not_erase_location) ... ok
+test_supported_formats_store_and_restore_location (test_reader_location.ReaderLocationTests.test_supported_formats_store_and_restore_location) ... ok
+test_preferences_returns_full_catalog (test_reader_settings.TestCatalog.test_preferences_returns_full_catalog) ... ok
+test_reader_preferences_http (test_reader_settings.TestHTTP.test_reader_preferences_http) ... WARNING:root:POST failed (ValueError)
+ok
+test_parallel_read_modify_write_no_lost_fields (test_reader_settings.TestParallel.test_parallel_read_modify_write_no_lost_fields) ... ok
+test_invalid_bodies_raise_and_config_unchanged (test_reader_settings.TestSavePreferences.test_invalid_bodies_raise_and_config_unchanged) ... ok
+test_save_changes_defaults_and_persists_without_cache (test_reader_settings.TestSavePreferences.test_save_changes_defaults_and_persists_without_cache) ... ok
+test_save_config_rejects_invalid_reader (test_reader_settings.TestValidate.test_save_config_rejects_invalid_reader) ... ok
+test_validate_reader_bounds (test_reader_settings.TestValidate.test_validate_reader_bounds) ... ok
+test_cancel_during_export_is_paused_after_current_stage (test_regressions.RegressionTests.test_cancel_during_export_is_paused_after_current_stage) ... ok
+test_epub_mixed_parent_text_and_nested_inline_order (test_regressions.RegressionTests.test_epub_mixed_parent_text_and_nested_inline_order) ... ok
+test_large_pdf_translation_never_clips_and_keeps_vector_fill (test_regressions.RegressionTests.test_large_pdf_translation_never_clips_and_keeps_vector_fill) ... ok
+test_parallel_success_is_saved_even_when_another_request_fails (test_regressions.RegressionTests.test_parallel_success_is_saved_even_when_another_request_fails) ... WARNING:root:Job failed (RemoteError)
+ok
+test_pdf_conversion_to_pdf_preserves_original_bytes (test_regressions.RegressionTests.test_pdf_conversion_to_pdf_preserves_original_bytes) ... ok
+test_convert_run_done (test_scan_reader.ScanReaderTests.test_convert_run_done) ... ok
+test_create_scan_rejected_without_translation (test_scan_reader.ScanReaderTests.test_create_scan_rejected_without_translation) ... ok
+test_legacy_getfile_defaults_translation_available (test_scan_reader.ScanReaderTests.test_legacy_getfile_defaults_translation_available) ... ok
+test_legacy_queued_scan_run_errors (test_scan_reader.ScanReaderTests.test_legacy_queued_scan_run_errors) ... WARNING:root:Job failed (ValueError)
+ok
+test_scan_pdf_analysis (test_scan_reader.ScanReaderTests.test_scan_pdf_analysis) ... ok
+test_text_pdf_analysis (test_scan_reader.ScanReaderTests.test_text_pdf_analysis) ... ok
+test_HEAD_auth_callback_never_invokes_auth_callback (test_server.ServerTests.test_HEAD_auth_callback_never_invokes_auth_callback) ... ok
+test_auth_callback_auth_error_escapes_message_and_uses_http_status (test_server.ServerTests.test_auth_callback_auth_error_escapes_message_and_uses_http_status) ... WARNING:root:auth callback failed (AuthError)
+ok
+test_auth_callback_success_returns_html_with_styles_and_viewport (test_server.ServerTests.test_auth_callback_success_returns_html_with_styles_and_viewport) ... ok
+test_auth_callback_unexpected_error_does_not_echo_secret (test_server.ServerTests.test_auth_callback_unexpected_error_does_not_echo_secret) ... WARNING:root:auth callback failed (RuntimeError)
+ok
+test_auth_start_forwards_bool_true_to_begin (test_server.ServerTests.test_auth_start_forwards_bool_true_to_begin) ... ok
+test_auth_start_rejects_non_bool_fresh (test_server.ServerTests.test_auth_start_rejects_non_bool_fresh) ... WARNING:root:POST failed (ValueError)
+ok
+test_complete_download_and_head_and_range (test_server.ServerTests.test_complete_download_and_head_and_range) ... ok
+test_cross_origin_write_rejected (test_server.ServerTests.test_cross_origin_write_rejected) ... ok
+test_direct_local_save_works_without_browser_download (test_server.ServerTests.test_direct_local_save_works_without_browser_download) ... ok
+test_dns_rebinding_host_rejected (test_server.ServerTests.test_dns_rebinding_host_rejected) ... ok
+test_invalid_range_rejected (test_server.ServerTests.test_invalid_range_rejected) ... ok
+test_private_document_requires_session (test_server.ServerTests.test_private_document_requires_session) ... ok
+test_reader_cannot_traverse_files (test_server.ServerTests.test_reader_cannot_traverse_files) ... ok
+test_reader_ui_modules_are_served_as_javascript (test_server.ServerTests.test_reader_ui_modules_are_served_as_javascript) ... ok
+test_save_local_legacy_target_with_slashes_stays_under_root (test_server.ServerTests.test_save_local_legacy_target_with_slashes_stays_under_root) ... ok
+test_stalled_upload_times_out_and_releases_lock (test_server.ServerTests.test_stalled_upload_times_out_and_releases_lock) ... WARNING:root:POST failed (TimeoutError)
+ok
+test_theme_and_icon_follow_single_configuration (test_server.ServerTests.test_theme_and_icon_follow_single_configuration) ... ok
+test_upload_rejects_insufficient_disk_before_creating_file (test_server.ServerTests.test_upload_rejects_insufficient_disk_before_creating_file) ... WARNING:root:POST failed (ValueError)
+ok
+test_atomic_toggle_preserves_other_settings_and_required_modules (test_ssot.SSOTTests.test_atomic_toggle_preserves_other_settings_and_required_modules) ... ok
+test_copy_and_field_contract_reject_missing_sources (test_ssot.SSOTTests.test_copy_and_field_contract_reject_missing_sources) ... ok
+test_copy_is_escaped_and_bootstrap_contains_no_secrets (test_ssot.SSOTTests.test_copy_is_escaped_and_bootstrap_contains_no_secrets) ... ok
+test_disabled_service_is_not_called_through_old_import (test_ssot.SSOTTests.test_disabled_service_is_not_called_through_old_import) ... ok
+test_field_limits_drive_server_and_form_metadata (test_ssot.SSOTTests.test_field_limits_drive_server_and_form_metadata) ... ok
+test_kernel_budget_and_complete_source_ownership (test_ssot.SSOTTests.test_kernel_budget_and_complete_source_ownership) ... ok
+test_manifest_cannot_claim_kernel_or_load_kernel_as_plugin (test_ssot.SSOTTests.test_manifest_cannot_claim_kernel_or_load_kernel_as_plugin) ... ok
+test_native_missing_trust_is_blocked (test_ssot.SSOTTests.test_native_missing_trust_is_blocked) ... ok
+test_one_gesture_and_breakpoint_source (test_ssot.SSOTTests.test_one_gesture_and_breakpoint_source) ... ok
+test_plugin_dependency_and_asset_section_boundaries (test_ssot.SSOTTests.test_plugin_dependency_and_asset_section_boundaries) ... ok
+test_stale_config_write_is_rejected_without_overwrite (test_ssot.SSOTTests.test_stale_config_write_is_rejected_without_overwrite) ... ok
+test_invalid_group_catalogs_raise_and_leave_saved_config_unchanged (test_ui_contract.UIContracts.test_invalid_group_catalogs_raise_and_leave_saved_config_unchanged) ... ok
+test_legacy_flat_catalog_saves_and_preserves_providers_and_model (test_ui_contract.UIContracts.test_legacy_flat_catalog_saves_and_preserves_providers_and_model) ... ok
+test_no_missing_or_duplicate_dom_controls_after_form_consolidation (test_ui_contract.UIContracts.test_no_missing_or_duplicate_dom_controls_after_form_consolidation) ... ok
+test_returning_chatgpt_login_reuses_exact_account_registration (test_ui_contract.UIContracts.test_returning_chatgpt_login_reuses_exact_account_registration) ... ok
+test_settings_catalog_matches_real_panels_and_help (test_ui_contract.UIContracts.test_settings_catalog_matches_real_panels_and_help) ... ok
+test_unknown_account_cannot_silently_start_different_registration (test_ui_contract.UIContracts.test_unknown_account_cannot_silently_start_different_registration) ... ok
+
+----------------------------------------------------------------------
+Ran 215 tests in 53.725s
+
+OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

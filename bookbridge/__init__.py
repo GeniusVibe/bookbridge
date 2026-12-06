@@ -1,0 +1,1 @@
+"""BookBridge local document translator."""

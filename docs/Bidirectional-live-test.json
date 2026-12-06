@@ -1,0 +1,28 @@
+[
+  {
+    "translation": "Библиотека хранит ваши книги на этом компьютере. Фотографии остаются внутри документа. Поезд отправляется в 18:30.",
+    "seconds": 26.33,
+    "characters_per_second": 4.1,
+    "provider": "local",
+    "model": "translategemma-4b",
+    "warnings": [],
+    "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги.",
+    "source": "en",
+    "target": "ru",
+    "original": "The library keeps your books on this computer. Photos remain inside the document. The train leaves at 18:30."
+  },
+  {
+    "translation": "The library stores your books on this computer. The photos remain within the document. The train departs at 6:30 PM.",
+    "seconds": 28.08,
+    "characters_per_second": 4.06,
+    "provider": "local",
+    "model": "translategemma-4b",
+    "warnings": [
+      "numbers_changed"
+    ],
+    "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги.",
+    "source": "ru",
+    "target": "en",
+    "original": "Библиотека хранит ваши книги на этом компьютере. Фотографии остаются внутри документа. Поезд отправляется в 18:30."
+  }
+]

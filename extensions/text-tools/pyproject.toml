@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookbridge-text-tools"
+version = "0.1.0"
+description = "Reference BookBridge adapters for open language and hyphenation libraries"
+requires-python = ">=3.12"
+dependencies = ["pluggy==1.7.0", "py3langid==0.4.0", "pyphen==0.18.1"]
+
+[project.entry-points."bookbridge.plugins"]
+language = "bookbridge_text_tools:Language"
+hyphenation = "bookbridge_text_tools:Hyphenation"
+
+[tool.setuptools]
+py-modules = ["bookbridge_text_tools"]

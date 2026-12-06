@@ -1,0 +1,392 @@
+TAP version 13
+# Subtest: EPUB annotations use frame coordinates; optimistic paint rolls back on failure and releases handlers
+ok 1 - EPUB annotations use frame coordinates; optimistic paint rolls back on failure and releases handlers
+  ---
+  duration_ms: 440.063168
+  ...
+# Subtest: single manager supports all books, filtering, create, update and delete
+ok 2 - single manager supports all books, filtering, create, update and delete
+  ---
+  duration_ms: 312.825742
+  ...
+# Subtest: bookmark input and save guard use the configured label limit
+ok 3 - bookmark input and save guard use the configured label limit
+  ---
+  duration_ms: 340.255735
+  ...
+# Subtest: no widget when addon missing or disabled; kind filter
+ok 4 - no widget when addon missing or disabled; kind filter
+  ---
+  duration_ms: 79.951178
+  ...
+# Subtest: repeated install yields exactly one toolbar button and one permanent dialog
+ok 5 - repeated install yields exactly one toolbar button and one permanent dialog
+  ---
+  duration_ms: 39.754953
+  ...
+# Subtest: buttons disabled until initial location event
+ok 6 - buttons disabled until initial location event
+  ---
+  duration_ms: 98.241224
+  ...
+# Subtest: initial caption prefills input on first open
+ok 7 - initial caption prefills input on first open
+  ---
+  duration_ms: 77.009534
+  ...
+# Subtest: GET listing on open, then explicit named save only (no autofetch/no autosave)
+ok 8 - GET listing on open, then explicit named save only (no autofetch/no autosave)
+  ---
+  duration_ms: 100.026128
+  ...
+# Subtest: navigating a bookmark dispatches correct locator
+ok 9 - navigating a bookmark dispatches correct locator
+  ---
+  duration_ms: 84.613629
+  ...
+# Subtest: deletion sends correct mark id and rerenders
+ok 10 - deletion sends correct mark id and rerenders
+  ---
+  duration_ms: 111.885832
+  ...
+# Subtest: escape/close then reopen keeps the same form (typed label preserved)
+ok 11 - escape/close then reopen keeps the same form (typed label preserved)
+  ---
+  duration_ms: 96.644008
+  ...
+# Subtest: numeric-created valid data accepted; malformed and wrong-book data show error
+ok 12 - numeric-created valid data accepted; malformed and wrong-book data show error
+  ---
+  duration_ms: 101.360953
+  ...
+# Subtest: failed server request does not block reader and does not wipe other reader errors
+ok 13 - failed server request does not block reader and does not wipe other reader errors
+  ---
+  duration_ms: 129.34481
+  ...
+# Subtest: in-flight request disables buttons and prevents concurrent actions
+ok 14 - in-flight request disables buttons and prevents concurrent actions
+  ---
+  duration_ms: 85.431235
+  ...
+# Subtest: labels come from config, never hardcoded text
+ok 15 - labels come from config, never hardcoded text
+  ---
+  duration_ms: 49.213569
+  ...
+# Subtest: epub reader DOM controller
+    # Subtest: restores saved CFI before autosave writes
+    ok 1 - restores saved CFI before autosave writes
+      ---
+      duration_ms: 442.177559
+      ...
+    # Subtest: switch mode then relocated still saves after default changes
+    ok 2 - switch mode then relocated still saves after default changes
+      ---
+      duration_ms: 574.966143
+      ...
+    # Subtest: failed location write does not infinite loop nor overwrite newer queued CFI
+    ok 3 - failed location write does not infinite loop nor overwrite newer queued CFI
+      ---
+      duration_ms: 1226.346012
+      ...
+    # Subtest: keyboard in chapter doc respects ctrl/meta/input ignores
+    ok 4 - keyboard in chapter doc respects ctrl/meta/input ignores
+      ---
+      duration_ms: 88.81713
+      ...
+    # Subtest: TOC retains \#anchor and disables malicious href
+    ok 5 - TOC retains \#anchor and disables malicious href
+      ---
+      duration_ms: 64.997209
+      ...
+    # Subtest: search reaches last spine chapter and clears searching and old results
+    ok 6 - search reaches last spine chapter and clears searching and old results
+      ---
+      duration_ms: 172.393783
+      ...
+    # Subtest: selected text button only explicit post valid text no autofetch probe
+    ok 7 - selected text button only explicit post valid text no autofetch probe
+      ---
+      duration_ms: 73.248249
+      ...
+    # Subtest: changed mode preferences failure visible rollback and position retained
+    ok 8 - changed mode preferences failure visible rollback and position retained
+      ---
+      duration_ms: 101.789106
+      ...
+    # Subtest: output never location write
+    ok 9 - output never location write
+      ---
+      duration_ms: 81.136582
+      ...
+    # Subtest: HTTP book error visible
+    ok 10 - HTTP book error visible
+      ---
+      duration_ms: 40.46516
+      ...
+# epub_reader_dom: PASS 11/11
+    # Subtest: duplicate upload uses canonical book ID for progress, original document ID for content
+    ok 11 - duplicate upload uses canonical book ID for progress, original document ID for content
+      ---
+      duration_ms: 439.544147
+      ...
+    1..11
+ok 16 - epub reader DOM controller
+  ---
+  duration_ms: 3315.941445
+  ...
+# Subtest: library DOM controller
+    # Subtest: renders count and resume/open buttons
+    ok 1 - renders count and resume/open buttons
+      ---
+      duration_ms: 408.884167
+      ...
+    # Subtest: malicious title stays plain text (no img HTML)
+    ok 2 - malicious title stays plain text (no img HTML)
+      ---
+      duration_ms: 199.62341
+      ...
+    # Subtest: renamed config label reflected after load
+    ok 3 - renamed config label reflected after load
+      ---
+      duration_ms: 87.262021
+      ...
+    # Subtest: search query is URL-encoded
+    ok 4 - search query is URL-encoded
+      ---
+      duration_ms: 71.726679
+      ...
+    # Subtest: stale loads ignored: older success/error dropped, latest retained
+    ok 5 - stale loads ignored: older success/error dropped, latest retained
+      ---
+      duration_ms: 81.783614
+      ...
+    # Subtest: empty array shows empty state
+    ok 6 - empty array shows empty state
+      ---
+      duration_ms: 86.45067
+      ...
+    # Subtest: malformed/non-array response -> onError non-blank string
+    ok 7 - malformed/non-array response -> onError non-blank string
+      ---
+      duration_ms: 208.78266
+      ...
+    # Subtest: failed open re-enables button + onError; successful open passes id
+    ok 8 - failed open re-enables button + onError; successful open passes id
+      ---
+      duration_ms: 93.081153
+      ...
+    # Subtest: debounced input sends actual typed query (1ms fixture delay)
+    ok 9 - debounced input sends actual typed query (1ms fixture delay)
+      ---
+      duration_ms: 44.378946
+      ...
+    # Subtest: view click switches to list without refetch or card rerender
+    ok 10 - view click switches to list without refetch or card rerender
+      ---
+      duration_ms: 71.918123
+      ...
+    # Subtest: failing saveView keeps tiles view, re-enables buttons, keeps cards
+    ok 11 - failing saveView keeps tiles view, re-enables buttons, keeps cards
+      ---
+      duration_ms: 43.369285
+      ...
+    # Subtest: pending saveView disables both buttons; resolve applies view
+    ok 12 - pending saveView disables both buttons; resolve applies view
+      ---
+      duration_ms: 80.323227
+      ...
+# library_dom: PASS 15/15
+    # Subtest: cover image from valid 32-hex id; load/error toggles placeholder in both modes
+    ok 13 - cover image from valid 32-hex id; load/error toggles placeholder in both modes
+      ---
+      duration_ms: 50.966739
+      ...
+    # Subtest: invalid id renders no img even with malicious cover_url; text stays literal
+    ok 14 - invalid id renders no img even with malicious cover_url; text stays literal
+      ---
+      duration_ms: 36.583223
+      ...
+    # Subtest: view label rename reflected on load, same buttons retained
+    ok 15 - view label rename reflected on load, same buttons retained
+      ---
+      duration_ms: 54.357318
+      ...
+    1..15
+ok 17 - library DOM controller
+  ---
+  duration_ms: 1649.37366
+  ...
+# Subtest: tap zones navigate; center, selection, links, drags and double clicks do not
+ok 18 - tap zones navigate; center, selection, links, drags and double clicks do not
+  ---
+  duration_ms: 2083.331272
+  ...
+# Subtest: reader DOM controller
+    # Subtest: restores page 3, pages mode + page-fit, wide spread, no transient post
+    ok 1 - restores page 3, pages mode + page-fit, wide spread, no transient post
+      ---
+      duration_ms: 233.280602
+      ...
+    # Subtest: mode change POSTs exact body, disabled while pending, re-enabled after
+    ok 2 - mode change POSTs exact body, disabled while pending, re-enabled after
+      ---
+      duration_ms: 71.763824
+      ...
+    # Subtest: failed save rolls back to saved pair and shows message
+    ok 3 - failed save rolls back to saved pair and shows message
+      ---
+      duration_ms: 57.789055
+      ...
+    # Subtest: resize preserves page; narrow viewport applies single spread
+    ok 4 - resize preserves page; narrow viewport applies single spread
+      ---
+      duration_ms: 59.436467
+      ...
+    # Subtest: keyboard: input/meta ignored natively, arrows turn, End clamps + posts
+    ok 5 - keyboard: input/meta ignored natively, arrows turn, End clamps + posts
+      ---
+      duration_ms: 59.210555
+      ...
+    # Subtest: touch: horizontal swipe turns, vertical/diagonal/selection/multitouch/cancel ignored
+    ok 6 - touch: horizontal swipe turns, vertical/diagonal/selection/multitouch/cancel ignored
+      ---
+      duration_ms: 41.979809
+      ...
+    # Subtest: theme only from same origin parent; find dispatches typed query
+    ok 7 - theme only from same origin parent; find dispatches typed query
+      ---
+      duration_ms: 40.932072
+      ...
+    # Subtest: TOC: empty label; dest button uses linkService, literal title, closes panel; options dialog
+    ok 8 - TOC: empty label; dest button uses linkService, literal title, closes panel; options dialog
+      ---
+      duration_ms: 117.053694
+      ...
+# pdf_reader_dom: PASS 9/9
+    # Subtest: page jump invalid restores; fullscreen disabled; GET prefs error blocks load
+    ok 9 - page jump invalid restores; fullscreen disabled; GET prefs error blocks load
+      ---
+      duration_ms: 95.782098
+      ...
+    1..9
+ok 19 - reader DOM controller
+  ---
+  duration_ms: 784.334366
+  ...
+# Subtest: selection opens anchored menu; color persists and translation requires explicit click
+ok 20 - selection opens anchored menu; color persists and translation requires explicit click
+  ---
+  duration_ms: 622.396995
+  ...
+# Subtest: disabled addon does nothing
+ok 21 - disabled addon does nothing
+  ---
+  duration_ms: 217.298111
+  ...
+# Subtest: singleton: repeated install creates exactly one button
+ok 22 - singleton: repeated install creates exactly one button
+  ---
+  duration_ms: 88.631863
+  ...
+# Subtest: PDF selection reveals action and sends DOCUMENT id on explicit click
+ok 23 - PDF selection reveals action and sends DOCUMENT id on explicit click
+  ---
+  duration_ms: 72.965494
+  ...
+# Subtest: EPUB local event follows same flow, kind preserved
+ok 24 - EPUB local event follows same flow, kind preserved
+  ---
+  duration_ms: 32.702864
+  ...
+# Subtest: empty selection or selection outside viewer clears the action
+ok 25 - empty selection or selection outside viewer clears the action
+  ---
+  duration_ms: 46.315463
+  ...
+# Subtest: over-limit selection: correct max count shown, never sends
+ok 26 - over-limit selection: correct max count shown, never sends
+  ---
+  duration_ms: 48.772901
+  ...
+# Subtest: unrelated reader error survives own-error clearing
+ok 27 - unrelated reader error survives own-error clearing
+  ---
+  duration_ms: 31.221169
+  ...
+# Subtest: mousedown on button preventDefaults to preserve focus (Safari)
+ok 28 - mousedown on button preventDefaults to preserve focus (Safari)
+  ---
+  duration_ms: 38.565668
+  ...
+# Subtest: no source text in errors, no automatic API calls, nothing posted without click
+ok 29 - no source text in errors, no automatic API calls, nothing posted without click
+  ---
+  duration_ms: 71.988084
+  ...
+# Subtest: one dialog, explicit translation, copy and reader position retained
+ok 30 - one dialog, explicit translation, copy and reader position retained
+  ---
+  duration_ms: 297.579509
+  ...
+# Subtest: close/reopen keeps pending lock; stale response never replaces new selection
+ok 31 - close/reopen keeps pending lock; stale response never replaces new selection
+  ---
+  duration_ms: 58.107526
+  ...
+# Subtest: empty/error responses remain retryable and directions are snapshotted
+ok 32 - empty/error responses remain retryable and directions are snapshotted
+  ---
+  duration_ms: 45.861921
+  ...
+# Subtest: disabled, too long, destroy during request
+ok 33 - disabled, too long, destroy during request
+  ---
+  duration_ms: 35.739721
+  ...
+# Subtest: text anchors span inline markup, preserve UTF16 and reject changed content
+ok 34 - text anchors span inline markup, preserve UTF16 and reject changed content
+  ---
+  duration_ms: 35.457458
+  ...
+# PASS 20
+# Subtest: tests/settings_dom.cjs
+ok 11 - tests/settings_dom.cjs
+  ---
+  duration_ms: 3037.261016
+  ...
+# Subtest: mobile dialogs share close and two sizes without duplicated controls or observer loop
+ok 36 - mobile dialogs share close and two sizes without duplicated controls or observer loop
+  ---
+  duration_ms: 380.399518
+  ...
+# Subtest: library picker moves a single library and restores it on close
+ok 37 - library picker moves a single library and restores it on close
+  ---
+  duration_ms: 48.625119
+  ...
+# Subtest: one runtime updates copy without replacing controls and shares preference requests
+ok 38 - one runtime updates copy without replacing controls and shares preference requests
+  ---
+  duration_ms: 272.680688
+  ...
+# Subtest: request preserves config revision and rejects empty success with a warning
+ok 39 - request preserves config revision and rejects empty success with a warning
+  ---
+  duration_ms: 22.023774
+  ...
+# Subtest: dependent field limit follows the same schema and current draft
+ok 40 - dependent field limit follows the same schema and current draft
+  ---
+  duration_ms: 27.885988
+  ...
+1..40
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12349.402183

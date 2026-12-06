@@ -1,0 +1,33 @@
+/* Архив библиотеки: меню в панели библиотеки и диалог. Только токены темы. */
+.archive-menu { position: relative; display: inline-flex; }
+.archive-toggle { gap: var(--space-1); padding-inline: var(--space-3); white-space: nowrap; font-size: var(--font-size-small); color: var(--color-ink); background: var(--color-fill); border-color: transparent; }
+.archive-popover { position: absolute; inset-block-start: calc(100% + var(--space-1)); inset-inline-end: 0; z-index: 5; display: grid; min-width: 14rem; padding: var(--space-1); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sheet); }
+.archive-item { justify-content: flex-start; gap: var(--space-3); border-color: transparent; background: transparent; font-weight: 500; }
+.archive-dialog { width: min(34rem, calc(100vw - 2 * var(--space-4))); }
+.archive-panel { display: grid; gap: var(--space-3); padding-block: var(--space-2); }
+.archive-panel fieldset { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+.archive-panel legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--font-size-small); font-weight: 650; }
+.archive-panel .field { margin-top: 0; }
+.archive-panel .hint { margin: 0; }
+.archive-choice { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-subtle); }
+.archive-choice span { display: grid; gap: var(--space-1); min-width: 0; }
+.archive-choice input { margin-top: var(--space-1); }
+.archive-result { white-space: pre-line; overflow-wrap: anywhere; }
+.archive-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.archive-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.archive-list li > span { display: grid; flex: 1; min-width: 0; }
+.archive-list b { overflow-wrap: anywhere; font-size: var(--font-size-small); }
+.archive-book { margin-top: var(--space-5); }
+.archive-book .row { padding-block: var(--space-2); }
+.archive-book .download[aria-disabled=true] { color: var(--color-muted); background: var(--color-fill); border-color: transparent; cursor: default; }
+@media (--compact) {
+  .archive-book .row { flex-wrap: wrap; }
+  .archive-book .row > :first-child { flex-basis: 100%; }
+  .archive-book .row > :not(:first-child) { flex: 1; }
+  .archive-toggle span { display: none; }
+  .archive-toggle { width: var(--control-height); padding: 0; }
+  .archive-popover { position: fixed; inset: auto var(--space-3) calc(var(--control-height) + var(--space-6) + env(safe-area-inset-bottom)) var(--space-3); min-width: 0; box-shadow: var(--shadow-dialog); }
+  .archive-list li > span { flex-basis: 100%; }
+  .archive-list li > :not(span) { flex: 1; }
+  .archive-list b { white-space: normal; overflow-wrap: anywhere; }
+}

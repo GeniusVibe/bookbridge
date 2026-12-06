@@ -1,0 +1,8 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {JSDOM}=require(process.env.BOOKBRIDGE_TEST_MODULES||path.resolve(__dirname,'../../../work/ui-test-tooling/node_modules/jsdom')),root=path.resolve(__dirname,'..'),config=JSON.parse(fs.readFileSync(path.join(root,'config.json'))),source=fs.readFileSync(path.join(root,'static/reader/loader.mjs'),'utf8').replaceAll('import(`./${addon.module}`)','window.fakeImport(addon.module)').replaceAll('import(`./${engine.module}`)','window.fakeImport(engine.module)');
+for(const engine of ['pdf','epub'])test('loader applies addon engine scope and negotiated protocol: '+engine,async()=>{
+ const dom=new JSDOM(fs.readFileSync(path.join(root,'static/reader/index.html'),'utf8'),{runScripts:'outside-only',url:'http://127.0.0.1:8765/reader/index.html?kind=source&id='+'a'.repeat(32)+'&engine='+engine}),w=dom.window,cfg=structuredClone(config.ui.reader),calls=[];
+ w.BookBridgeUI=config.ui.copy;w.eval(fs.readFileSync(path.join(root,'static/app.js'),'utf8'));cfg.engines.forEach(e=>{e.scripts=[];});w.BookBridge={...w.BookBridge,preferences:async()=>({reader:cfg,location_protocol:1,selection_limit:1000})};w.fakeImport=async module=>({install:context=>calls.push({module,context})});
+ try{await w.eval('(async()=>{'+source+'})()');const positions=calls.find(c=>c.module==='positions.mjs');assert.equal(!!positions,engine==='epub');if(positions){assert.equal(positions.context.locationProtocol,1);assert.equal(positions.context.id,'a'.repeat(32));}assert.equal(w.document.documentElement.dataset.readerEngine,engine);}
+ finally{w.close();}
+});

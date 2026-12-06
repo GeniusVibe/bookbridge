@@ -1,0 +1,25 @@
+{
+  "model": "translategemma-4b",
+  "kind": "real_generation",
+  "device": "Intel i5-7360U / 8 GiB",
+  "cases": [
+    {
+      "source": "Every book opens a door to a different world.",
+      "translation": "Вы профессиональный переводчик с английского на русский язык. Ваша цель – точно передать смысл и нюансы оригинального текста на английском языке, соблюдая при этом грамматику, лексику и культурные особенности русского языка.\n\nПожалуйста, переведите следующий текст с английского на русский:\n\nEvery book opens a door to a different world.",
+      "status": "ok",
+      "seconds": 24.28
+    },
+    {
+      "source": "The train leaves at 18:30. Do not forget your ticket.",
+      "translation": "Вы профессиональный переводчик с английского на русский язык. Ваша цель – точно передать смысл и нюансы оригинального текста на английском языке, соблюдая при этом грамматику, лексику и культурные особенности русского языка.\n\nВот перевод на русский язык:\n\nПоезд отправляется в 18:30. Не забудьте взять с собой билет.",
+      "status": "ok",
+      "seconds": 33.07
+    },
+    {
+      "source": "She had been waiting for him for three years, but he never came back.",
+      "translation": "Она ждала его уже три года, но он так и не вернулся.",
+      "status": "ok",
+      "seconds": 20.92
+    }
+  ]
+}

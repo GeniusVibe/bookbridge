@@ -1,0 +1,25 @@
+{
+  "model": "hy-mt2-1.8b",
+  "kind": "real_generation",
+  "device": "Intel i5-7360U / 8 GiB",
+  "cases": [
+    {
+      "source": "Every book opens a door to a different world.",
+      "translation": "Каждая книга открывает дверь в разный мир.",
+      "status": "ok",
+      "seconds": 5.02
+    },
+    {
+      "source": "The train leaves at 18:30. Do not forget your ticket.",
+      "translation": "Поезд отправляется в 18:30. Не забудьте свою билет.",
+      "status": "ok",
+      "seconds": 4.62
+    },
+    {
+      "source": "She had been waiting for him for three years, but he never came back.",
+      "translation": "Она ждала его три года, но он так и не вернулся.",
+      "status": "ok",
+      "seconds": 3.26
+    }
+  ]
+}

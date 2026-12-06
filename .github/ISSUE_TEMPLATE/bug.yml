@@ -1,0 +1,29 @@
+name: Ошибка
+description: Что-то работает не так
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось и что ожидали
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      placeholder: "1. Открыть книгу EPUB\n2. Включить разворот\n3. ..."
+  - type: dropdown
+    id: os
+    attributes:
+      label: Система
+      options: [Windows, macOS, Linux, iPhone/iPad, Android]
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Формат книги (PDF, EPUB, FB2, DOCX, TXT, DjVu)
+  - type: markdown
+    attributes:
+      value: Не прикладывайте книги с авторскими правами, ключи и пароли.

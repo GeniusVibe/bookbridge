@@ -1,0 +1,10 @@
+{
+  "provider": "OpenCode",
+  "model": "opencode/beam-free",
+  "kind": "real_generation",
+  "source": "Every book opens a door to a different world.",
+  "status": "failed",
+  "error": "Модель вернула неполный или неверно оформленный перевод. Прогресс сохранён. Уменьшите размер части или смените модель.",
+  "error_type": "ValueError",
+  "seconds": 3.55
+}

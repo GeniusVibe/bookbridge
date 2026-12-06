@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: no widget when addon missing or disabled; kind filter
+ok 1 - no widget when addon missing or disabled; kind filter
+  ---
+  duration_ms: 526.817
+  ...
+# Subtest: repeated install yields exactly one toolbar button and one permanent dialog
+ok 2 - repeated install yields exactly one toolbar button and one permanent dialog
+  ---
+  duration_ms: 33.529677
+  ...
+# Subtest: buttons disabled until initial location event
+ok 3 - buttons disabled until initial location event
+  ---
+  duration_ms: 54.615532
+  ...
+# Subtest: initial caption prefills input on first open
+ok 4 - initial caption prefills input on first open
+  ---
+  duration_ms: 62.734904
+  ...
+# Subtest: GET listing on open, then explicit named save only (no autofetch/no autosave)
+ok 5 - GET listing on open, then explicit named save only (no autofetch/no autosave)
+  ---
+  duration_ms: 46.284193
+  ...
+# Subtest: navigating a bookmark dispatches correct locator
+ok 6 - navigating a bookmark dispatches correct locator
+  ---
+  duration_ms: 34.307495
+  ...
+# Subtest: deletion sends correct mark id and rerenders
+ok 7 - deletion sends correct mark id and rerenders
+  ---
+  duration_ms: 48.030862
+  ...
+# Subtest: escape/close then reopen keeps the same form (typed label preserved)
+ok 8 - escape/close then reopen keeps the same form (typed label preserved)
+  ---
+  duration_ms: 65.512339
+  ...
+# Subtest: numeric-created valid data accepted; malformed and wrong-book data show error
+ok 9 - numeric-created valid data accepted; malformed and wrong-book data show error
+  ---
+  duration_ms: 58.037627
+  ...
+# Subtest: failed server request does not block reader and does not wipe other reader errors
+ok 10 - failed server request does not block reader and does not wipe other reader errors
+  ---
+  duration_ms: 40.453726
+  ...
+# Subtest: in-flight request disables buttons and prevents concurrent actions
+ok 11 - in-flight request disables buttons and prevents concurrent actions
+  ---
+  duration_ms: 44.800328
+  ...
+# Subtest: labels come from config, never hardcoded text
+ok 12 - labels come from config, never hardcoded text
+  ---
+  duration_ms: 45.159024
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2105.962421

@@ -1,0 +1,17 @@
+# BookBridge
+
+Local browser application for one user on macOS 13 Intel / 8 GiB. Human explicitly authorized the primary to implement and verify without agents.
+
+Priorities: translation quality, autonomous low-cost use, style fidelity. Inputs PDF, DOCX, EPUB, FB2, TXT, DjVu. Outputs PDF/DOCX/EPUB/FB2/TXT (DjVu input conversion via DjVuLibre). Full translation; bilingual original plus parenthesized translation inline when it fits, otherwise below. Preserve embedded photographs. Plain-text output inherently loses styles. No hard-coded page cap; bounded translation batches, persistent progress, cancellation and resume. Show measured duration and do not promise 600 pages in ten minutes.
+
+Single source of configuration: config.json, validated server-side; UI reads/saves it. Model IDs and endpoints come only from configuration / live discovery. Secrets stored separately with restrictive filesystem permissions, excluded from exports/logs. Loopback-only server; no public hosting. API keys stay in backend. Origin/Host checks and same-site session protect local endpoints.
+
+Providers: offline Argos; configured local OpenAI-compatible / llama.cpp / Ollama; OpenAI Responses / generic chat-completions; official ChatGPT OAuth with plan usage; OpenCode local HTTP server (only user-started interactive book job, tools disabled). No background scheduled subscription jobs, no opencode run / hidden headless agent execution.
+
+Preservation routes: PDF-native geometry for full PDF; reflow bilingual preserving original spans, font sizes, indentation, images; native DOCX/XML/EPUB ZIP transformation for same-format exports. Conversion between formats uses a structured block representation. Rendering reports unavoidable substitutions/overflow; never claims universal lossless conversion.
+
+UI direction: Russian utility named BookBridge / Книги без языковых границ; white sheet, cool blue workspace #edf2f8, ink #162c46, blue #235ac5, green #137c65, muted #64758b. System humanist sans interface; book spread is the distinctive element. Two-column desktop workspace: upload/settings on left, actual document preview/job state right. Responsive single column on phone. No external fonts or assets; works offline.
+
+Verification: real 133-page Matrix PDF and pre-existing translation memory; genuine offline translation smoke benchmark; input/output round trips all formats with embedded-photo fixtures; long-document job/cancel/resume/cache; mock provider contract tests and OAuth state/JWT validation; browser desktop/mobile checks; representative PDFs rendered for overlap/glyph/content checks. External paid/OAuth requests require a connected user account; report unverified paths accurately.
+
+2026-10-19 owner update: default TranslateGemma 12B, selectable 4B/12B/27B and light independent checker. No automatic substitution. Add local GGUF model manager with pinned downloads + SHA256, cancel/resume, one local runtime process, explicit start/stop/delete, hardware recommendation, bounded context, private loopback API key. Use official llama.cpp Intel binaries, verify architecture before launch. TranslateGemma uses its actual translation prompt, never generic JSON batching. Back translation is a heuristic warning, not a semantic quality certificate. Model/API probe must run a real translation, record output and time, fail on incomplete/empty results. Tests must distinguish simulated contracts from live model generation.

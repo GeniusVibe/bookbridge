@@ -1,0 +1,442 @@
+[
+ {
+  "profile": "macbook-air-1440",
+  "page": "library",
+  "ms": 4096,
+  "errors": [
+   "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive"
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": null,
+  "sheet": null,
+  "text": 803,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-air-1440",
+  "page": "epub",
+  "ms": 5318,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1085,
+   "h": 770,
+   "fitsY": true,
+   "share": 0.75
+  },
+  "text": 13938,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-air-1440",
+  "page": "fb2",
+  "ms": 5054,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1119,
+   "h": 794,
+   "fitsY": true,
+   "share": 0.78
+  },
+  "text": 18289,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-air-1440",
+  "page": "docx",
+  "ms": 5835,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1324,
+   "h": 775,
+   "fitsY": true,
+   "share": 0.92
+  },
+  "text": 197962,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-air-1440",
+  "page": "pdf",
+  "ms": 5274,
+  "errors": [],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1424,
+   "h": 824,
+   "fitsY": true,
+   "share": 0.99
+  },
+  "text": 2811,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 3
+ },
+ {
+  "profile": "macbook-air-1440",
+  "page": "txt",
+  "ms": 5095,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1121,
+   "h": 824,
+   "fitsY": true,
+   "share": 0.78
+  },
+  "text": 1382,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-1280",
+  "page": "library",
+  "ms": 4073,
+  "errors": [
+   "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive"
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": null,
+  "sheet": null,
+  "text": 803,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-1280",
+  "page": "epub",
+  "ms": 5220,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 990,
+   "h": 702,
+   "fitsY": true,
+   "share": 0.77
+  },
+  "text": 13938,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-1280",
+  "page": "fb2",
+  "ms": 4997,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1020,
+   "h": 724,
+   "fitsY": true,
+   "share": 0.8
+  },
+  "text": 18289,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-1280",
+  "page": "docx",
+  "ms": 5365,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1173,
+   "h": 681,
+   "fitsY": true,
+   "share": 0.92
+  },
+  "text": 197962,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "macbook-1280",
+  "page": "pdf",
+  "ms": 5150,
+  "errors": [],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 1264,
+   "h": 724,
+   "fitsY": true,
+   "share": 0.99
+  },
+  "text": 2811,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 3
+ },
+ {
+  "profile": "macbook-1280",
+  "page": "txt",
+  "ms": 5006,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 985,
+   "h": 724,
+   "fitsY": true,
+   "share": 0.77
+  },
+  "text": 1382,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "ipad",
+  "page": "library",
+  "ms": 3993,
+  "errors": [
+   "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive"
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": null,
+  "sheet": null,
+  "text": 803,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "ipad",
+  "page": "epub",
+  "ms": 5064,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 543,
+   "h": 770,
+   "fitsY": true,
+   "share": 0.67
+  },
+  "text": 13938,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "ipad",
+  "page": "fb2",
+  "ms": 4915,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 559,
+   "h": 794,
+   "fitsY": true,
+   "share": 0.69
+  },
+  "text": 18289,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "ipad",
+  "page": "docx",
+  "ms": 4975,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 810,
+   "h": 1036,
+   "fitsY": true,
+   "share": 1
+  },
+  "text": 197962,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "ipad",
+  "page": "pdf",
+  "ms": 5081,
+  "errors": [],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 794,
+   "h": 1004,
+   "fitsY": true,
+   "share": 0.98
+  },
+  "text": 1148,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 2
+ },
+ {
+  "profile": "ipad",
+  "page": "txt",
+  "ms": 4971,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 683,
+   "h": 1004,
+   "fitsY": true,
+   "share": 0.84
+  },
+  "text": 1382,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "iphone",
+  "page": "library",
+  "ms": 3911,
+  "errors": [
+   "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive"
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": null,
+  "sheet": null,
+  "text": 788,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "iphone",
+  "page": "epub",
+  "ms": 4888,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 350,
+   "h": 497,
+   "fitsY": true,
+   "share": 0.89
+  },
+  "text": 13938,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "iphone",
+  "page": "fb2",
+  "ms": 4911,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 361,
+   "h": 512,
+   "fitsY": true,
+   "share": 0.92
+  },
+  "text": 18289,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "iphone",
+  "page": "docx",
+  "ms": 5137,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission ",
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 393,
+   "h": 615,
+   "fitsY": true,
+   "share": 1
+  },
+  "text": 197962,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ },
+ {
+  "profile": "iphone",
+  "page": "pdf",
+  "ms": 5038,
+  "errors": [],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 377,
+   "h": 583,
+   "fitsY": true,
+   "share": 0.96
+  },
+  "text": 1148,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 2
+ },
+ {
+  "profile": "iphone",
+  "page": "txt",
+  "ms": 4862,
+  "errors": [
+   "Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and the 'allow-scripts' permission "
+  ],
+  "scrollX": 0,
+  "surfaceOverflowY": 0,
+  "sheet": {
+   "w": 377,
+   "h": 599,
+   "fitsY": true,
+   "share": 0.96
+  },
+  "text": 1382,
+  "font": "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+  "canvases": 0
+ }
+]

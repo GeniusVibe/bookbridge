@@ -1,0 +1,1143 @@
+{
+  "date": "2026-11-06",
+  "basis": "Physical lines including blanks/comments; every own source file assigned to protected core or a manifest plugin. Vendor/build/test/config excluded from application count.",
+  "groups": {
+    "Ядро": {
+      "files": [
+        "bookbridge/__init__.py",
+        "bookbridge/core_contract.py",
+        "bookbridge/server.py",
+        "bookbridge/settings.py",
+        "bookbridge/extensions.py",
+        "bookbridge/ui.py",
+        "bookbridge/design.py",
+        "bookbridge/plugins.py",
+        "bookbridge/plugin_worker.py",
+        "static/app.js",
+        "static/components.css",
+        "static/sheets.mjs",
+        "static/sheets-loader.mjs"
+      ],
+      "lines": 1409,
+      "nonblank": 1269,
+      "bytes": 105604
+    },
+    "Плагин: Рабочая область: библиотека и перевод": {
+      "files": [
+        "bookbridge/workspace_api.py",
+        "static/plugins/workspace.js",
+        "static/plugins/workspace.html",
+        "static/style.css",
+        "static/library.mjs",
+        "static/library-picker.mjs"
+      ],
+      "lines": 1375,
+      "nonblank": 1329,
+      "bytes": 150543
+    },
+    "Плагин: Документы": {
+      "files": [
+        "bookbridge/documents.py",
+        "bookbridge/exporters.py",
+        "bookbridge/archives.py"
+      ],
+      "lines": 1053,
+      "nonblank": 988,
+      "bytes": 76604
+    },
+    "Плагин: Очередь перевода": {
+      "files": [
+        "bookbridge/jobs.py"
+      ],
+      "lines": 301,
+      "nonblank": 273,
+      "bytes": 19003
+    },
+    "Плагин: Переводчики": {
+      "files": [
+        "bookbridge/providers.py",
+        "bookbridge/quality.py"
+      ],
+      "lines": 387,
+      "nonblank": 368,
+      "bytes": 29304
+    },
+    "Плагин: Локальные модели": {
+      "files": [
+        "bookbridge/model_manager.py"
+      ],
+      "lines": 184,
+      "nonblank": 167,
+      "bytes": 11860
+    },
+    "Плагин: Подключение ChatGPT": {
+      "files": [
+        "bookbridge/auth.py"
+      ],
+      "lines": 170,
+      "nonblank": 156,
+      "bytes": 14872
+    },
+    "Плагин: Библиотека": {
+      "files": [
+        "bookbridge/library.py"
+      ],
+      "lines": 428,
+      "nonblank": 373,
+      "bytes": 22003
+    },
+    "Плагин: Обложки": {
+      "files": [
+        "bookbridge/covers.py"
+      ],
+      "lines": 273,
+      "nonblank": 240,
+      "bytes": 9815
+    },
+    "Плагин: Движки чтения": {
+      "files": [
+        "bookbridge/reader_books.py",
+        "static/reader/index.html",
+        "static/reader/reader.css",
+        "static/reader/ui.mjs",
+        "static/reader/annotation-manager.mjs",
+        "static/reader/bookmarks.mjs",
+        "static/reader/navigation.mjs",
+        "static/reader/annotations.mjs",
+        "static/reader/anchors.mjs",
+        "static/reader/loader.mjs",
+        "static/reader/selection-panel.mjs",
+        "static/reader/selection.mjs",
+        "static/reader/epub-reader.mjs",
+        "static/reader/reader.mjs",
+        "static/reader/session.mjs",
+        "static/reader/paper.mjs",
+        "static/reader/chrome.mjs",
+        "static/reader/appearance.mjs",
+        "static/reader/overview.mjs",
+        "static/reader/positions.mjs",
+        "static/reader/zoom.mjs",
+        "static/reader/page-preview.mjs",
+        "static/reader/backdrops.mjs"
+      ],
+      "lines": 2360,
+      "nonblank": 2253,
+      "bytes": 179803
+    },
+    "Плагин: Настройки чтения": {
+      "files": [
+        "bookbridge/reader_settings.py",
+        "bookbridge/reader_state.py"
+      ],
+      "lines": 373,
+      "nonblank": 319,
+      "bytes": 32706
+    },
+    "Плагин: Закладки": {
+      "files": [
+        "bookbridge/bookmarks.py"
+      ],
+      "lines": 120,
+      "nonblank": 103,
+      "bytes": 5003
+    },
+    "Плагин: Выделения и заметки": {
+      "files": [
+        "bookbridge/annotations.py"
+      ],
+      "lines": 110,
+      "nonblank": 92,
+      "bytes": 6375
+    },
+    "Плагин: Переводы в библиотеке": {
+      "files": [
+        "bookbridge/library_results.py"
+      ],
+      "lines": 153,
+      "nonblank": 141,
+      "bytes": 10525
+    },
+    "Плагин: Доступ с телефона": {
+      "files": [
+        "bookbridge/devices.py",
+        "static/plugins/devices.mjs",
+        "static/plugins/devices.css"
+      ],
+      "lines": 190,
+      "nonblank": 149,
+      "bytes": 11144
+    },
+    "Плагин: Архив библиотеки": {
+      "files": [
+        "bookbridge/library_archive.py",
+        "static/plugins/library-archive.mjs",
+        "static/plugins/library-archive.css",
+        "bookbridge/annotated_copy.py",
+        "static/reader/book-export.mjs"
+      ],
+      "lines": 996,
+      "nonblank": 820,
+      "bytes": 68483
+    },
+    "Плагин: Тренер: слова и выражения": {
+      "files": [
+        "bookbridge/trainer.py",
+        "static/plugins/trainer.mjs",
+        "static/plugins/trainer.css",
+        "static/reader/trainer-capture.mjs"
+      ],
+      "lines": 657,
+      "nonblank": 569,
+      "bytes": 50881
+    },
+    "Плагин: Папки с книгами": {
+      "files": [
+        "bookbridge/sources.py",
+        "bookbridge/source_adapters.py",
+        "static/plugins/sources.mjs",
+        "static/plugins/sources.css"
+      ],
+      "lines": 937,
+      "nonblank": 823,
+      "bytes": 64136
+    },
+    "Плагин: Свои шрифты чтения": {
+      "files": [
+        "bookbridge/reader_fonts.py",
+        "static/reader/reader-fonts.mjs"
+      ],
+      "lines": 240,
+      "nonblank": 200,
+      "bytes": 13976
+    },
+    "Плагин: Опорные буквы": {
+      "files": [
+        "bookbridge/reader_anchors.py",
+        "static/reader/anchor-letters.mjs"
+      ],
+      "lines": 149,
+      "nonblank": 140,
+      "bytes": 10143
+    },
+    "Плагин: Установка как приложение": {
+      "files": [
+        "bookbridge/pwa.py",
+        "static/plugins/pwa.mjs",
+        "static/plugins/pwa-sw.js"
+      ],
+      "lines": 122,
+      "nonblank": 103,
+      "bytes": 8411
+    },
+    "Нативные адаптеры: Определение языка · py3langid": {
+      "files": [
+        "extensions/text-tools/bookbridge_text_tools.py"
+      ],
+      "lines": 32,
+      "nonblank": 25,
+      "bytes": 1597
+    }
+  },
+  "files": {
+    "bookbridge/__init__.py": {
+      "lines": 1,
+      "nonblank": 1,
+      "bytes": 44
+    },
+    "bookbridge/core_contract.py": {
+      "lines": 7,
+      "nonblank": 7,
+      "bytes": 377
+    },
+    "bookbridge/server.py": {
+      "lines": 125,
+      "nonblank": 122,
+      "bytes": 9803
+    },
+    "bookbridge/settings.py": {
+      "lines": 403,
+      "nonblank": 359,
+      "bytes": 32602
+    },
+    "bookbridge/extensions.py": {
+      "lines": 161,
+      "nonblank": 130,
+      "bytes": 10980
+    },
+    "bookbridge/ui.py": {
+      "lines": 72,
+      "nonblank": 58,
+      "bytes": 4418
+    },
+    "bookbridge/design.py": {
+      "lines": 131,
+      "nonblank": 110,
+      "bytes": 6039
+    },
+    "bookbridge/plugins.py": {
+      "lines": 178,
+      "nonblank": 159,
+      "bytes": 8560
+    },
+    "bookbridge/plugin_worker.py": {
+      "lines": 40,
+      "nonblank": 32,
+      "bytes": 1318
+    },
+    "static/app.js": {
+      "lines": 72,
+      "nonblank": 72,
+      "bytes": 7048
+    },
+    "static/components.css": {
+      "lines": 159,
+      "nonblank": 159,
+      "bytes": 19135
+    },
+    "static/sheets.mjs": {
+      "lines": 56,
+      "nonblank": 56,
+      "bytes": 4790
+    },
+    "static/sheets-loader.mjs": {
+      "lines": 4,
+      "nonblank": 4,
+      "bytes": 490
+    },
+    "bookbridge/workspace_api.py": {
+      "lines": 219,
+      "nonblank": 217,
+      "bytes": 19530
+    },
+    "static/plugins/workspace.js": {
+      "lines": 401,
+      "nonblank": 383,
+      "bytes": 57930
+    },
+    "static/plugins/workspace.html": {
+      "lines": 45,
+      "nonblank": 45,
+      "bytes": 20816
+    },
+    "static/style.css": {
+      "lines": 279,
+      "nonblank": 278,
+      "bytes": 29685
+    },
+    "static/library.mjs": {
+      "lines": 424,
+      "nonblank": 399,
+      "bytes": 21966
+    },
+    "static/library-picker.mjs": {
+      "lines": 7,
+      "nonblank": 7,
+      "bytes": 616
+    },
+    "bookbridge/documents.py": {
+      "lines": 503,
+      "nonblank": 464,
+      "bytes": 33401
+    },
+    "bookbridge/exporters.py": {
+      "lines": 495,
+      "nonblank": 479,
+      "bytes": 39114
+    },
+    "bookbridge/archives.py": {
+      "lines": 55,
+      "nonblank": 45,
+      "bytes": 4089
+    },
+    "bookbridge/jobs.py": {
+      "lines": 301,
+      "nonblank": 273,
+      "bytes": 19003
+    },
+    "bookbridge/providers.py": {
+      "lines": 315,
+      "nonblank": 300,
+      "bytes": 23766
+    },
+    "bookbridge/quality.py": {
+      "lines": 72,
+      "nonblank": 68,
+      "bytes": 5538
+    },
+    "bookbridge/model_manager.py": {
+      "lines": 184,
+      "nonblank": 167,
+      "bytes": 11860
+    },
+    "bookbridge/auth.py": {
+      "lines": 170,
+      "nonblank": 156,
+      "bytes": 14872
+    },
+    "bookbridge/library.py": {
+      "lines": 428,
+      "nonblank": 373,
+      "bytes": 22003
+    },
+    "bookbridge/covers.py": {
+      "lines": 273,
+      "nonblank": 240,
+      "bytes": 9815
+    },
+    "bookbridge/reader_books.py": {
+      "lines": 202,
+      "nonblank": 178,
+      "bytes": 12495
+    },
+    "static/reader/index.html": {
+      "lines": 64,
+      "nonblank": 64,
+      "bytes": 4130
+    },
+    "static/reader/reader.css": {
+      "lines": 133,
+      "nonblank": 133,
+      "bytes": 17624
+    },
+    "static/reader/ui.mjs": {
+      "lines": 167,
+      "nonblank": 161,
+      "bytes": 13248
+    },
+    "static/reader/annotation-manager.mjs": {
+      "lines": 57,
+      "nonblank": 57,
+      "bytes": 5948
+    },
+    "static/reader/bookmarks.mjs": {
+      "lines": 171,
+      "nonblank": 154,
+      "bytes": 7100
+    },
+    "static/reader/navigation.mjs": {
+      "lines": 29,
+      "nonblank": 29,
+      "bytes": 2065
+    },
+    "static/reader/annotations.mjs": {
+      "lines": 80,
+      "nonblank": 80,
+      "bytes": 6885
+    },
+    "static/reader/anchors.mjs": {
+      "lines": 44,
+      "nonblank": 44,
+      "bytes": 3329
+    },
+    "static/reader/loader.mjs": {
+      "lines": 117,
+      "nonblank": 101,
+      "bytes": 4144
+    },
+    "static/reader/selection-panel.mjs": {
+      "lines": 58,
+      "nonblank": 58,
+      "bytes": 4021
+    },
+    "static/reader/selection.mjs": {
+      "lines": 100,
+      "nonblank": 100,
+      "bytes": 8931
+    },
+    "static/reader/epub-reader.mjs": {
+      "lines": 457,
+      "nonblank": 425,
+      "bytes": 26912
+    },
+    "static/reader/reader.mjs": {
+      "lines": 121,
+      "nonblank": 120,
+      "bytes": 10634
+    },
+    "static/reader/session.mjs": {
+      "lines": 57,
+      "nonblank": 54,
+      "bytes": 5320
+    },
+    "static/reader/paper.mjs": {
+      "lines": 60,
+      "nonblank": 59,
+      "bytes": 5229
+    },
+    "static/reader/chrome.mjs": {
+      "lines": 100,
+      "nonblank": 100,
+      "bytes": 8782
+    },
+    "static/reader/appearance.mjs": {
+      "lines": 113,
+      "nonblank": 108,
+      "bytes": 9538
+    },
+    "static/reader/overview.mjs": {
+      "lines": 102,
+      "nonblank": 102,
+      "bytes": 12813
+    },
+    "static/reader/positions.mjs": {
+      "lines": 46,
+      "nonblank": 45,
+      "bytes": 4517
+    },
+    "static/reader/zoom.mjs": {
+      "lines": 36,
+      "nonblank": 36,
+      "bytes": 2296
+    },
+    "static/reader/page-preview.mjs": {
+      "lines": 28,
+      "nonblank": 27,
+      "bytes": 2274
+    },
+    "static/reader/backdrops.mjs": {
+      "lines": 18,
+      "nonblank": 18,
+      "bytes": 1568
+    },
+    "bookbridge/reader_settings.py": {
+      "lines": 200,
+      "nonblank": 184,
+      "bytes": 22410
+    },
+    "bookbridge/reader_state.py": {
+      "lines": 173,
+      "nonblank": 135,
+      "bytes": 10296
+    },
+    "bookbridge/bookmarks.py": {
+      "lines": 120,
+      "nonblank": 103,
+      "bytes": 5003
+    },
+    "bookbridge/annotations.py": {
+      "lines": 110,
+      "nonblank": 92,
+      "bytes": 6375
+    },
+    "bookbridge/library_results.py": {
+      "lines": 153,
+      "nonblank": 141,
+      "bytes": 10525
+    },
+    "bookbridge/devices.py": {
+      "lines": 156,
+      "nonblank": 115,
+      "bytes": 8479
+    },
+    "static/plugins/devices.mjs": {
+      "lines": 26,
+      "nonblank": 26,
+      "bytes": 2052
+    },
+    "static/plugins/devices.css": {
+      "lines": 8,
+      "nonblank": 8,
+      "bytes": 613
+    },
+    "bookbridge/library_archive.py": {
+      "lines": 544,
+      "nonblank": 428,
+      "bytes": 34786
+    },
+    "static/plugins/library-archive.mjs": {
+      "lines": 121,
+      "nonblank": 116,
+      "bytes": 10588
+    },
+    "static/plugins/library-archive.css": {
+      "lines": 33,
+      "nonblank": 33,
+      "bytes": 3138
+    },
+    "bookbridge/annotated_copy.py": {
+      "lines": 278,
+      "nonblank": 223,
+      "bytes": 18514
+    },
+    "static/reader/book-export.mjs": {
+      "lines": 20,
+      "nonblank": 20,
+      "bytes": 1457
+    },
+    "bookbridge/trainer.py": {
+      "lines": 401,
+      "nonblank": 318,
+      "bytes": 28878
+    },
+    "static/plugins/trainer.mjs": {
+      "lines": 160,
+      "nonblank": 155,
+      "bytes": 13499
+    },
+    "static/plugins/trainer.css": {
+      "lines": 55,
+      "nonblank": 55,
+      "bytes": 5382
+    },
+    "static/reader/trainer-capture.mjs": {
+      "lines": 41,
+      "nonblank": 41,
+      "bytes": 3122
+    },
+    "bookbridge/sources.py": {
+      "lines": 470,
+      "nonblank": 387,
+      "bytes": 28993
+    },
+    "bookbridge/source_adapters.py": {
+      "lines": 223,
+      "nonblank": 201,
+      "bytes": 13691
+    },
+    "static/plugins/sources.mjs": {
+      "lines": 194,
+      "nonblank": 185,
+      "bytes": 16500
+    },
+    "static/plugins/sources.css": {
+      "lines": 50,
+      "nonblank": 50,
+      "bytes": 4952
+    },
+    "bookbridge/reader_fonts.py": {
+      "lines": 170,
+      "nonblank": 133,
+      "bytes": 9702
+    },
+    "static/reader/reader-fonts.mjs": {
+      "lines": 70,
+      "nonblank": 67,
+      "bytes": 4274
+    },
+    "bookbridge/reader_anchors.py": {
+      "lines": 27,
+      "nonblank": 24,
+      "bytes": 2657
+    },
+    "static/reader/anchor-letters.mjs": {
+      "lines": 122,
+      "nonblank": 116,
+      "bytes": 7486
+    },
+    "bookbridge/pwa.py": {
+      "lines": 43,
+      "nonblank": 32,
+      "bytes": 3013
+    },
+    "static/plugins/pwa.mjs": {
+      "lines": 22,
+      "nonblank": 22,
+      "bytes": 1815
+    },
+    "static/plugins/pwa-sw.js": {
+      "lines": 57,
+      "nonblank": 49,
+      "bytes": 3583
+    },
+    "extensions/text-tools/bookbridge_text_tools.py": {
+      "lines": 32,
+      "nonblank": 25,
+      "bytes": 1597
+    }
+  },
+  "application_lines": 12019,
+  "application_bytes": 902791,
+  "tests_lines": 14013,
+  "config_lines": 3035,
+  "baseline": 1957,
+  "after_design_baseline": 2320,
+  "launcher_lines": 19,
+  "delta_initial": 4296,
+  "delta_design": 3933,
+  "before_this_stage": 3950,
+  "delta_this_stage": 2303,
+  "google_login_launcher_lines": 28,
+  "tests_basis": "Python and Node DOM tests, vendor excluded",
+  "before_plugin_controls": 5428,
+  "delta_plugin_controls": 96,
+  "before_selection_ui": 5524,
+  "delta_selection_ui": 729,
+  "plugin_modules": {
+    "workspace": 1375,
+    "documents": 1053,
+    "jobs": 301,
+    "providers": 387,
+    "model_manager": 184,
+    "auth": 170,
+    "library": 428,
+    "covers": 273,
+    "reader_books": 2360,
+    "reader_settings": 373,
+    "bookmarks": 120,
+    "annotations": 110,
+    "library_results": 153,
+    "devices": 190,
+    "library_archive": 996,
+    "trainer": 657,
+    "sources": 937,
+    "reader_fonts": 240,
+    "reader_anchors": 149,
+    "pwa": 122
+  },
+  "before_deduplication": {
+    "lines": 6026,
+    "bytes": 425824,
+    "config_lines": 909
+  },
+  "deduplication_delta": {
+    "lines": 227,
+    "bytes": 27125,
+    "config_lines": 564
+  },
+  "core_lines": 1409,
+  "before_full_ssot": {
+    "application_lines": 5967,
+    "config_lines": 901,
+    "application_bytes": 422857
+  },
+  "plugin_lines": 10610,
+  "ssot_delta": 286,
+  "ui_metrics": {
+    "css": {
+      "files": 7,
+      "lines": 717,
+      "bytes": 80529
+    },
+    "html": {
+      "files": 2,
+      "lines": 109,
+      "bytes": 24946
+    },
+    "javascript": {
+      "files": 36,
+      "lines": 3758,
+      "bytes": 302770
+    }
+  },
+  "ui_lines": 4584,
+  "design_token_generator_lines": 131,
+  "before_compact_icons": {
+    "application_lines": 6227,
+    "core_lines": 983,
+    "plugin_lines": 5244,
+    "ui_lines": 2345,
+    "config_lines": 1465,
+    "tests_lines": 6253
+  },
+  "compact_icons_delta": {
+    "application_lines": 20,
+    "core_lines": 14,
+    "plugin_lines": 6,
+    "ui_lines": 20,
+    "config_lines": 5,
+    "tests_lines": 55
+  },
+  "before_independent_audit": {
+    "application_lines": 6247,
+    "application_bytes": 453609,
+    "core_lines": 997,
+    "plugin_lines": 5250,
+    "ui_lines": 2365,
+    "config_lines": 1470,
+    "tests_lines": 6308
+  },
+  "independent_audit_delta": {
+    "application_lines": 6,
+    "application_bytes": -660,
+    "core_lines": 2,
+    "plugin_lines": 4,
+    "ui_lines": 10,
+    "config_lines": 3,
+    "tests_lines": 86
+  },
+  "ui_bytes": 408245,
+  "core_reference_lines": 1000,
+  "core_size_policy": "Advisory reference, not a hard cap; complete source ownership remains tested.",
+  "before_shared_reuse": {
+    "application_lines": 6253,
+    "application_bytes": 452949,
+    "core_lines": 999,
+    "plugin_lines": 5254,
+    "ui_lines": 2375,
+    "config_lines": 1473,
+    "tests_lines": 6394,
+    "ui_bytes": 199631
+  },
+  "shared_reuse_delta": {
+    "application_lines": -56,
+    "application_bytes": -2532,
+    "core_lines": 4,
+    "plugin_lines": -60,
+    "ui_lines": -31,
+    "config_lines": 0,
+    "tests_lines": 129,
+    "ui_bytes": -1518
+  },
+  "ui_component_families": 27,
+  "before_compact_reader": {
+    "application_lines": 6197,
+    "application_bytes": 450417,
+    "core_lines": 1003,
+    "plugin_lines": 5194,
+    "ui_lines": 2344,
+    "ui_bytes": 198113,
+    "tests_lines": 6523,
+    "config_lines": 1473
+  },
+  "compact_reader_delta": {
+    "application_lines": 24,
+    "application_bytes": 3930,
+    "core_lines": 12,
+    "plugin_lines": 12,
+    "ui_lines": 20,
+    "ui_bytes": 3398,
+    "tests_lines": 80,
+    "config_lines": 0
+  },
+  "icon_catalog_entries": 22,
+  "shared_reuse_javascript_structure": {
+    "method": "Acorn ECMAScript parser: lexical tokens, statements excluding blocks/empty statements, and function nodes; no minification. Functions include callbacks.",
+    "before": {
+      "lines": 1920,
+      "bytes": 137377,
+      "tokens": 36473,
+      "statements": 3119,
+      "functions": 484
+    },
+    "after": {
+      "lines": 1889,
+      "bytes": 135859,
+      "tokens": 36062,
+      "statements": 3048,
+      "functions": 493
+    },
+    "delta": {
+      "lines": -31,
+      "bytes": -1518,
+      "tokens": -411,
+      "statements": -71,
+      "functions": 9
+    }
+  },
+  "javascript_structure": {
+    "method": "Acorn ECMAScript parser: lexical tokens, statements excluding blocks/empty statements, and function nodes; no minification. Functions include callbacks.",
+    "current": {
+      "files": 36,
+      "lines": 3758,
+      "bytes": 302770,
+      "tokens": null,
+      "statements": null,
+      "functions": null,
+      "note": "Physical size refreshed; AST counts not remeasured."
+    },
+    "last_parser_measurement_before_reader_navigation": {
+      "lines": 1939,
+      "bytes": 142775,
+      "tokens": 38156,
+      "statements": 3212,
+      "functions": 508
+    }
+  },
+  "compact_reader_javascript_delta": {
+    "lines": 21,
+    "bytes": 2647,
+    "tokens": 759,
+    "statements": 76,
+    "functions": 6
+  },
+  "before_selection_placement": {
+    "application_lines": 6221,
+    "application_bytes": 454347,
+    "core_lines": 1015,
+    "plugin_lines": 5206,
+    "ui_lines": 2364,
+    "ui_bytes": 201511,
+    "config_lines": 1473,
+    "tests_lines": 6603
+  },
+  "selection_placement_delta": {
+    "application_lines": 27,
+    "application_bytes": 3093,
+    "core_lines": 0,
+    "plugin_lines": 27,
+    "ui_lines": 27,
+    "ui_bytes": 3093,
+    "config_lines": 0,
+    "tests_lines": 50
+  },
+  "selection_placement_javascript_delta": {
+    "lines": 27,
+    "bytes": 3039,
+    "tokens": 1024,
+    "statements": 56,
+    "functions": 7
+  },
+  "before_ui_load_performance": {
+    "application_lines": 6248,
+    "application_bytes": 457440,
+    "core_lines": 1015,
+    "plugin_lines": 5233,
+    "ui_lines": 2391,
+    "ui_bytes": 204604,
+    "tests_lines": 6653,
+    "config_lines": 1473
+  },
+  "ui_load_performance_delta": {
+    "application_lines": 16,
+    "application_bytes": 1947,
+    "core_lines": 14,
+    "plugin_lines": 2,
+    "ui_lines": 2,
+    "ui_bytes": 1242,
+    "tests_lines": 53,
+    "config_lines": 0
+  },
+  "before_reader_navigation_and_export": {
+    "application_lines": 6264,
+    "application_bytes": 459387,
+    "core_lines": 1029,
+    "plugin_lines": 5235,
+    "ui_lines": 2393,
+    "ui_bytes": 205846,
+    "config_lines": 1473,
+    "tests_lines": 6706
+  },
+  "reader_navigation_and_export_delta": {
+    "application_lines": 125,
+    "application_bytes": 12497,
+    "core_lines": 0,
+    "plugin_lines": 125,
+    "ui_lines": 113,
+    "ui_bytes": 11125,
+    "config_lines": 29,
+    "tests_lines": 119
+  },
+  "before_reader_sessions_notes_20261028": {
+    "application_lines": 6389,
+    "application_bytes": 471884,
+    "core_lines": 1029,
+    "plugin_lines": 5360,
+    "ui_lines": 2506,
+    "ui_bytes": 216971,
+    "config_lines": 1502,
+    "tests_lines": 6825
+  },
+  "reader_sessions_notes_delta_20261028": {
+    "application_lines": 242,
+    "application_bytes": 19710,
+    "core_lines": 5,
+    "plugin_lines": 237,
+    "ui_lines": 78,
+    "ui_bytes": 9391,
+    "config_lines": 14,
+    "tests_lines": 216
+  },
+  "before_paper_pdf_20261028": {
+    "application_lines": 6631,
+    "application_bytes": 491594,
+    "core_lines": 1034,
+    "plugin_lines": 5597,
+    "ui_lines": 2584,
+    "ui_bytes": 226362,
+    "config_lines": 1516,
+    "tests_lines": 7041
+  },
+  "paper_pdf_delta_20261028": {
+    "application_lines": 111,
+    "application_bytes": 10679,
+    "core_lines": 0,
+    "plugin_lines": 111,
+    "ui_lines": 46,
+    "ui_bytes": 4354,
+    "config_lines": 53,
+    "tests_lines": 135
+  },
+  "before_library_results_chrome_20261028": {
+    "application_lines": 6742,
+    "application_bytes": 502273,
+    "core_lines": 1034,
+    "plugin_lines": 5708,
+    "ui_lines": 2630,
+    "ui_bytes": 230716,
+    "config_lines": 1569,
+    "tests_lines": 7176
+  },
+  "library_results_chrome_delta_20261028": {
+    "application_lines": 336,
+    "application_bytes": 26994,
+    "core_lines": 25,
+    "plugin_lines": 311,
+    "ui_lines": 93,
+    "ui_bytes": 9503,
+    "config_lines": 40,
+    "tests_lines": 179
+  },
+  "before_overview_20261029": {
+    "application_lines": 7078,
+    "application_bytes": 529267,
+    "core_lines": 1059,
+    "plugin_lines": 6019,
+    "ui_lines": 2723,
+    "ui_bytes": 240219,
+    "config_lines": 1609,
+    "tests_lines": 7355
+  },
+  "overview_delta_20261029": {
+    "application_lines": 130,
+    "application_bytes": 17066,
+    "core_lines": 0,
+    "plugin_lines": 130,
+    "ui_lines": 123,
+    "ui_bytes": 15921,
+    "config_lines": 40,
+    "tests_lines": 110
+  },
+  "ui_component_families_note": "27 shared primitive families from the prior manual taxonomy; virtual overview is a feature component using the existing dialog/sheet/button primitives. Not a count of DOM nodes/functions; no new primitive count claimed.",
+  "before_ordered_positions_20261029": {
+    "application_lines": 7208,
+    "application_bytes": 546333,
+    "core_lines": 1059,
+    "plugin_lines": 6149,
+    "ui_lines": 2846,
+    "ui_bytes": 256140,
+    "config_lines": 1649,
+    "tests_lines": 7465
+  },
+  "ordered_positions_delta_20261029": {
+    "application_lines": 21,
+    "application_bytes": 4584,
+    "core_lines": 0,
+    "plugin_lines": 21,
+    "ui_lines": -3,
+    "ui_bytes": 2412,
+    "config_lines": 13,
+    "tests_lines": 119
+  },
+  "before_pdf_unicode_20261029": {
+    "application_lines": 7229,
+    "application_bytes": 550917,
+    "core_lines": 1059,
+    "plugin_lines": 6170,
+    "ui_lines": 2843,
+    "ui_bytes": 258552,
+    "config_lines": 1662,
+    "tests_lines": 7584
+  },
+  "pdf_unicode_delta_20261029": {
+    "application_lines": 8,
+    "application_bytes": 480,
+    "core_lines": 0,
+    "plugin_lines": 8,
+    "ui_lines": 0,
+    "ui_bytes": 0,
+    "config_lines": 0,
+    "tests_lines": 51
+  },
+  "before_pdf_edges_20261029": {
+    "application_lines": 7237,
+    "application_bytes": 551397,
+    "core_lines": 1059,
+    "plugin_lines": 6178,
+    "ui_lines": 2843,
+    "ui_bytes": 258552,
+    "config_lines": 1662,
+    "tests_lines": 7635
+  },
+  "pdf_edges_delta_20261029": {
+    "application_lines": 28,
+    "application_bytes": 2081,
+    "core_lines": 2,
+    "plugin_lines": 26,
+    "ui_lines": 0,
+    "ui_bytes": 0,
+    "config_lines": 10,
+    "tests_lines": 55
+  },
+  "before_reading_chrome_20261029": {
+    "application_lines": 7265,
+    "application_bytes": 553478,
+    "core_lines": 1061,
+    "plugin_lines": 6204,
+    "ui_lines": 2843,
+    "ui_bytes": 258552,
+    "tests_lines": 7690,
+    "config_lines": 1672
+  },
+  "reading_chrome_delta_20261029": {
+    "application_lines": 126,
+    "application_bytes": 10229,
+    "core_lines": 0,
+    "plugin_lines": 126,
+    "ui_lines": 120,
+    "ui_bytes": 9816,
+    "tests_lines": 117,
+    "config_lines": 5
+  },
+  "before_compact_host_20261029": {
+    "application_lines": 7391,
+    "application_bytes": 563707,
+    "core_lines": 1061,
+    "plugin_lines": 6330,
+    "ui_lines": 2963,
+    "ui_bytes": 268368,
+    "tests_lines": 7807,
+    "config_lines": 1677
+  },
+  "compact_host_delta_20261029": {
+    "application_lines": 12,
+    "application_bytes": 1659,
+    "core_lines": 0,
+    "plugin_lines": 12,
+    "ui_lines": 12,
+    "ui_bytes": 1659,
+    "tests_lines": 32,
+    "config_lines": 0
+  },
+  "windows_cmd_lines": 31,
+  "developer_setup_config_lines": 6,
+  "before_windows_appearance_20261105": {
+    "application_lines": 7403,
+    "application_bytes": 565366,
+    "core_lines": 1061,
+    "plugin_lines": 6342,
+    "ui_lines": 2975,
+    "ui_bytes": 270027,
+    "config_lines": 1677,
+    "tests_lines": 7839
+  },
+  "windows_appearance_delta_20261105": {
+    "application_lines": 250,
+    "application_bytes": 18471,
+    "core_lines": 53,
+    "plugin_lines": 197,
+    "ui_lines": 126,
+    "ui_bytes": 10588,
+    "config_lines": 153,
+    "tests_lines": 161
+  },
+  "before_final_20261106": {
+    "application_lines": 7653,
+    "application_bytes": 583837,
+    "core_lines": 1114,
+    "plugin_lines": 6539,
+    "ui_lines": 3101,
+    "ui_bytes": 280615,
+    "config_lines": 1830,
+    "tests_lines": 8000
+  },
+  "final_delta_20261106": {
+    "application_lines": 4366,
+    "application_bytes": 318954,
+    "core_lines": 295,
+    "plugin_lines": 4071,
+    "ui_lines": 1483,
+    "ui_bytes": 127630,
+    "config_lines": 1205,
+    "tests_lines": 6013
+  }
+}

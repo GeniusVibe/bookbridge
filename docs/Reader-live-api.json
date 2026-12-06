@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-24",
+  "library_total": 13,
+  "reader_books": [
+    {
+      "id": "ccecdf394d1742858babda3cf69abba0",
+      "format": "txt",
+      "archive_bytes": 2118,
+      "html_sections": 2
+    },
+    {
+      "id": "5a1577b9d75044849992cb40ed6edce5",
+      "format": "epub",
+      "archive_bytes": 1477497,
+      "html_sections": 16,
+      "images": 38
+    },
+    {
+      "id": "09b1c728c8694349a38f216419f51021",
+      "format": "docx",
+      "archive_bytes": 146188,
+      "html_sections": 2
+    },
+    {
+      "id": "02f0a43251504c189fc4ecef2c9a4564",
+      "format": "epub",
+      "archive_bytes": 150412,
+      "html_sections": 1
+    },
+    {
+      "id": "7a5f219932fb4cab9b56d4b5a3d88d5c",
+      "format": "fb2",
+      "archive_bytes": 145324,
+      "html_sections": 2
+    },
+    {
+      "id": "7506796dd26944d583b8a450fbdd9e42",
+      "format": "epub",
+      "archive_bytes": 1887296,
+      "html_sections": 369
+    },
+    {
+      "id": "29575bf93195443497e6843e50ab4d10",
+      "format": "txt",
+      "archive_bytes": 62461,
+      "html_sections": 2
+    },
+    {
+      "id": "fb72930b74534adb9f5acaa065c17ae0",
+      "format": "epub",
+      "archive_bytes": 191402,
+      "html_sections": 16
+    },
+    {
+      "id": "a13e42d2625c4d22aa8591c15a7cd20f",
+      "format": "fb2",
+      "archive_bytes": 572387,
+      "html_sections": 2
+    },
+    {
+      "id": "dc49277faddd42cf8bcef93817affeed",
+      "format": "epub",
+      "archive_bytes": 60881,
+      "html_sections": 1
+    }
+  ],
+  "resources_and_csp_passed": true,
+  "browser_visual_verified": false
+}

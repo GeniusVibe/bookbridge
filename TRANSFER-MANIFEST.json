@@ -1,0 +1,2822 @@
+{
+  "type": "bookbridge.project-transfer",
+  "version": 1,
+  "date": "2026-10-29",
+  "target": "Windows development source; native Windows runtime not verified",
+  "source_config_sha256": "b6b8e90dc1301a89a12985fb0773dbe4525c49d369b365cb5176a6dfdac9317c",
+  "configuration_changes": [
+    "layout fonts mapped to standard Windows fonts",
+    "Google node path must be configured on target"
+  ],
+  "excluded": [
+    "data and personal library",
+    "API keys and OAuth sessions",
+    "model weights",
+    "virtual environment",
+    "node_modules",
+    "Mac native executables",
+    "work directories"
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "size": 987,
+      "sha256": "fe1a130993a82d7bb27b36af0409528b56abb3edbdc8be318e8c89e0ef6a8a84"
+    },
+    {
+      "path": "Install Windows.cmd",
+      "size": 351,
+      "sha256": "e4f0e79dc3e38fcd88243d615990efefa7748ac1c0531858304537afbe71a8fc"
+    },
+    {
+      "path": "NOTICE.md",
+      "size": 2007,
+      "sha256": "4930c490a5b47372381f3899e4f0a5cbf45dab45a94251f40251d91e8154f1f9"
+    },
+    {
+      "path": "README.md",
+      "size": 9314,
+      "sha256": "4b49fe7358f302be5047aab72f0adf6dfd06114dab64deffc7f338183c959826"
+    },
+    {
+      "path": "Start Windows.cmd",
+      "size": 260,
+      "sha256": "ca46461abce3582fb968fad307668f3efbae2db081910fa429fd4e3d0f89bb0e"
+    },
+    {
+      "path": "bookbridge/__init__.py",
+      "size": 44,
+      "sha256": "97f2740b441e3a40c182f9dfe9fd34c69e58684bb1b24c966b8abe6bfe9123b2"
+    },
+    {
+      "path": "bookbridge/annotations.py",
+      "size": 6401,
+      "sha256": "5a35bf6c285f2c5574a732a539c1c8e7085808ad050afc25d8b33c0adfbb960e"
+    },
+    {
+      "path": "bookbridge/archives.py",
+      "size": 4089,
+      "sha256": "41bce8d42820af29b1db70c03c018840c133ffcbb1228b6c9145e234493a778c"
+    },
+    {
+      "path": "bookbridge/auth.py",
+      "size": 14872,
+      "sha256": "70a8566fd070c343d734afba887ed6f2448a235de5f6531cd844c97c1947d756"
+    },
+    {
+      "path": "bookbridge/bookmarks.py",
+      "size": 5069,
+      "sha256": "1e848bf7890178292835edcdb5d67756318e1bf50e6e93886ee41efaa7467b47"
+    },
+    {
+      "path": "bookbridge/core_contract.py",
+      "size": 446,
+      "sha256": "5f9be66ad005ce2fe394f98bf10e4acbce740a0ed7529fa33c3901ac7955f058"
+    },
+    {
+      "path": "bookbridge/covers.py",
+      "size": 10337,
+      "sha256": "35bdf3c3f6536972ab354d37d648e78423650242944cb9847e3ceaed301a36c5"
+    },
+    {
+      "path": "bookbridge/design.py",
+      "size": 6040,
+      "sha256": "100448dc1ed700d14e5547b500a65026e9250167d30b6f2b56931aa710740bda"
+    },
+    {
+      "path": "bookbridge/documents.py",
+      "size": 18783,
+      "sha256": "7dc223fd7392fa90141965794a8ea6ea0c262156396231c9d0f8ef63a4ffff45"
+    },
+    {
+      "path": "bookbridge/exporters.py",
+      "size": 34219,
+      "sha256": "71b3b9939c7b7d53236c8d53869ff23ebe18beb9da9cd81961ea93594cf72730"
+    },
+    {
+      "path": "bookbridge/extensions.py",
+      "size": 9073,
+      "sha256": "3a0ef8a96b4e4ae603f0e106f67cd362b89baac2478dcc58d328f15166408702"
+    },
+    {
+      "path": "bookbridge/jobs.py",
+      "size": 18551,
+      "sha256": "1a58b0a498daafb636d587b94740dae265371f4b53c89a946e1a992fd5f03cc8"
+    },
+    {
+      "path": "bookbridge/library.py",
+      "size": 17070,
+      "sha256": "1fc505b3887b3a6e27a6e1d0f68183331a19119ad830558ad8a1e7c27a8b39f7"
+    },
+    {
+      "path": "bookbridge/library_results.py",
+      "size": 10569,
+      "sha256": "7fcb17d698f9d0215f9226af552ed18699c48ef3fe24104f57dfa7d9acb1ce7e"
+    },
+    {
+      "path": "bookbridge/model_manager.py",
+      "size": 11268,
+      "sha256": "cc694203a90520846b0b4151a157f7491803f7bd200892ccc9177280074c3b4e"
+    },
+    {
+      "path": "bookbridge/plugin_worker.py",
+      "size": 1318,
+      "sha256": "4ceb54d330d1ed11524bda04a26d16e761493f5b7cdfc7296d198001002c049e"
+    },
+    {
+      "path": "bookbridge/plugins.py",
+      "size": 7580,
+      "sha256": "24fac28bdbcc585345ed52c4bafa7830f389364d18d9f5c624ff01c4e88d7c44"
+    },
+    {
+      "path": "bookbridge/providers.py",
+      "size": 24608,
+      "sha256": "58a1071e1101560eb76fbaf5ba08b120018b035c80da2302fcb44dd594252b50"
+    },
+    {
+      "path": "bookbridge/quality.py",
+      "size": 6094,
+      "sha256": "d726964b568bddce50dcd44e4b64b3e8178ef46af3c0fb216f539e0f6ea0e40d"
+    },
+    {
+      "path": "bookbridge/reader_books.py",
+      "size": 12306,
+      "sha256": "67ed2de200d094a0229c314fb7997b06f84b3a7b75df727f52fc5a33b48db419"
+    },
+    {
+      "path": "bookbridge/reader_settings.py",
+      "size": 17294,
+      "sha256": "e2ed2631ae4b5b3389fd8fc06cf4497353ee2cb20eeead2e9aba51007d75a672"
+    },
+    {
+      "path": "bookbridge/reader_state.py",
+      "size": 7496,
+      "sha256": "64b01901ac41488a64b7ace4b292893294cf0ed34bcbc9579c1af4c43b6c27dd"
+    },
+    {
+      "path": "bookbridge/server.py",
+      "size": 8553,
+      "sha256": "bfafed11f77a8879a25d591b7c1c4159a1f20651dfb3fb98af89f6345ccb0eea"
+    },
+    {
+      "path": "bookbridge/settings.py",
+      "size": 18586,
+      "sha256": "ea10c85e367a3fad5e2e74d017533bf0e95532f49ad2d65709690a5108473c93"
+    },
+    {
+      "path": "bookbridge/ui.py",
+      "size": 4745,
+      "sha256": "b5f2e942060f4c1fe5a05a90e8e6256d13b6df5d276a2c5273b6d7e5f04e49a1"
+    },
+    {
+      "path": "bookbridge/workspace_api.py",
+      "size": 18331,
+      "sha256": "62e392695dd586f861f5dc47bcc3084a7bb4fd3a6c0520e57294845738c2380c"
+    },
+    {
+      "path": "config.json",
+      "size": 72789,
+      "sha256": "06d689e611b06bf0ba2f910281c8902705988f7bddbff5d81ed73768ec691339"
+    },
+    {
+      "path": "docs/Bidirectional-live-test.json",
+      "size": 1551,
+      "sha256": "2a54e332e9dc17ad64a1690b7ad58d1ed822eda0d1329f022a1283ad46da591f"
+    },
+    {
+      "path": "docs/CONNECTIONS.md",
+      "size": 7003,
+      "sha256": "4ed3c46f873bd390b7b9723bcfcfd15c23b5d0b0a6496dbb01b37d4d188fc2ea"
+    },
+    {
+      "path": "docs/Classics-reader-check.json",
+      "size": 6545,
+      "sha256": "c8a35ff5575f4c4e70bafac7ba5901dc9dcbecbfef02c32bc0f5f7f24fe5dd27"
+    },
+    {
+      "path": "docs/Design-live-translation.json",
+      "size": 485,
+      "sha256": "0a54d3164ecc27b5f00a5376a36dd1de7adcfc9471e51436c1b135f4ffd55b12"
+    },
+    {
+      "path": "docs/Document-tests.json",
+      "size": 238,
+      "sha256": "22dde6304b71f0451310bb7575f9e10314d413338671724c7ccb1fa9f414456a"
+    },
+    {
+      "path": "docs/ENVIRONMENT-SOURCE.txt",
+      "size": 452,
+      "sha256": "b365069628d01ba232329aff5fb2764c1ce7d0c3c5be8ca310cd18faf44c72ce"
+    },
+    {
+      "path": "docs/OpenCode-live-test.json",
+      "size": 456,
+      "sha256": "6b1f7abf52aa531b4cbaad1121cb76c7eda4c1c996185c9a548602804ca8cab5"
+    },
+    {
+      "path": "docs/PLAN.md",
+      "size": 21036,
+      "sha256": "68063375c4e8ea4a13937b5b6825b448558178568032a21da5bd96c24af5ab54"
+    },
+    {
+      "path": "docs/PLUGINS.md",
+      "size": 6821,
+      "sha256": "8685d2eaedc2938db077045ef38611898814d1a20197501235a8ff9c3cc84cfc"
+    },
+    {
+      "path": "docs/Reader-djvu-native-check.json",
+      "size": 16696,
+      "sha256": "4c6399fae80113d5889de19247800ad43b94167a150df8fb09b7054d57eb630e"
+    },
+    {
+      "path": "docs/Reader-epub-engine-check.json",
+      "size": 4716,
+      "sha256": "1b7d3af1c706bbb1eff4f1892f5d55bc0dcaf327069b514ca7fdb863ddf5124b"
+    },
+    {
+      "path": "docs/Reader-final-verification.json",
+      "size": 166493,
+      "sha256": "0e49cab7357cb1bb0507b41e7e63629a19f1f91f7c477e841a45b051c4f592fa"
+    },
+    {
+      "path": "docs/Reader-format-matrix.json",
+      "size": 5930,
+      "sha256": "d4d004aef2ea5ad6fcf6ba82ca6327a79a621904cf943ea6b5b106ec6fcab412"
+    },
+    {
+      "path": "docs/Reader-live-api.json",
+      "size": 1574,
+      "sha256": "ec469a2b43584ee18d35a6e5b36b07453f69d19d2ea28998e469a9dec1b4b7f7"
+    },
+    {
+      "path": "docs/Reader-live-translation.json",
+      "size": 5082,
+      "sha256": "1f428f6a8d2490c662ba84398ba3d3b11d5a60fbd1f8bd6951499f9bb89bec93"
+    },
+    {
+      "path": "docs/Reader-selection-live.json",
+      "size": 3383,
+      "sha256": "22be68ac8eefb9255cc1ed28ecba35c70baa79d82f20bf80f9330310782327bd"
+    },
+    {
+      "path": "docs/SPEC.md",
+      "size": 3454,
+      "sha256": "c37ce5987d3105a2fe3743acfac879974518d5d2a41b694af11a796adb42b65b"
+    },
+    {
+      "path": "docs/SSOT.md",
+      "size": 22532,
+      "sha256": "f3fcd5f1de166b8d2d0595af5886dc46e4cd943c7398c557b31d839a4a412cb4"
+    },
+    {
+      "path": "docs/TRANSFER-WINDOWS.md",
+      "size": 5637,
+      "sha256": "efe531f0879a0d4fca57b431c5b7f84c88ecd8039340850fc5afe82cffe800d7"
+    },
+    {
+      "path": "docs/TranslateGemma-4B-before-fix.json",
+      "size": 1850,
+      "sha256": "8fdba6b1b51252aba8087154ad178c20ab8fe701ed8cda70680ed767172c626a"
+    },
+    {
+      "path": "docs/TranslateGemma-4B-live-test.json",
+      "size": 862,
+      "sha256": "190a43f8f07c28916d2004521402cfbe961793645f6db68e1cf9676ec94de701"
+    },
+    {
+      "path": "docs/annotation-hit-spec.md",
+      "size": 1561,
+      "sha256": "00cf93295cdf6c98fd33cfdb75118b741c05ca116b9ea6dac9549d130c9c4816"
+    },
+    {
+      "path": "docs/bookmarks-dom-results.txt",
+      "size": 2254,
+      "sha256": "439210fd39c536fa6a153a7a45092acfa76272de1d31a2016e5f38b81424847d"
+    },
+    {
+      "path": "docs/code-metrics-current.json",
+      "size": 21261,
+      "sha256": "e8d95504af4028da1ee1bf11b7aa2f3ad52b00f7ab003552ef901a63bc202889"
+    },
+    {
+      "path": "docs/code-metrics.json",
+      "size": 863,
+      "sha256": "d3dbf05017dbbd28cc4fccc5c7b7704d93441f17855a1926cacb395a0212d2ca"
+    },
+    {
+      "path": "docs/epub-reader-dom-results.txt",
+      "size": 2129,
+      "sha256": "16a8d9d01b1b9be9447181ce6ecef5238e4918c9cf153d9704c0f052bde26794"
+    },
+    {
+      "path": "docs/hy-mt2-1.8b-live-test.json",
+      "size": 834,
+      "sha256": "839cfb64f2d5bbe7b41de5ea374a09b84d158f91d45285dc4ebb9b4aab6cc338"
+    },
+    {
+      "path": "docs/library-dom-results.txt",
+      "size": 3067,
+      "sha256": "a4993caa92a6d8578948e448b169a1d665225962bdab69264ab74ece4eee83a8"
+    },
+    {
+      "path": "docs/library-tests.txt",
+      "size": 98,
+      "sha256": "fd8bbf5b7615b48521454e65a89be27e174345e6720fef00b759cbbec0f270eb"
+    },
+    {
+      "path": "docs/pdf-reader-dom-results.txt",
+      "size": 2225,
+      "sha256": "a47ecea41200df68ea9d878d23737a3b773be96b1790ef889ef7f7fd2dcf9fd0"
+    },
+    {
+      "path": "docs/plugins-ui.png",
+      "size": 87006,
+      "sha256": "b79284bb790797280f8f2cfcb5b9c01c912b9b3fcb441c8718de61d40cb5e29c"
+    },
+    {
+      "path": "docs/quick-translation.png",
+      "size": 36723,
+      "sha256": "a5ced99aa20bdf8df2c83cd96568d12679980cc22ea5f0744da99c003ec78d84"
+    },
+    {
+      "path": "docs/reader-books-test-results.txt",
+      "size": 271,
+      "sha256": "39734b720f44ae71dc9bade4ab1286b81a3d0ffc132f35540ff6aabce78cbe94"
+    },
+    {
+      "path": "docs/reader-settings-test-results.txt",
+      "size": 1012,
+      "sha256": "9a56bf07c12738ab789082363813649d29b30314c4aef5273cfd6637d767cf1e"
+    },
+    {
+      "path": "docs/reader-ui-spec.md",
+      "size": 1104,
+      "sha256": "fc37968d885f5f3364eb5d343277b132f43c981296b60de16bebb7da91d3678a"
+    },
+    {
+      "path": "docs/ssot-spec.md",
+      "size": 1938,
+      "sha256": "62bbf14fddd0b6f7be1fe082d02afa8a079cce3243a966843c4d497c97362f38"
+    },
+    {
+      "path": "docs/test-results.txt",
+      "size": 30496,
+      "sha256": "a9866914a3135d103256769facde2fda44ab16f2eaa5abb597d9d74b6b1333c2"
+    },
+    {
+      "path": "docs/ui-test-results.txt",
+      "size": 14278,
+      "sha256": "5a6e3fb62356f0e24b9827ae063fd8b443e993dfd2327dd7e3ff61aa559b88e5"
+    },
+    {
+      "path": "docs/Модели-и-качество.md",
+      "size": 7470,
+      "sha256": "a78065d40c49f38f2cf3b9b5661cc4ca8ef14cd9466501f0b0bd74e97b7865b3"
+    },
+    {
+      "path": "docs/Проверка.md",
+      "size": 2364,
+      "sha256": "f147c96c59388e772f6ecb3e828ab02e7931a9dc639b0d51584753770c3bec27"
+    },
+    {
+      "path": "extensions/text-tools/bookbridge_text_tools.py",
+      "size": 1597,
+      "sha256": "e09277302d7753639c18c7f22bc639abae0450385c4bc2eade35f8de9ec0fb3d"
+    },
+    {
+      "path": "extensions/text-tools/pyproject.toml",
+      "size": 539,
+      "sha256": "b1e6e0967d7f7a28862d0307ee59b3d57c78e56310961273d911b7783e3afbe1"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 228,
+      "sha256": "b3e04fc2db4ac5440d53381286c4442936f8bb8d383cd6e346df82cdb0ec75f6"
+    },
+    {
+      "path": "samples/classics/alice-illustrated.en.epub",
+      "size": 1475456,
+      "sha256": "69c757719102f175303e7e8b8e508f1466e9aa78ddd9afb05609d00150699b3d"
+    },
+    {
+      "path": "samples/classics/alice.en.converted.djvu",
+      "size": 11061101,
+      "sha256": "99b750abe57f4c401e68d6007fc213dcae7cf7664d1ab3e541f96766a45d1b8e"
+    },
+    {
+      "path": "samples/classics/alice.en.converted.djvu.report.json",
+      "size": 229,
+      "sha256": "66c94c5ffcb980bbe3008dc4a18401afdd2baafcb961983a925c34802acee51f"
+    },
+    {
+      "path": "samples/classics/alice.en.converted.pdf",
+      "size": 16591824,
+      "sha256": "4b0dc89cf712be899f6f77ed6839bfff846c2ede7b0083ee5e3880bb137ec1b9"
+    },
+    {
+      "path": "samples/classics/alice.en.converted.pdf.report.json",
+      "size": 389,
+      "sha256": "e8d5e6679f5880b0b8066660fcddaf20ed4675ae4a817275a270d21f226fc509"
+    },
+    {
+      "path": "samples/classics/alice.en.epub",
+      "size": 189249,
+      "sha256": "4f81245d31380ac1d6eafb9a321e3691369bc70985736ae4bccf849a4f784036"
+    },
+    {
+      "path": "samples/classics/alice.en.txt",
+      "size": 174311,
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    {
+      "path": "samples/classics/captains-daughter.ru.converted.docx",
+      "size": 183465,
+      "sha256": "7b906652c1029e60f2db50045ad3a2dbdf720c6ecb616d468b9d69c61748578f"
+    },
+    {
+      "path": "samples/classics/captains-daughter.ru.converted.docx.report.json",
+      "size": 337,
+      "sha256": "fb842e58b1c8c30884d5274e58b5d124df413350da59252e46f5a2fb8288a30e"
+    },
+    {
+      "path": "samples/classics/captains-daughter.ru.epub",
+      "size": 150894,
+      "sha256": "a2a3e7a24b635baa6782d878f6fa436a00860d9d8ebc1deec5ae0fe8f7b2d501"
+    },
+    {
+      "path": "samples/classics/captains-daughter.ru.fb2",
+      "size": 427099,
+      "sha256": "d7f19f8075117e1a3fb59a3658c5831650fc2a1ac753b2c2fcf6af4e24c6a08b"
+    },
+    {
+      "path": "samples/classics/djvu-export/0.djvu",
+      "size": 84921,
+      "sha256": "3a9a782bc8d242f72360083249ad717d79606f6ede75c9cd952cd6dc440312d5"
+    },
+    {
+      "path": "samples/classics/djvu-export/1.djvu",
+      "size": 113104,
+      "sha256": "d6504ec3a6c561aef1ea37ff35e8ad0ce422ef62ef10a770f593a66bf15f2d53"
+    },
+    {
+      "path": "samples/classics/djvu-export/10.djvu",
+      "size": 155178,
+      "sha256": "78c52373ba0f64aac1d3d0ed92e06ae965f9b2f00f9ef25c7b78f055e5ce5492"
+    },
+    {
+      "path": "samples/classics/djvu-export/11.djvu",
+      "size": 141509,
+      "sha256": "2ac7b2f8fb8c16cbdb2ab01594f65354103d27aa4ca253529980bef3f40dad09"
+    },
+    {
+      "path": "samples/classics/djvu-export/12.djvu",
+      "size": 154903,
+      "sha256": "e51f01023932a4b9fdcfda47197acc80955e21221002425e394fe9d76087967a"
+    },
+    {
+      "path": "samples/classics/djvu-export/13.djvu",
+      "size": 133393,
+      "sha256": "3065356b0596d911e02a8aafa8c992b50819b3ed56879468778d4715ca1a3f1c"
+    },
+    {
+      "path": "samples/classics/djvu-export/14.djvu",
+      "size": 53829,
+      "sha256": "6ddd96e0bf174a6b5420f16e5f1538b5acaa61de31716046c2d4009abab5283e"
+    },
+    {
+      "path": "samples/classics/djvu-export/15.djvu",
+      "size": 144500,
+      "sha256": "6fa72d7c7625207390157a4a32cbd9881ac1449211b748b5d5c0b22c785211f2"
+    },
+    {
+      "path": "samples/classics/djvu-export/16.djvu",
+      "size": 166192,
+      "sha256": "1b044e6df08e60522bf09d83ce8c5c40ff152747340ff58a15d8442a7a97b6d6"
+    },
+    {
+      "path": "samples/classics/djvu-export/17.djvu",
+      "size": 153789,
+      "sha256": "ca9aeba7d1a972fe80243eac4b2bc399f5b0e4bb7dbb6898f58151227c620c4f"
+    },
+    {
+      "path": "samples/classics/djvu-export/18.djvu",
+      "size": 144453,
+      "sha256": "7500e77700790e5d5d28bb040597134b3a24458355061aa8da1ef309414454b8"
+    },
+    {
+      "path": "samples/classics/djvu-export/19.djvu",
+      "size": 163529,
+      "sha256": "44230883fade66f6246c7f9e3df9c35a942cc05a501322dd5634e18abab4daf6"
+    },
+    {
+      "path": "samples/classics/djvu-export/2.djvu",
+      "size": 165982,
+      "sha256": "f8e10fa8ffc9574fe061394cdf4f539915e3a43abf98ae9beca3e4f11c5f53ab"
+    },
+    {
+      "path": "samples/classics/djvu-export/20.djvu",
+      "size": 165965,
+      "sha256": "05390951c88e3ab1414fcbada62331ee5398e7fd529d0309b5f90cfef1b9178e"
+    },
+    {
+      "path": "samples/classics/djvu-export/21.djvu",
+      "size": 151621,
+      "sha256": "5eecf5dfc9997eec13aaca91da334f52b35214bcdda3d241d03a05baf03f751d"
+    },
+    {
+      "path": "samples/classics/djvu-export/22.djvu",
+      "size": 120202,
+      "sha256": "3859be3881052785c36159a7cde33f80c3c7d2fc9d92c7d96163e28f60faef6c"
+    },
+    {
+      "path": "samples/classics/djvu-export/23.djvu",
+      "size": 128227,
+      "sha256": "1eb5b4cb42ef4a9876a9865e714afe2d3df4b7c392a6b990e17f60d9e4da85a5"
+    },
+    {
+      "path": "samples/classics/djvu-export/24.djvu",
+      "size": 127661,
+      "sha256": "5f0d44ebde9beb1c5cd91df96962ebe82aec1e7e0a5d6f3d055dacebfcd33a94"
+    },
+    {
+      "path": "samples/classics/djvu-export/25.djvu",
+      "size": 133541,
+      "sha256": "e875aed8db7a14e3215afdff31b1edf1b862822c1751c3dbfb1b4f87d7272244"
+    },
+    {
+      "path": "samples/classics/djvu-export/26.djvu",
+      "size": 141687,
+      "sha256": "e06de997a300fa44d157846094bf43e29d5a0d9aaaeb04987a49e1f3ee0f5952"
+    },
+    {
+      "path": "samples/classics/djvu-export/27.djvu",
+      "size": 161565,
+      "sha256": "70d92cf13c65caf532889b73f261d186f1dd6895e697c87f2bd45122ea7b359f"
+    },
+    {
+      "path": "samples/classics/djvu-export/28.djvu",
+      "size": 152366,
+      "sha256": "d514b524eb64af76f86dda3e2a2af5d4e9cd6b2ef96c77132e496f517be33929"
+    },
+    {
+      "path": "samples/classics/djvu-export/29.djvu",
+      "size": 131615,
+      "sha256": "6317478542b0f1a5223a91bc59d3095f1c0f6ca600c0061535e7f1f84ce977ca"
+    },
+    {
+      "path": "samples/classics/djvu-export/3.djvu",
+      "size": 170544,
+      "sha256": "601f6308b18fd687e360d737567df347f0c8013cd142b8bfbf76dad54f3623c5"
+    },
+    {
+      "path": "samples/classics/djvu-export/30.djvu",
+      "size": 138617,
+      "sha256": "a5b7f9a9b87b3fc5f4e5063cbece702a1d91c4f7ac4fb7a0df9114fb28f25ae8"
+    },
+    {
+      "path": "samples/classics/djvu-export/31.djvu",
+      "size": 144600,
+      "sha256": "35150f5a11578cb8fa7b7fca472834d0dbd8fa22cc07acdd45838adc578f0911"
+    },
+    {
+      "path": "samples/classics/djvu-export/32.djvu",
+      "size": 141256,
+      "sha256": "75b189c704999a97d849fc7904aa6b4d63ab821128223ece9dd43a5afb876a8e"
+    },
+    {
+      "path": "samples/classics/djvu-export/33.djvu",
+      "size": 135246,
+      "sha256": "abc831452394dabbf6c736c10de6f26ec577e805951c80e58394200e4ecd237e"
+    },
+    {
+      "path": "samples/classics/djvu-export/34.djvu",
+      "size": 139653,
+      "sha256": "f319865e15a857f5daa3a8d42bf51a01e2dbf87e850b39549d09454409272cb2"
+    },
+    {
+      "path": "samples/classics/djvu-export/35.djvu",
+      "size": 129357,
+      "sha256": "a65de9820ccc9231619705583d7a31ce5deac3b7089c272e3ce593050a598979"
+    },
+    {
+      "path": "samples/classics/djvu-export/36.djvu",
+      "size": 127461,
+      "sha256": "9786fc7a7d4728f0d17962212df047acb65bbe949642632b98d293843bfb85ce"
+    },
+    {
+      "path": "samples/classics/djvu-export/37.djvu",
+      "size": 120705,
+      "sha256": "c3f145512b840b5a4417719e3b8b7d4f9062be1ceec673dd9667c8678ee8fdad"
+    },
+    {
+      "path": "samples/classics/djvu-export/38.djvu",
+      "size": 122395,
+      "sha256": "b76793cfd04cefde39a3acec194a52ff0832856913c57f17c61915c001aea1f3"
+    },
+    {
+      "path": "samples/classics/djvu-export/39.djvu",
+      "size": 145271,
+      "sha256": "a85a3e91c7decc7d48e6b2d27f9bac0883aa3e4024247b2a393fd6f9aa1cc377"
+    },
+    {
+      "path": "samples/classics/djvu-export/4.djvu",
+      "size": 145049,
+      "sha256": "267c5ef62c2c935c9d37435eb971a34472291e280a4b77361a7d9a3486bbfba5"
+    },
+    {
+      "path": "samples/classics/djvu-export/40.djvu",
+      "size": 138256,
+      "sha256": "c475b1a5e0b0cfaf5340efe9dffeb42e0990c39ffe5bb1bbe7a69fd8342465e8"
+    },
+    {
+      "path": "samples/classics/djvu-export/41.djvu",
+      "size": 145769,
+      "sha256": "07f37d53ac9ef66766865b924cc9fcf4f6b76ad40e26a4fee4a24b3561dcc788"
+    },
+    {
+      "path": "samples/classics/djvu-export/42.djvu",
+      "size": 143448,
+      "sha256": "66a6462849d334480962f86cf4ebe31bf9294ef39b7f2708827d87e1d97e3705"
+    },
+    {
+      "path": "samples/classics/djvu-export/43.djvu",
+      "size": 129606,
+      "sha256": "abfe3a1fa0c94ec6c2712a1ad7dff4fdb84a0c10f4d84c70dec316a227649e6a"
+    },
+    {
+      "path": "samples/classics/djvu-export/44.djvu",
+      "size": 157147,
+      "sha256": "66d0afac5e9a8772149c2d99cd1699a474910b1d257ee70e3ecc6aa768c05852"
+    },
+    {
+      "path": "samples/classics/djvu-export/45.djvu",
+      "size": 131830,
+      "sha256": "43dbd9b6c39cb3b5b836ad691920b24f897b80461623e464ba0d4f447b37389f"
+    },
+    {
+      "path": "samples/classics/djvu-export/46.djvu",
+      "size": 145253,
+      "sha256": "ab2d0aa819b0991ac66dcb12d2545fa87056c5e9b60787cf8cffdd73b4b7952f"
+    },
+    {
+      "path": "samples/classics/djvu-export/47.djvu",
+      "size": 139637,
+      "sha256": "cac6e69b20af6f25d264f13ffd1f4c3ba34dba19c3dbfbf9934426a5f3e60c0f"
+    },
+    {
+      "path": "samples/classics/djvu-export/48.djvu",
+      "size": 145263,
+      "sha256": "3c75416227f0756176d0831bafb511455c35633e8c80e119bae086210f9f379e"
+    },
+    {
+      "path": "samples/classics/djvu-export/49.djvu",
+      "size": 144486,
+      "sha256": "fb5e09fef58228c73109c90fbdfb7bd9f04e190f68663b9b2336aa7951d41e4b"
+    },
+    {
+      "path": "samples/classics/djvu-export/5.djvu",
+      "size": 160269,
+      "sha256": "e26dcdeb1056cdbc20430519204fc503a18a875f1b57820a7a4cc5e52a441a57"
+    },
+    {
+      "path": "samples/classics/djvu-export/50.djvu",
+      "size": 137345,
+      "sha256": "70548eb4b58403cec7f762d2c72535a095b89ce8a9bbf010293b8d63608ddd69"
+    },
+    {
+      "path": "samples/classics/djvu-export/51.djvu",
+      "size": 126318,
+      "sha256": "4015a23bd6eb540a5ccb89a979cc521050c07d649cf1ff5d0ccc259b0787d0de"
+    },
+    {
+      "path": "samples/classics/djvu-export/52.djvu",
+      "size": 116630,
+      "sha256": "c633453a2925b7a0e370b02a295bacce12776a1321d9d7bbc46151aac2736bea"
+    },
+    {
+      "path": "samples/classics/djvu-export/53.djvu",
+      "size": 130468,
+      "sha256": "1fe11c613ed3da81291dd3ce26f0f185e3e72e043a191c108e4c2f3a25e63d2c"
+    },
+    {
+      "path": "samples/classics/djvu-export/54.djvu",
+      "size": 131354,
+      "sha256": "8d72d51194ca3f49586d78650fdf92eda20be1393ce0c74bc45d34d07ae26f42"
+    },
+    {
+      "path": "samples/classics/djvu-export/55.djvu",
+      "size": 147726,
+      "sha256": "d0c72004515954def6a513e59a4f1bd5c861ca3e566267efb2ecb8fe98dfc27f"
+    },
+    {
+      "path": "samples/classics/djvu-export/56.djvu",
+      "size": 129130,
+      "sha256": "d3c123c255b1b4e50edccd644c3331c171cb5c491f1d2b2582dbbdc7e2d0318f"
+    },
+    {
+      "path": "samples/classics/djvu-export/57.djvu",
+      "size": 151187,
+      "sha256": "3ede5f213d7d0247ea05cf8f360ce65dbcf7e99ebfd2a238a1a5f2b98febdfc3"
+    },
+    {
+      "path": "samples/classics/djvu-export/58.djvu",
+      "size": 131563,
+      "sha256": "fe2c47e92ae93a1e48b241a7c4d3c1e50a8ff55685e1200d7a604424ccc8b7c8"
+    },
+    {
+      "path": "samples/classics/djvu-export/59.djvu",
+      "size": 131358,
+      "sha256": "38a8c89fa3567b72c7ff6d5e828a6500c5d779bcbc988b776ccc55038f64e69e"
+    },
+    {
+      "path": "samples/classics/djvu-export/6.djvu",
+      "size": 121368,
+      "sha256": "19c86878a219595db6137d4984664b66cdff3b4ad9ecdd8144a0032b49a06147"
+    },
+    {
+      "path": "samples/classics/djvu-export/60.djvu",
+      "size": 154490,
+      "sha256": "16faef9ba592e2a8a7ea0e489c17e14b08da6f2248b2c8d024d9f181ad101a75"
+    },
+    {
+      "path": "samples/classics/djvu-export/61.djvu",
+      "size": 117789,
+      "sha256": "baede20c4202242d80680f5fa1fde45244e5cc8e16174809a089b072855f143d"
+    },
+    {
+      "path": "samples/classics/djvu-export/62.djvu",
+      "size": 136268,
+      "sha256": "503cb3d60dcc9eeca6000a3522c7c297a28ceeee54a500ccec75ad555f89f60e"
+    },
+    {
+      "path": "samples/classics/djvu-export/63.djvu",
+      "size": 123807,
+      "sha256": "8dcccffc6bfae5bd0e9e0f2ed9914585401679d9a23418b2b704bbe1c98f4de2"
+    },
+    {
+      "path": "samples/classics/djvu-export/64.djvu",
+      "size": 132537,
+      "sha256": "a66cdcd88f1c0b478627b575138a8dc2f418d7801373d9da40853605bf34a702"
+    },
+    {
+      "path": "samples/classics/djvu-export/65.djvu",
+      "size": 151224,
+      "sha256": "6e2d5cc5b72ef9afcf9f541bac3f0bf8bb7f423998680f713648ce4b0d477293"
+    },
+    {
+      "path": "samples/classics/djvu-export/66.djvu",
+      "size": 123356,
+      "sha256": "2049424d8d5876c9d9600fd78b0062a171c858a37d53a346daf8fbcb2c3458e6"
+    },
+    {
+      "path": "samples/classics/djvu-export/67.djvu",
+      "size": 98144,
+      "sha256": "60edc00564b759ca61a948a5c80ba6e5708160e8183069e384ecb391cb1e7d0e"
+    },
+    {
+      "path": "samples/classics/djvu-export/68.djvu",
+      "size": 148579,
+      "sha256": "1d9b521a0e8019aec5a86b7b2e87ca693d89e6beab8ddcff5401904d08eaa888"
+    },
+    {
+      "path": "samples/classics/djvu-export/69.djvu",
+      "size": 138774,
+      "sha256": "a32f3e51be53fbbb1b8fa0626ee456de65d897216bf5b81c39b9f141e40f8bbe"
+    },
+    {
+      "path": "samples/classics/djvu-export/7.djvu",
+      "size": 151204,
+      "sha256": "8cc36d898127a9546b5aaa2bc06d4c4e6d563f03f2aad608ea69a4c1e7a5dbd8"
+    },
+    {
+      "path": "samples/classics/djvu-export/70.djvu",
+      "size": 168060,
+      "sha256": "143dca0d0041ecc413a54ac1b3f4891d006e34e34dfa118cb3f500877159dd47"
+    },
+    {
+      "path": "samples/classics/djvu-export/71.djvu",
+      "size": 185876,
+      "sha256": "35c7c4d6e3faf21bec37514e2faeaae444c26b2e6a0b170a8db8ff2c62e6a32a"
+    },
+    {
+      "path": "samples/classics/djvu-export/72.djvu",
+      "size": 197568,
+      "sha256": "9e70ba7b894609a8c843190374897a94ddead942dc24be6324c6eb8094d3c81a"
+    },
+    {
+      "path": "samples/classics/djvu-export/73.djvu",
+      "size": 180972,
+      "sha256": "b0042ec88a1317f1c1dd409bc8c0bd30fa4d17793468e48f2a857552d1a26c3a"
+    },
+    {
+      "path": "samples/classics/djvu-export/74.djvu",
+      "size": 188402,
+      "sha256": "4f5408ae1b6d7e5f3a4e5cbf814306f541ccec0ce7335bc5e7d0d04b83325b29"
+    },
+    {
+      "path": "samples/classics/djvu-export/75.djvu",
+      "size": 189815,
+      "sha256": "b2da30d5bd97d938989f207af7cc31092d78b8d572c1ddd419d5c9895b33c4fd"
+    },
+    {
+      "path": "samples/classics/djvu-export/76.djvu",
+      "size": 177282,
+      "sha256": "37703453d0cf19405fa365bcadffd4dd97c8324811df4fccb9f95cbf48ea04e2"
+    },
+    {
+      "path": "samples/classics/djvu-export/77.djvu",
+      "size": 18210,
+      "sha256": "3530e794f146c803eea2c66b67d8c8298527b3204c721c94a361c1855c309ff8"
+    },
+    {
+      "path": "samples/classics/djvu-export/78.djvu",
+      "size": 91609,
+      "sha256": "2aad4fe35f86bab75673fb1ac342752cfb4da22a8880b79694f63099a9c4500a"
+    },
+    {
+      "path": "samples/classics/djvu-export/8.djvu",
+      "size": 147600,
+      "sha256": "42c273571d8b04ae8c805ff95026fbf9af505e7193047d3d8843655d1b33cabb"
+    },
+    {
+      "path": "samples/classics/djvu-export/9.djvu",
+      "size": 153826,
+      "sha256": "28d8d812cea67904322aabe9ad6c542c76e830f3612a76ac3cc4452a84220de8"
+    },
+    {
+      "path": "samples/classics/djvu-export/book.pdf",
+      "size": 16591824,
+      "sha256": "4b0dc89cf712be899f6f77ed6839bfff846c2ede7b0083ee5e3880bb137ec1b9"
+    },
+    {
+      "path": "samples/classics/djvu-export/book.pdf.report.json",
+      "size": 75,
+      "sha256": "793e701b83af47648545ff057d776805bdc5a56e6498265906f91f2740165fc8"
+    },
+    {
+      "path": "samples/classics/sources.json",
+      "size": 4456,
+      "sha256": "6b39a3678e99a908973a258485ecdf5b5249a1388e48b21b0e5849e9276cc032"
+    },
+    {
+      "path": "samples/classics/war-and-peace.en.epub",
+      "size": 1832521,
+      "sha256": "0353122c5a554193a8a777d8156e7a02d9c2014cce90b26891e2057edd30556c"
+    },
+    {
+      "path": "static/app.js",
+      "size": 5263,
+      "sha256": "6d11f3f9fadda2d83d5ad2d76f4fb9dcc5802ade7fece2244de0982b587d91c0"
+    },
+    {
+      "path": "static/components.css",
+      "size": 8765,
+      "sha256": "5d0809f01a6e4ce5a3c6ee5cbd1927628eef22dd94ff29840dea052505ef3e66"
+    },
+    {
+      "path": "static/library-picker.mjs",
+      "size": 1073,
+      "sha256": "ca6ebe69764d96aeb387058a16e99f141087779e985a95a0b0eb926d82f17531"
+    },
+    {
+      "path": "static/library.mjs",
+      "size": 12751,
+      "sha256": "147ec65c7cf491f349800f5bb241e5747e837abb5e0502e6804dcae64efaed7d"
+    },
+    {
+      "path": "static/plugins/workspace.html",
+      "size": 21506,
+      "sha256": "86e2b3d8243f49a02129dc8e4337b8f944532966fe7f5bf786f136f71b8c9744"
+    },
+    {
+      "path": "static/plugins/workspace.js",
+      "size": 55491,
+      "sha256": "b553dbb1d6f8a336dc251dd8b904abb1e7f0e37bd65b0ddc4843a5e7d16ea9f9"
+    },
+    {
+      "path": "static/reader/anchors.mjs",
+      "size": 2849,
+      "sha256": "830c723296367ca17e8d5a5832fe766100b828cb633c99133c65dcd151cb63fe"
+    },
+    {
+      "path": "static/reader/annotation-manager.mjs",
+      "size": 6219,
+      "sha256": "47504289dbf20c84f498e7758dd01ac9926c943046449410822c12aae9addf09"
+    },
+    {
+      "path": "static/reader/annotations.mjs",
+      "size": 6812,
+      "sha256": "0b1d70cea3109a4c553a9134ce52d71691e52f4aba074bf1e8ba5e940cbe59e2"
+    },
+    {
+      "path": "static/reader/bookmarks.mjs",
+      "size": 7541,
+      "sha256": "6c840c62986051b6344916d2a121ee98eddce6e50fb3b80540d3a1c9ca8336d4"
+    },
+    {
+      "path": "static/reader/chrome.mjs",
+      "size": 10740,
+      "sha256": "64700b64431503960e7e016ab94010386e044700bd121344a4208d25d50547fd"
+    },
+    {
+      "path": "static/reader/epub-reader.mjs",
+      "size": 21254,
+      "sha256": "f4d51e7e7adafb5db79103abc26c5e8dbe8f8c45feb76c512ec976cb34308cd0"
+    },
+    {
+      "path": "static/reader/epubjs/dist/epub.min.js",
+      "size": 223875,
+      "sha256": "06eae15745107b4aa508c95538275251f69bfb9f1175621fc458d9f42ed082d4"
+    },
+    {
+      "path": "static/reader/epubjs/license",
+      "size": 1516,
+      "sha256": "8663e726f4194e1a34913b223c2e4745ed06f3ec645a66a41ab70b735070b692"
+    },
+    {
+      "path": "static/reader/index.html",
+      "size": 3491,
+      "sha256": "11e95f2c27c1526f90914b29ca14a57167379e37543475d154ebed467f02f056"
+    },
+    {
+      "path": "static/reader/jszip/LICENSE.markdown",
+      "size": 33753,
+      "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+    },
+    {
+      "path": "static/reader/jszip/dist/jszip.min.js",
+      "size": 97781,
+      "sha256": "7f839b2d4688b845c105ebf5d2f9803075f91ea0fe72bdaac176c3a04dd3d2c1"
+    },
+    {
+      "path": "static/reader/loader.mjs",
+      "size": 3648,
+      "sha256": "f29787489949c7c217c89cfcfa2738bd14d2ce4c3aa05e6ac1b89bc03a3266e4"
+    },
+    {
+      "path": "static/reader/navigation.mjs",
+      "size": 2320,
+      "sha256": "38fdc1018b7a15b45b94ceb7a6b6a58170a055ca8c953766dfaac92eba2e8d96"
+    },
+    {
+      "path": "static/reader/overview.mjs",
+      "size": 12587,
+      "sha256": "d8fe1136331ae35ec7ce49eb46abee30608b57e2b91fcd631b04921ecd640f39"
+    },
+    {
+      "path": "static/reader/paper.mjs",
+      "size": 2777,
+      "sha256": "bf1a2246aea07e7faba8f70ddbef61d27b3fe17b9370ff3d1f10a63cf11a33c0"
+    },
+    {
+      "path": "static/reader/pdfjs/LICENSE",
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78-EUC-H.bcmap",
+      "size": 2404,
+      "sha256": "d92a261336dc18b8c03a46eb4d462382d33f4338fa195d303256b2031434c874"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78-EUC-V.bcmap",
+      "size": 173,
+      "sha256": "61670bebc4e4827b67230c054fd0d820d6e30c3584d02e386804e62bbedc032a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78-H.bcmap",
+      "size": 2379,
+      "sha256": "ece6415b853d61e1b2560165151407d35cf16e6556932b85a13ea75276b77402"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78-RKSJ-H.bcmap",
+      "size": 2398,
+      "sha256": "696b1f973c97623496703809eaaa5f9b40696c77540057413f4b826a08edfa7b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78-RKSJ-V.bcmap",
+      "size": 173,
+      "sha256": "53cb6d560ab377da48cf65d6dcacb0bdb31f13fab7066c580de38c12a73a7ff9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78-V.bcmap",
+      "size": 169,
+      "sha256": "289000f02fd34872b6975503217f33abae6bee676e7d28f640473a67c8db1712"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78ms-RKSJ-H.bcmap",
+      "size": 2651,
+      "sha256": "a2442595218f5f8bd8e1b42188e368587d876cfe0cc4cd87196f077c878f72e2"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/78ms-RKSJ-V.bcmap",
+      "size": 290,
+      "sha256": "f8ddceba96bfd9d3740bd1789ee30d1f47c78371520a8084f71f7df58f19be0b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/83pv-RKSJ-H.bcmap",
+      "size": 905,
+      "sha256": "44040051ec818fe09b9703472bea72efd2759d5eeb5ff0d77c718d6bb5e6d1df"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/90ms-RKSJ-H.bcmap",
+      "size": 721,
+      "sha256": "c13e043e85ff715b75bb03801e8fd0fb8f3a75e4a48496faa6baaf92b5b48ba1"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/90ms-RKSJ-V.bcmap",
+      "size": 290,
+      "sha256": "499bb916ce1adbe4289b6e5811f4dc20eb238cdc2ffad20cf26ae56716885bab"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/90msp-RKSJ-H.bcmap",
+      "size": 715,
+      "sha256": "7b8b3b8bbf821702e9a4df9f3596ce292380c8c1b0925dedadbb4e4b2d80498b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/90msp-RKSJ-V.bcmap",
+      "size": 291,
+      "sha256": "6296c2b5c07dca8128e96d5296d621a3268803d4fa0e5812a21e52fe2802aacb"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/90pv-RKSJ-H.bcmap",
+      "size": 982,
+      "sha256": "fb5103f03d3a34547e18d316e52b6d9b26e485c662999222f84d2ba54c2e4fa8"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/90pv-RKSJ-V.bcmap",
+      "size": 260,
+      "sha256": "7bcb5ad2ba55b9662ce379e16c2d9cc2b82d621a579807353741172e4af615c2"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Add-H.bcmap",
+      "size": 2419,
+      "sha256": "a2ffab28b990998181bcca9b0e914bb2207820f100ae31d5c469444892e5ad8e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Add-RKSJ-H.bcmap",
+      "size": 2413,
+      "sha256": "b29f4b52e2465d0485856d5e69f1ba69927deb2848d8fd328c8035583b35bb7e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Add-RKSJ-V.bcmap",
+      "size": 287,
+      "sha256": "2aa2232c283a3f5d0997c2834a36cead0b79ce2657944cfeed08140c293460ff"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Add-V.bcmap",
+      "size": 282,
+      "sha256": "25125d3b1be64e86b2df5b3344170b45a42bcaa0b46e43a34314ef73c166e542"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-0.bcmap",
+      "size": 317,
+      "sha256": "8c65be9d51a9f269a547dc12460707aaf4031ab67ebe8a2900f4b4cc6b3e450e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-1.bcmap",
+      "size": 371,
+      "sha256": "73152bc1a59cc594b414ac6068be48e5512b96ae85920c40e32a99269fdb0c04"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-2.bcmap",
+      "size": 376,
+      "sha256": "a1b8d353bdef9584c820464e8f1c9e2013d64ebf433cba0aa831dddf515818c2"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-3.bcmap",
+      "size": 401,
+      "sha256": "2ffc0c75c79fafde506163d3c08c390d183251009f3fbf6ae50d1167d14b9570"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-4.bcmap",
+      "size": 405,
+      "sha256": "98a1f470c878c6b9691a4d7aef776af8ac9b55f5587c9fafa00547f3bf655716"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-5.bcmap",
+      "size": 406,
+      "sha256": "ddd6e29955eb8cb545f2ebd09c628c3bbda5023256eda1b728f743c75fb77829"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-6.bcmap",
+      "size": 406,
+      "sha256": "317bb2db71e0e5b7b0c47b75de1da915c2e22f65f0c0861507f9ca7ba238f8a2"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap",
+      "size": 41193,
+      "sha256": "e665837f2197c6bd08cd8955ad4d6932cee2398e2e328b25b00e6bfb3bd72af9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-0.bcmap",
+      "size": 217,
+      "sha256": "8b81cce8a11d510e505704953cfa4e4ab080c1a0cab991145a3512ee433946b9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-1.bcmap",
+      "size": 250,
+      "sha256": "0426983081788ec7202703e71f1efa4b860f75b936994236010b39d89251a81e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-2.bcmap",
+      "size": 465,
+      "sha256": "e67b37a83b160ab3831306a71a605893b24454ee81ac9b6123bf2d3984d268d5"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-3.bcmap",
+      "size": 470,
+      "sha256": "aa299afc3e12a28726147305f191be28c7498078c8b182ece7886ac79cd99078"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-4.bcmap",
+      "size": 601,
+      "sha256": "8fbd7d74c2ddb1350c1cecce54a73fde3f5453093d4bed445283ec0033d2097f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-5.bcmap",
+      "size": 625,
+      "sha256": "c22cb2fcff24112fa31dab2111bdc51957006576d31aad5a25e67793ac01428c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap",
+      "size": 33974,
+      "sha256": "20507620260c0c935c35afc1e70e5888aa7125d5ec7ffc03cef1959feb2c1641"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-0.bcmap",
+      "size": 225,
+      "sha256": "464f08905236f5703b1f5cf8358767c8b18e6bcc808840d081f1de2c7ab38134"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-1.bcmap",
+      "size": 226,
+      "sha256": "4c823848722187d1ffe75ae3f5f9126ccd2d7895a05fad14c919fb119e037008"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-2.bcmap",
+      "size": 233,
+      "sha256": "7810fb808e367e70429e90a9478fe6a3fdc3e214f25c7582ce9c2da6a242315c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-3.bcmap",
+      "size": 242,
+      "sha256": "84deb1828711ad3d390c9899c38abce1bf619d65ff7bf1a326ec95acc45f08f8"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-4.bcmap",
+      "size": 337,
+      "sha256": "3f8a4f974919c2b8bae5d10175ffa2673be140481e00840542c85d48ef184067"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-5.bcmap",
+      "size": 430,
+      "sha256": "1d3ce4ff28d977f8cf37a912ae4ec811f4175c3167b1ec0b2567feec3e79e1db"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-6.bcmap",
+      "size": 485,
+      "sha256": "5609797b9401b30be72ef9645da62a87829f058c3be4b5c623383119f584b1d9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap",
+      "size": 40951,
+      "sha256": "66c5d0dc4964f4093e77b194023f3a0f689324028ec8330e1e1d0570bcba7c2f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Korea1-0.bcmap",
+      "size": 241,
+      "sha256": "dfb8c3874f0e5a8c3acf597d2c12d2b63e90bc5e4f0fce990ec4c56077d80b32"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Korea1-1.bcmap",
+      "size": 386,
+      "sha256": "62f277b7b1c441c007797ae707d5c37258d029ce4661a2b911e2e1ee35e6adc1"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Korea1-2.bcmap",
+      "size": 391,
+      "sha256": "1d77068af462f96d7ad28ad7e7d43eef6423c685b479d7dc25ff5df38db0380d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap",
+      "size": 23293,
+      "sha256": "857b723088be97255053562bfa41bd1075a7f7910d3bab59a0645c8bbc7060ff"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/B5-H.bcmap",
+      "size": 1086,
+      "sha256": "718ad0ffbef4c34f8f3f31292c462e519cd567a5511fc8b346c60010d64f4ef9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/B5-V.bcmap",
+      "size": 142,
+      "sha256": "b5c37383517477620ced927b6b4ffd4f4cc6230d8051b5b46a21d6768e07f7d8"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/B5pc-H.bcmap",
+      "size": 1099,
+      "sha256": "bab6028aead1d6149400e904ab10cfd319082d826473ed4c582c8eeed920f17e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/B5pc-V.bcmap",
+      "size": 144,
+      "sha256": "41543142b9767f3b76133899fc8453282b01ad3c653acaeea42d78c5a7d08c63"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/CNS-EUC-H.bcmap",
+      "size": 1780,
+      "sha256": "e8f89cd61e6486b948205da46499d659ed0aed949b7095fd3c8e95ffe2b0e7a9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/CNS-EUC-V.bcmap",
+      "size": 1920,
+      "sha256": "cae422bec2ac6dbe86bf921cec942bacd2d0b733ffcca5f91b3ba14e917025a0"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/CNS1-H.bcmap",
+      "size": 706,
+      "sha256": "e8487971ab20cd16f3de3e8ac56ec994b72b658ad113f2818239dfd5108f501a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/CNS1-V.bcmap",
+      "size": 143,
+      "sha256": "42df8076aaa7574505e7304af83a3323ec032c4177d64b1309db8c043d594a8a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/CNS2-H.bcmap",
+      "size": 504,
+      "sha256": "bc6024d274d440f0625c69e25f37036ef6cb6689432ceaa160d3432a2a716ca7"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/CNS2-V.bcmap",
+      "size": 93,
+      "sha256": "2e4f70a8afd23a121030fc2e5b5f3816e903b11e7ba8b8c09654b31c80399c38"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/ETHK-B5-H.bcmap",
+      "size": 4426,
+      "sha256": "d2f10fa519336bc4efcc7b6deb9604b75429946b40d82e311cb3a97a1994c89a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/ETHK-B5-V.bcmap",
+      "size": 158,
+      "sha256": "1fea3fd0d9f0f679f80505800851ef2e4131d81127e18c006938ffa2f4c8b247"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/ETen-B5-H.bcmap",
+      "size": 1125,
+      "sha256": "87ee6b3f5bfda5fe26fa35431264c7d73070d10dbbf398a75185d63ae322c18d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/ETen-B5-V.bcmap",
+      "size": 158,
+      "sha256": "47dc0d2c21e3bde317947aec1675ceabc1d5460a60bf9c24334b8c407a17172c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/ETenms-B5-H.bcmap",
+      "size": 101,
+      "sha256": "d5f5a73da4173b7da9a3a20e16f26f9cd5d12deb1553409919e0cec6fd37fdee"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/ETenms-B5-V.bcmap",
+      "size": 172,
+      "sha256": "18252fca90f472f479af1bddd60d6ab51c8e1b55dcf6845951426504934543e0"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/EUC-H.bcmap",
+      "size": 578,
+      "sha256": "f9939cd57fccdc65c5d9f4c205fd497ebdbd283643308da5663801a8c1d9c595"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/EUC-V.bcmap",
+      "size": 170,
+      "sha256": "1283a50a706507c4436da83ede9ad7a4440be25378f2e96f6c81a430081426a3"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Ext-H.bcmap",
+      "size": 2536,
+      "sha256": "4000ed4e61a1c668ef453bbd0603cfa383defa793abd46a57ed870d7f527350b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Ext-RKSJ-H.bcmap",
+      "size": 2542,
+      "sha256": "e0d2f0df337660e73813238dd4a725f11f0621b90f3273857db253d0e7694caa"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Ext-RKSJ-V.bcmap",
+      "size": 218,
+      "sha256": "f617a22b6d67febb187990952006c91a9f5a4db21155d268c656252d0c21985d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Ext-V.bcmap",
+      "size": 215,
+      "sha256": "c2087fb845a9e3acea0c2922cd40e6af67e11957bec74dcd597f1285edd490ce"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GB-EUC-H.bcmap",
+      "size": 549,
+      "sha256": "928bad06fd84a48f5ba7150d7716609119fb660f2aaa73eccad81ddab9b9d203"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GB-EUC-V.bcmap",
+      "size": 179,
+      "sha256": "a9ad88ac2479da529b16dc48abc5952332e27bc355335f91df5729a587533324"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GB-H.bcmap",
+      "size": 528,
+      "sha256": "1018c777a8910b5bb46d7d54a4aee9d51ca5cff8addb2b41c969d9101cb3fd1c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GB-V.bcmap",
+      "size": 175,
+      "sha256": "0b96789143c0bbf9f1641ae7165b3456dccd14dabffcbb0bd654d5bf6f94f863"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBK-EUC-H.bcmap",
+      "size": 14692,
+      "sha256": "2103fed28650ede096a2281104a1a8a4304dae0db414342c636867522307123b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBK-EUC-V.bcmap",
+      "size": 180,
+      "sha256": "a7fd35dd14d9dbdb955f34e6c0630618b6620dfd09d4283b2f65a65ce77fcaea"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBK2K-H.bcmap",
+      "size": 19662,
+      "sha256": "3d919ae72af16c5cc6846ec87a4326a9f125e493c59d3628429d35c2c95fe8c4"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBK2K-V.bcmap",
+      "size": 219,
+      "sha256": "b927fdfd595c07ce9158bf2ec13f4641b2e83b01c70989dadfabd6ed7c6ac2dc"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBKp-EUC-H.bcmap",
+      "size": 14686,
+      "sha256": "d15ebd8e81fb4fe8a244f1b1e877922e03500ac69eddf5001093e502430451d2"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBKp-EUC-V.bcmap",
+      "size": 181,
+      "sha256": "fdc736d46e642625dccc8ad8c59f2c69fc7db7a13f2e799c6c6b779e707bb97a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBT-EUC-H.bcmap",
+      "size": 7290,
+      "sha256": "dc5f44e48a39f3367ae28665027d8ab1d8cedb5a9dcc5068a900acd6709f60f9"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBT-EUC-V.bcmap",
+      "size": 180,
+      "sha256": "a1ad24e63653b8aa388c18fa5e498f007564e43dde699a9f91ccb4645c999be8"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBT-H.bcmap",
+      "size": 7269,
+      "sha256": "8afda745a505763f3ff54c8126eeb48ef376ea9ed07d9f42ff9a22c5c547ec57"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBT-V.bcmap",
+      "size": 176,
+      "sha256": "cdc2ec5c3c7c7033290c9a8894878202f08674eb9b1ae7d36218430326768771"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBTpc-EUC-H.bcmap",
+      "size": 7298,
+      "sha256": "7b23e2f7bfdb6c918f567b7324bf858f398bd8cd5f268d74ece19a3c91bf4f32"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBTpc-EUC-V.bcmap",
+      "size": 182,
+      "sha256": "d7a1b13ead9ab511cf2cd01de6ce8b02aa8e8767e84895337d7a3b67f039f93b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBpc-EUC-H.bcmap",
+      "size": 557,
+      "sha256": "3c4a4eb82f05abe51f6650985c630e180438bfdd491318f5d20d2ec29236e1c3"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/GBpc-EUC-V.bcmap",
+      "size": 181,
+      "sha256": "215bdfa2842705624b4cf4cd29b8e3c720f1e192365e0305c11030a424c84d7c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/H.bcmap",
+      "size": 553,
+      "sha256": "a0233e21047ec00b852125b243cbcf30abee511155b6d8159c24f944384bc9ee"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKdla-B5-H.bcmap",
+      "size": 2654,
+      "sha256": "5242bce18fb13ab4cc59b146a03eba36e4ce42667eeff09e10981a9d2aa4996b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKdla-B5-V.bcmap",
+      "size": 148,
+      "sha256": "2e0537f786c0791d41a925f72bad2d4e7268aa6cbf15a1400a722672cec38e2c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKdlb-B5-H.bcmap",
+      "size": 2414,
+      "sha256": "fdc8159984bf5dbe475c0d5dfcb621ecee4dea07c38c668bd77f4c679e23b9b3"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKdlb-B5-V.bcmap",
+      "size": 148,
+      "sha256": "b249eb9dcb915ab45057c5d4d7aa55ef88d0efbb092af6bae0b2d4705d139abf"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKgccs-B5-H.bcmap",
+      "size": 2292,
+      "sha256": "ab64c7fc5e9b2e97750cc4f269b0da14fd8649e49151b7598c8df86599bac591"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKgccs-B5-V.bcmap",
+      "size": 149,
+      "sha256": "02ebdf7cdffb5395fb21091cd58a013a18ae5388922822f9dc6292ef16b98956"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKm314-B5-H.bcmap",
+      "size": 1772,
+      "sha256": "bfd8bbde6b36a9da4c1c902c74121a30d9807a7079a00eeea218be6adc223cef"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKm314-B5-V.bcmap",
+      "size": 149,
+      "sha256": "2a64a815cfb6fdd480674a868762e3d161fda17543b20c9209978559f0667164"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKm471-B5-H.bcmap",
+      "size": 2171,
+      "sha256": "49d7c037758826b5b6c0fa329c35bbf25d3943197754e72ecd30c6fb04d745e6"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKm471-B5-V.bcmap",
+      "size": 149,
+      "sha256": "be24c109e78aa4fe3c1f27d30aab3ed0741e783fa1b6b6c2719741072b54b132"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKscs-B5-H.bcmap",
+      "size": 4437,
+      "sha256": "08599378f41d96b40537adef6e6edcc4a787bc63f5accf47c026df4905a13914"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/HKscs-B5-V.bcmap",
+      "size": 159,
+      "sha256": "d073542b7dad1c4cbf01c1af5f0cd13218d1281a491956e310c55702fc8705c4"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Hankaku.bcmap",
+      "size": 132,
+      "sha256": "b454701f7aecd7856769016dfd04ca64280a060f2c67a2466d50b4395d24974e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Hiragana.bcmap",
+      "size": 124,
+      "sha256": "2ed669394756dd9458651cd9995ab29ab691ecb7686659003306cdf22767a414"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSC-EUC-H.bcmap",
+      "size": 1848,
+      "sha256": "6784e16dbc5861c036c23d3e55f0d4ba0975a3e464da0ee8e49bcfff0be070c4"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSC-EUC-V.bcmap",
+      "size": 164,
+      "sha256": "fdb36bad85e9924823d49db374067988e024cf80fc894711f2c9178951cbbe95"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSC-H.bcmap",
+      "size": 1831,
+      "sha256": "c1f6d61f1d3304fd539a65ae72624fa567ecc3853bf52e283958a7a2515b3eee"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSC-Johab-H.bcmap",
+      "size": 16791,
+      "sha256": "939993d213f68db763bf156217c217ae23af082b91a0eacecf3d11eb4ff8ef8c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSC-Johab-V.bcmap",
+      "size": 166,
+      "sha256": "5d61967aac0e666def721e8b8d0fed8f95a879a14f2e76ce516c3d11c621e519"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSC-V.bcmap",
+      "size": 160,
+      "sha256": "d7da5afd9f1fe74816d79c9325f0139a4efb6438664ebfdf9a7aa92f3034360f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSCms-UHC-H.bcmap",
+      "size": 2787,
+      "sha256": "5b70d8f6a4fa9e2283dc649f0ff95d906d56efbee50a20e8d2faec3a8fed078e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSCms-UHC-HW-H.bcmap",
+      "size": 2789,
+      "sha256": "a5e6ba22aceb02fdedee11bfb9ed138463d89e85b87810b9f075b469d936f8ec"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSCms-UHC-HW-V.bcmap",
+      "size": 169,
+      "sha256": "890332a6a26880d463a12f2a6ff048bf9cf7e45077cfb1ca8815b89baa7bf411"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSCms-UHC-V.bcmap",
+      "size": 166,
+      "sha256": "1631b531c9a40c8cbe24c2317dba107362e49fa6e18af620414d627c111d570c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSCpc-EUC-H.bcmap",
+      "size": 2024,
+      "sha256": "709480682c55cedbb0124b9960d78e28febeee0df2e34607d61aac6601647ec7"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/KSCpc-EUC-V.bcmap",
+      "size": 166,
+      "sha256": "031707887d6fc2378a36cdb6775334fd7a236c3f95048d8436abf43fe26fc49d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Katakana.bcmap",
+      "size": 100,
+      "sha256": "3b6ca6642fbf8822da00d5e58a8aa275216d5c32dbf2bd73e934197fc9fc5c53"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/LICENSE",
+      "size": 2080,
+      "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/NWP-H.bcmap",
+      "size": 2765,
+      "sha256": "286c6c9e335da330928a01edc3c97a3a623f1f7f3c42762b0a7dc2f651b1a78f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/NWP-V.bcmap",
+      "size": 252,
+      "sha256": "3a75fb7b59adfb172710758c425d8ac6c93fd5360a64dd4afd5dd04e60ab4b4d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/RKSJ-H.bcmap",
+      "size": 534,
+      "sha256": "a70de61a22a898f693f02cc011c3e3cff2e10aaa7cddb4661e456a21ae859f78"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/RKSJ-V.bcmap",
+      "size": 170,
+      "sha256": "68c1a64506471a524ea5cfc3b3a9f8f70031989a6bd95427b1351f33ccf50b06"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/Roman.bcmap",
+      "size": 96,
+      "sha256": "1c6b3ef9d9e5cb1aa329142ce9414b90f9b6d7f9182a2a9e927378dab8f0d43f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UCS2-H.bcmap",
+      "size": 48280,
+      "sha256": "779428116752f34e2490a1941d24e4634c71e3c22d053b811d2090ae2fb3c704"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UCS2-V.bcmap",
+      "size": 156,
+      "sha256": "1e5cc184b850ea44abc2df8ae5674279df668e8edf5e2a1a2ea2bd77adbd280f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UTF16-H.bcmap",
+      "size": 50419,
+      "sha256": "32ff139b3c7b91d6ad25f994701f3ce7b242906022c418fd73e6493fc228bfe5"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UTF16-V.bcmap",
+      "size": 156,
+      "sha256": "278eb1e68d1a236c60ef59472cf0176ee0d45f364285e76ca12419a08d46fb9a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UTF32-H.bcmap",
+      "size": 52679,
+      "sha256": "bf26eb67fe19ee5ba915799e80ca72408400aa8342fdf6a244a4f44de8f97336"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UTF32-V.bcmap",
+      "size": 160,
+      "sha256": "f7da3caf83ceb1cb37936fa10700d9ba6e9c3f72c5bc9724e3ac79bff0c0179e"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UTF8-H.bcmap",
+      "size": 53629,
+      "sha256": "2f2a742bcd1a84a148a4a518b9eed51a8f9c6ca5ed3bc5e2e41fff97de5dc2d8"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniCNS-UTF8-V.bcmap",
+      "size": 157,
+      "sha256": "b7c3f10780a8c62dd1c8ff6c30dc1e4e23b6cdc87c3a96fcd514cc98ffd3af9d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UCS2-H.bcmap",
+      "size": 43366,
+      "sha256": "9201569b402e81ad8860650bd86350c4fa28e5dd5971f05fcacaf40f51de18ed"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UCS2-V.bcmap",
+      "size": 193,
+      "sha256": "f10282335e4d64203bc2a653a3a47d745ec76c8ae04549f4d50180c1899be216"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UTF16-H.bcmap",
+      "size": 44086,
+      "sha256": "386fd39581245c034da016a92d23f3df1117d169f996100050b264fc09a84e35"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UTF16-V.bcmap",
+      "size": 178,
+      "sha256": "0473cfbba612b92dd9918f0ff8aee9112897c48e0ffdc0eb82da3144ed8ea84a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UTF32-H.bcmap",
+      "size": 45738,
+      "sha256": "f48a145dc4e3ed1dca1dde7111716a72306a2a4191ab05c6bae3a5c3a961cd2f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UTF32-V.bcmap",
+      "size": 182,
+      "sha256": "106acc49b7118bdef944e32107b4f348238f3929a0a15d3b7aab7b9101535993"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UTF8-H.bcmap",
+      "size": 46837,
+      "sha256": "f217b439c80ee5fa1bc2cf6d1defcc319f8d84483d166a00ee199e05a68588df"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniGB-UTF8-V.bcmap",
+      "size": 181,
+      "sha256": "a64df947632878eacc532fa193c735c92a383b7d66e6f8374ac193af7c64fc63"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UCS2-H.bcmap",
+      "size": 25439,
+      "sha256": "ad2352f40870880fbf7f8ee5abadff743fbd025fbf9830b8ada472d1c5e4da0b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UCS2-HW-H.bcmap",
+      "size": 119,
+      "sha256": "16e87edca954177c0881c874859d6783220925d821b5cdfb8755b61ebd93f9ce"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UCS2-HW-V.bcmap",
+      "size": 680,
+      "sha256": "1973457e2c0192819947e56068625b34fb9a72ecc8a476ce6d7eaae5f73e2e5c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UCS2-V.bcmap",
+      "size": 664,
+      "sha256": "42a133d8e2ce9dd6d2288018e01592d2bf2435b326d39b94ea0b6e6a44ac33d3"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UTF16-H.bcmap",
+      "size": 39443,
+      "sha256": "f6a89c5688978548c83fcee990e205bc63c74274d5c69b49032a3bd4c49a05ee"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UTF16-V.bcmap",
+      "size": 643,
+      "sha256": "c67126fc7c73850855186bb0d6482ac0a365057e0b58778c4ab9f234683fef53"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UTF32-H.bcmap",
+      "size": 40539,
+      "sha256": "96195950ce0fe24443d8eb426fa6b88534ec421d7bef9046f0b2362809cfba73"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UTF32-V.bcmap",
+      "size": 677,
+      "sha256": "ed4dafda402bdd19c4d5d8bf2ab41473c0f86f384552b4c7b963d6627daedeb1"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UTF8-H.bcmap",
+      "size": 41695,
+      "sha256": "798fb0bf06ab0788d1f6a91c2db7de581612eef03c628f10e8f7ecd8f70ab448"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS-UTF8-V.bcmap",
+      "size": 678,
+      "sha256": "1021611424f913b2df0bfdbe94bd327c04e224ec89d8e821c6501ea3d21f4265"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS2004-UTF16-H.bcmap",
+      "size": 39534,
+      "sha256": "710a32d7cb43fd6bd9dbf30da5971f8c941590f74441e208d852c2be0e74cc97"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS2004-UTF16-V.bcmap",
+      "size": 647,
+      "sha256": "3b149aff5c5707b57fb3215d1775852c8b1f413ec0f679ea628f25cf87fe098d"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS2004-UTF32-H.bcmap",
+      "size": 40630,
+      "sha256": "8d2658e18741af7937d586a57c89729a6fec0d86121197c1f8518aa58b29cdfb"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS2004-UTF32-V.bcmap",
+      "size": 681,
+      "sha256": "6dd475782f2897648a683c48b2fa015a15b8f06856760bddc8a17a63f418bacb"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS2004-UTF8-H.bcmap",
+      "size": 41779,
+      "sha256": "691c614ce432b3e62486efb54e5c84c6da5afe9b51b21253bde4758feb484183"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJIS2004-UTF8-V.bcmap",
+      "size": 682,
+      "sha256": "40a8c7ea2d46711c5f78fc9a878a7db68b1543ba5cd60ecf14f519a2deb829b7"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISPro-UCS2-HW-V.bcmap",
+      "size": 705,
+      "sha256": "6826f94d789d7bf1960668c1c5819c34c9585c1b23152fbc19ee81c7df08524b"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISPro-UCS2-V.bcmap",
+      "size": 689,
+      "sha256": "493de9fd1a08f7946065d8ab58f0c3c9fe489f5a0f109f2d05a3169b4bd5789f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISPro-UTF8-V.bcmap",
+      "size": 726,
+      "sha256": "6181d382cf736c5e09492e8be9f26f31fa25b7462253f23ab16646af432cad81"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISX0213-UTF32-H.bcmap",
+      "size": 40517,
+      "sha256": "692044e1fb33445668632bc9fe7386805c624864be1ddeb29d65bb0c99fc630c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISX0213-UTF32-V.bcmap",
+      "size": 684,
+      "sha256": "dd54e16ca7bffb3a886242549b2bf7d78a277087f7c60d2636f118c21a5b0646"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISX02132004-UTF32-H.bcmap",
+      "size": 40608,
+      "sha256": "f80ea5a989be30ccda5a8804baef6d3b4b044d2b339bf8b31c671b2466171cf6"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniJISX02132004-UTF32-V.bcmap",
+      "size": 688,
+      "sha256": "94c22bd99e771c5fbe0dd8dc39850570d4db0075074aca13e272813edd7cc57f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UCS2-H.bcmap",
+      "size": 25783,
+      "sha256": "a1081396ab4adb6f4a5b6c15f896963c244c1c9bcb65ce5616d06096a1b9811c"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UCS2-V.bcmap",
+      "size": 178,
+      "sha256": "6cab547431958fbdc1d401d06ebd4dd61a73f5509a10f974df32bcbca11a2e43"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UTF16-H.bcmap",
+      "size": 26327,
+      "sha256": "42d35b396286499dfae1737a07adb3a64500df37b426580bfb1d3ea872938519"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UTF16-V.bcmap",
+      "size": 164,
+      "sha256": "5bdb7390c80dcc136cb47d41dc7460082560969c17322ee739fe3020fb642410"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UTF32-H.bcmap",
+      "size": 26451,
+      "sha256": "3a01ec51ed1b828101351e337ffb8250abe11880032e5210f881170fed2588de"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UTF32-V.bcmap",
+      "size": 168,
+      "sha256": "dfda895eceaed081af030dbbb962b49629eea817fc3c02bae15db93d0c68acd7"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UTF8-H.bcmap",
+      "size": 27790,
+      "sha256": "3fac9c65145f72d7d42157a3b9c5ed6904632184e6a0888f2b828699afd2002f"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/UniKS-UTF8-V.bcmap",
+      "size": 169,
+      "sha256": "9ecc6cf30dd354b9778ddba163b6cc7302b087ce9f39d1ba73472d2b75ed13ca"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/V.bcmap",
+      "size": 166,
+      "sha256": "b9ad1c0c09ff14bca52f9a28a9767eb857ad0e8946e64ba14c7387a7eb69866a"
+    },
+    {
+      "path": "static/reader/pdfjs/cmaps/WP-Symbol.bcmap",
+      "size": 179,
+      "sha256": "543923bead225732aba30976690ee89095a19628277b5863efecc2c728d5d7bf"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.d.mts",
+      "size": 28,
+      "sha256": "dc11ac5030092409dd3183dbb24174beaf35739b9b5c90f268b3cf82b9453708"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.min.mjs",
+      "size": 523774,
+      "sha256": "bccc24ea711db8e44503629519904a5292d73b9daaa214bbe7cdcc282b0f4259"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.mjs",
+      "size": 1069549,
+      "sha256": "bc51f4874a66e3853189cb5d50aba4b3096afa83ed433b885d293a3d94583cdc"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.mjs.map",
+      "size": 2399337,
+      "sha256": "fc4626175932076624b69d37aa368922e4fbea9421621937c9840b5678df9566"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.sandbox.min.mjs",
+      "size": 129604,
+      "sha256": "a08ff6d71e7618e2f8c974da2aa24addb5108efc39bfe902625a1b257d846c7f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.sandbox.mjs",
+      "size": 337117,
+      "sha256": "a2585f385c03ef63b7a9c787371a4d1011b6b452e31f959fd196b1bef5f57d2b"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.sandbox.mjs.map",
+      "size": 98151,
+      "sha256": "600e419faf8211d419a187af4c0824e38ab3d3c1eac401b7cf438306a514b5e9"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.worker.min.mjs",
+      "size": 1321307,
+      "sha256": "145d2dd3ab0c86151011dba95acfa2d5336e2accd59388ea43dbee0efddaaec6"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.worker.mjs",
+      "size": 2418244,
+      "sha256": "bb422f60804477de4a0b09091d8347a916a387755ed1cbad24ccaec1d09c78bf"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/build/pdf.worker.mjs.map",
+      "size": 5473327,
+      "sha256": "9d039e6f6bfba644f7bee73f88cb6b055840883754ff5d9d66963e81a3284b3c"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/altText_add.svg",
+      "size": 920,
+      "sha256": "1a9591a23999e1924438b948a9f9671147f04e01e5be724391a3a8a2b58289d9"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/altText_disclaimer.svg",
+      "size": 3397,
+      "sha256": "5d19067a6b51e5bcc2d61325033a8450d301535505a97c50f4141f4cd9e2cf05"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/altText_done.svg",
+      "size": 1087,
+      "sha256": "5b40360d098d1a93227a0a5cdb110f6e5ff3a3eb4af97b61e856c49e17141621"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/altText_spinner.svg",
+      "size": 2710,
+      "sha256": "4089182e21627182ed1d4020978b597d984fb8de4cf547e9f4ac2aec9af13179"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/altText_warning.svg",
+      "size": 1532,
+      "sha256": "07264f4de78a45a4177ddefb48837217aa69b51462ef5b35d3fb9f90000c9ead"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-check.svg",
+      "size": 415,
+      "sha256": "9a680f1212888ede7dcae6bfc8cafc447babf4ce531271c8d07277b0aedade96"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-comment.svg",
+      "size": 883,
+      "sha256": "c58b385b4a0be6de822a3262b8191073d1730f6420368bd9c6d80db7312327ff"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-help.svg",
+      "size": 2168,
+      "sha256": "74d9bba0814d12f5ae2715189e1747b7edf5ff6d82c4ca75bae86d717319b6eb"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-insert.svg",
+      "size": 408,
+      "sha256": "b2153e2c88c62179029ea9876d463216529ecf581b77d52c971a2cdf3d3166c6"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-key.svg",
+      "size": 1452,
+      "sha256": "5772b8dd158b0f02bb2be689bb680f4903d84e202cb29a3dc0560af53134c6ba"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-newparagraph.svg",
+      "size": 426,
+      "sha256": "a583cca122263d94c3eebfefe83c965a1b305b9c84e5aa3c5ba10527941db7db"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-noicon.svg",
+      "size": 158,
+      "sha256": "76399e70d311834d11ab2d6239118b36847d79a78d7655b1f839d51c811304cf"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-note.svg",
+      "size": 1041,
+      "sha256": "11a75c9f233dd3e5e3500edcdd733358394f28395337616e8b0430694bf0dba1"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-paperclip.svg",
+      "size": 552,
+      "sha256": "0213c8baed4f8c497881ffed0e49abb309291d51725aaf1a0a757174b4999368"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-paragraph.svg",
+      "size": 1143,
+      "sha256": "efbcd2a6cfb4581dad74a1c09ad43cf2b8245611e5b19c966317da948f2bcb7c"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/annotation-pushpin.svg",
+      "size": 1375,
+      "sha256": "22197186d18445959e5fe5577d8e34440b31d87c811daf47318078310c0c5530"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/checkmark.svg",
+      "size": 565,
+      "sha256": "424df6b8515df22424c9505a9e87d35d87d3fd59962d56692fcc4d17613f2165"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/comment-actionsButton.svg",
+      "size": 421,
+      "sha256": "281b2348ed747ea3ee74763a01d56441d8c570b3e68f11556dc4084a14484d1f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/comment-closeButton.svg",
+      "size": 1199,
+      "sha256": "fdb819984e10758952bc35b5be3220538b21a787656794b1071fecd3d2648930"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/comment-editButton.svg",
+      "size": 908,
+      "sha256": "e79c41bf53a89ced9a3ad364a49943813189d06fd96174952e5fb2636938b70f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/comment-popup-editButton.svg",
+      "size": 1635,
+      "sha256": "857c0198bc536885f2b486353d5719d0c1bb91d69325474f7d787ce5b43cfe1e"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/cursor-editorFreeHighlight.svg",
+      "size": 2936,
+      "sha256": "90b04428328a67e184fe1b1a1f28cb0d62bf6e298614ca241b6564fb24cb9e7e"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/cursor-editorFreeText.svg",
+      "size": 1452,
+      "sha256": "fedb05ee0dd510514ed9edb24b3b4da2707931279a0bf48e2a1deb3a1f4cf581"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/cursor-editorInk.svg",
+      "size": 1323,
+      "sha256": "0ae889debe01269b49b89d8845995281223b8ae289405758631076b763da3efe"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/cursor-editorTextHighlight.svg",
+      "size": 5402,
+      "sha256": "c6252b0edcb68dac87557a027180fcbdbd93466841aa34792530f7cce54cec5d"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/editor-toolbar-delete.svg",
+      "size": 909,
+      "sha256": "f1f47a2cb479a87807f9bd61bd5813c1fe857dbbcb4fb35ae7a77ca39114f920"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/editor-toolbar-edit.svg",
+      "size": 869,
+      "sha256": "c6eacc709e4dd30a57120b6531856c003a4c931c46656c3625e2fd5886cf4ce6"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/findbarButton-next.svg",
+      "size": 578,
+      "sha256": "3029879b7e1060d54c4edcfe0c93c8c3b8c1756fb794e5d4add64028b5f99fab"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/findbarButton-previous.svg",
+      "size": 578,
+      "sha256": "766d12bb08b9f13c753d289f3c029f5ca202eda3a8be52afc9e31697335f4a80"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/gv-toolbarButton-download.svg",
+      "size": 782,
+      "sha256": "010d9d77a425e80eb666a196f500cdd8b15758af69a19ad7f11279b78c29e3f5"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/loading-icon.gif",
+      "size": 2545,
+      "sha256": "483c4a0396691993a641ec409c44b8b7e1daab0ae7e2b2944c4bc59520bb7655"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/loading.svg",
+      "size": 1559,
+      "sha256": "7d6e14cf6226c74c26e2141180eadc944ef4ce8565e9b6dd2670ec202417a764"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/messageBar_closingButton.svg",
+      "size": 1092,
+      "sha256": "7393c7791916243eca6bbdda8bf137d36600fffc76d7a55d33a77bd4e7778193"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/messageBar_info.svg",
+      "size": 1076,
+      "sha256": "050e838b982b1b3e993e06bd666f8693ea98e89fb568c39c4af32e128477aeef"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/messageBar_warning.svg",
+      "size": 811,
+      "sha256": "888a4bf2ad5150028663dde01fe71599336c87ca12697180e51bd8a13b88084f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/pages_closeButton.svg",
+      "size": 284,
+      "sha256": "03577a1fc1fc16be0331c65d45accc4d57c269381999e00b2bec9005225a7643"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/pages_selected.svg",
+      "size": 355,
+      "sha256": "a66ae84122fc40cc1282c68205909387e05a80061b9a7268a54b4bd0c9e7e2fc"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/pages_viewArrow.svg",
+      "size": 705,
+      "sha256": "409d9a306df6e86bc433365f961be50c9b4256b7a89b741f2f858af5b456b2ce"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/pages_viewButton.svg",
+      "size": 1406,
+      "sha256": "f49c2ddd994c602dcaceb3c6b1445ef37bfd6ca8e2cb468d894741368c3344af"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-documentProperties.svg",
+      "size": 417,
+      "sha256": "735a4bc556610bc6dedaa40a36ccf444c31032be02ad20df5ac4c66ebaa5bbc3"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-firstPage.svg",
+      "size": 260,
+      "sha256": "d46a7b0760fbc043a98f9b328f6b4ee56df8de140a2a290f0e2a915ff772e287"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-handTool.svg",
+      "size": 1344,
+      "sha256": "e968339ba921e68d4d83e6ec7a4321f1791c86f4eff552f28cf4c81c6f88155b"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-lastPage.svg",
+      "size": 257,
+      "sha256": "4cc4b92888b776ea3a09d5e86b17d7bb50a8f3e6d09854d4c2e3f050c34dc9f8"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-rotateCcw.svg",
+      "size": 596,
+      "sha256": "7eb24492df9f42c8ab053cbead5d985b0daaccced649392d1fbfde4931459451"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-rotateCw.svg",
+      "size": 576,
+      "sha256": "03d2e7bad2fc95895334e43edf34309a64223f32504304034eb1f6b163954898"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-scrollHorizontal.svg",
+      "size": 971,
+      "sha256": "c61fb184d5311255b627a9943c156bb1f00f835282d832241e01a7d82a22b678"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-scrollPage.svg",
+      "size": 731,
+      "sha256": "e60ae21987a2e6e5352ac3171363352cac9d2cae36bf828d1729cbfa286e085d"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-scrollVertical.svg",
+      "size": 969,
+      "sha256": "79871e2329cbb4dc2b6df94aae5f3074b3fdebffba46fe7d3ade9aff5726bfb0"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-scrollWrapped.svg",
+      "size": 1228,
+      "sha256": "8734aa2747f6fff9e8fd09f6e9509db43ec1b63935c8f6b8291e9347bc7e2706"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-selectTool.svg",
+      "size": 1085,
+      "sha256": "332e08979379ff2f8a7bfd336e8ca6348546c78ce2a6bf464cd31dc2c64004ac"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-spreadEven.svg",
+      "size": 775,
+      "sha256": "ac385199d448c0d5ae5d4c06d2c76db0a31bb5db54d0fbd727f3dc889e73271b"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-spreadNone.svg",
+      "size": 395,
+      "sha256": "649934c2f447d7a239d6ffce8f8e0804b50dfe1d9421a1d16e9543c0aee9b03e"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/secondaryToolbarButton-spreadOdd.svg",
+      "size": 711,
+      "sha256": "43b6862d35f86dbe5fec6b16e2cb59ca22c490bdf0787e4590c1ceb494d05244"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/signature-properties-row-check.svg",
+      "size": 296,
+      "sha256": "3fe9e7e5869e80c04e560ec79e8960ed0f3e918195b6de2b039bd33fb23ecf0f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-bookmark.svg",
+      "size": 861,
+      "sha256": "f2a335bc963e95344d26d61157b1511f5f78d705b38579004971d51a3c62401c"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-currentOutlineItem.svg",
+      "size": 607,
+      "sha256": "5f6505f05dbc728301942b37de22d490f09276e6c9a6561b1894afa91f34439c"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-download.svg",
+      "size": 1036,
+      "sha256": "afa286c8ea1941eaec589ed6a2103c5a845f3ff76a7423ba985f449465005163"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-editorFreeText.svg",
+      "size": 498,
+      "sha256": "9ec2202e18ba668ee1753179afead4e1786eac82da2cc82afc5a09584c242c43"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-editorHighlight.svg",
+      "size": 910,
+      "sha256": "df0aac50621777fb63da60b38c71c5bbbde746c4dd55c30dd141621cb30b7cc4"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-editorInk.svg",
+      "size": 1189,
+      "sha256": "081bf99d3c2390036a2d9c7e9485316bcd049f90a74e982f1eebcfd4d9b178e3"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-editorSignature.svg",
+      "size": 1577,
+      "sha256": "32e07998fd55a7ed40ec2b542fe324ec097d9023fc4c59d6debe33becdf215c2"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-editorStamp.svg",
+      "size": 734,
+      "sha256": "18294793f2399a8a44ee246d63b20cd46cb3cd38a1bb72f00b826e7f756c5f52"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-menuArrow.svg",
+      "size": 681,
+      "sha256": "2db41f97615a8c912f676a62c88b12e2b8715f4ed188df325737423501aa4a8a"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-menuArrowNova.svg",
+      "size": 303,
+      "sha256": "8677b09af730ba49dde7be6f16d08a0b4eb594ed3402f9693e298223d3e9efff"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-openFile.svg",
+      "size": 1400,
+      "sha256": "7acb9e9964dd618bfcb657d8d18db2c55ef8f168c37f3873c06d72c63e1b11ec"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-pageDown.svg",
+      "size": 701,
+      "sha256": "09a14cbd902aad9fe40f2351db2ac5593ad897aed8810b9c6aeb0e56389ff100"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-pageUp.svg",
+      "size": 682,
+      "sha256": "bac79138cb730c6bfa63bef02d7e5906aee727bb54df15878823426822badaaa"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-presentationMode.svg",
+      "size": 681,
+      "sha256": "2a08e4277e39a9faef69520570744650bb017c2e90fe7c15224144d6b4abfbe7"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-print.svg",
+      "size": 927,
+      "sha256": "267745d6c176afe038630c3f7c0fcda78141fc7634f73898ffc6cbb1262c77ab"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-search.svg",
+      "size": 1234,
+      "sha256": "32889acafd84edeec513db6131252fa97ffff00fee6272d05e35e2d95216e30f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-secondaryToolbarToggle.svg",
+      "size": 1080,
+      "sha256": "ff717321d89309f51bcccc28f347e6a888e73570527845d6560a84f5d70cb3a0"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-signaturePropertiesError.svg",
+      "size": 345,
+      "sha256": "957d6ce5e6c4a62f88ad0e79c50b6ccd94358524a7450d3b04eb318146a46351"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-signaturePropertiesVerified.svg",
+      "size": 356,
+      "sha256": "ae9f3a3e7e8e16900e6b2dbaa7acea0111763b72125246e55b572f4e9e66bc16"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-viewAttachments.svg",
+      "size": 570,
+      "sha256": "e07fbf17b3c7ca2cda9c4e54cdd66cb0aa63d368232cbb2c9aed5559720bf96c"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-viewLayers.svg",
+      "size": 671,
+      "sha256": "e0b8a59c272dc9a1d9a07d461363f96c3b3bd3df2db778f8f99743dfffd51d78"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-viewOutline.svg",
+      "size": 332,
+      "sha256": "eeb6cd0ce94dcfea6bd2aca222da7b1583d74800ea9c94640ff8fa06c13fb044"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-viewThumbnail.svg",
+      "size": 1396,
+      "sha256": "5fa35769db66b33d6408f378e8aa68fa060331f0cc9dd6ad41fb7366082aad34"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-viewsManagerToggle.svg",
+      "size": 1560,
+      "sha256": "88098d3e47fd921122c5263dce50ee67c662c9cb65908be0481891dfe521a6c5"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-zoomIn.svg",
+      "size": 958,
+      "sha256": "722dfe315686a5841d0a0d00f34df8f706d2c6e24551d46a5ebe971fe4af62d2"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/toolbarButton-zoomOut.svg",
+      "size": 472,
+      "sha256": "366a40c3627e67f97164976d5ff38b5484716e834d08fefe252a6ea37feda895"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/treeitem-collapsed.svg",
+      "size": 93,
+      "sha256": "37c96d0dc2f626c541303a76067184ac09614f2390a8430e973a84e5184e2646"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/images/treeitem-expanded.svg",
+      "size": 94,
+      "sha256": "df4a149c4eaed4573620621087f7bab816f049e3e341574654fab598435db086"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/pdf_viewer.css",
+      "size": 168569,
+      "sha256": "1f3c7c3c692d4da2334d0386d2286ec040a37db8654e02b8704b11262bc9bf49"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/pdf_viewer.d.mts",
+      "size": 57,
+      "sha256": "6f2878ba5118b5f3cc4f08d112ba64e3362921cda7bef7e23f1c64f811757e71"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/pdf_viewer.mjs",
+      "size": 485031,
+      "sha256": "94836afa5e6d3e5f9abea50dced92dac6083ac2a11548d3681c3414dd6d3425f"
+    },
+    {
+      "path": "static/reader/pdfjs/legacy/web/pdf_viewer.mjs.map",
+      "size": 990239,
+      "sha256": "330b75c07a79fe28a88698922a457bae19df6280e56a77b54f33ef0a66b73885"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitDingbats.pfb",
+      "size": 29513,
+      "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitFixed.pfb",
+      "size": 17597,
+      "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitFixedBold.pfb",
+      "size": 18055,
+      "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb",
+      "size": 19151,
+      "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitFixedItalic.pfb",
+      "size": 18746,
+      "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitSerif.pfb",
+      "size": 19469,
+      "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitSerifBold.pfb",
+      "size": 19395,
+      "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb",
+      "size": 20733,
+      "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitSerifItalic.pfb",
+      "size": 21227,
+      "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/FoxitSymbol.pfb",
+      "size": 16729,
+      "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/LICENSE_FOXIT",
+      "size": 1553,
+      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/LICENSE_LIBERATION",
+      "size": 22154,
+      "sha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/LiberationSans-Bold.ttf",
+      "size": 137052,
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf",
+      "size": 135124,
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
+      "size": 162036,
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512"
+    },
+    {
+      "path": "static/reader/pdfjs/standard_fonts/LiberationSans-Regular.ttf",
+      "size": 139512,
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/LICENSE_JBIG2",
+      "size": 12862,
+      "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/LICENSE_OPENJPEG",
+      "size": 2112,
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/LICENSE_PDFJS_JBIG2",
+      "size": 555,
+      "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+      "size": 1285,
+      "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+      "size": 1036,
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/LICENSE_QCMS",
+      "size": 1121,
+      "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/jbig2.wasm",
+      "size": 103671,
+      "sha256": "466f45c2a61a698152fb5400c27e56ff2ceb73dcb71fde3fc366a502308eaab0"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/jbig2_nowasm_fallback.js",
+      "size": 152009,
+      "sha256": "68686ced624a48c42f84cdaa482ec44b72b0de4dc84a0df903af1fb7b45b5d9a"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/openjpeg.wasm",
+      "size": 251131,
+      "sha256": "95e5002597af0824004aa57b1900fe019715db389e37640b1e58395e42f00cc5"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+      "size": 445781,
+      "sha256": "9047b34b6bc142d85e4b0aa1b08b0b9baad4c6f8b7ac87641b9e8f90eb6fd23e"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/qcms_bg.wasm",
+      "size": 96589,
+      "sha256": "663d86126d5f5fcb1c61490f94353e2a8375660b8c5498ab3ebab5a34b08800e"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/quickjs-eval.js",
+      "size": 6232,
+      "sha256": "fe7930418e869791ce892567dbd0bc4698152b7e550b5cefa553992c56ddc325"
+    },
+    {
+      "path": "static/reader/pdfjs/wasm/quickjs-eval.wasm",
+      "size": 469105,
+      "sha256": "7bcacc9f22cacf7e9b23866d2a6d1639693d40c7f144e41b7c69ed37ba9cbe8f"
+    },
+    {
+      "path": "static/reader/positions.mjs",
+      "size": 4383,
+      "sha256": "ed7a282e8ee7ba4f4d4c6967cd13b50faf4c6e1cbc09662e71ea9864ea592909"
+    },
+    {
+      "path": "static/reader/reader.css",
+      "size": 10297,
+      "sha256": "0d89a90d23ebca4bd19c483f7903f194f98ae19e685c1da21037148c66ff04c1"
+    },
+    {
+      "path": "static/reader/reader.mjs",
+      "size": 9693,
+      "sha256": "75d1cb316f1e39074cce63f42f54c013304861234545158135b379f01c22377e"
+    },
+    {
+      "path": "static/reader/selection-panel.mjs",
+      "size": 4389,
+      "sha256": "3ea0223ce683105f5c3dcf9ee60940a1dc2602800c2e573f81aeed72360f5e16"
+    },
+    {
+      "path": "static/reader/selection.mjs",
+      "size": 8276,
+      "sha256": "a3df47e3cdd9e9c5506e7f48cf9a4e2a92642c7be9da966308cc40223359b7df"
+    },
+    {
+      "path": "static/reader/session.mjs",
+      "size": 5133,
+      "sha256": "33081f3116a53e185a6958e7f840d07ef88c6b3ca09fd548e7914d3bcd60f39f"
+    },
+    {
+      "path": "static/reader/ui.mjs",
+      "size": 10232,
+      "sha256": "e75922dfd05630d94a233d5f41bcddd1a7ffca3aea67b558adb2b952f920641d"
+    },
+    {
+      "path": "static/reader/vendor-manifest.json",
+      "size": 860,
+      "sha256": "63e913590a82516e4f855e5ac3e5213069ae37afec482926116aa531da50c3d1"
+    },
+    {
+      "path": "static/sheets-loader.mjs",
+      "size": 490,
+      "sha256": "0fad0b33706d3be86f35dac528fde754488051fb275b6d4c21a1faeb172ec331"
+    },
+    {
+      "path": "static/sheets.mjs",
+      "size": 2937,
+      "sha256": "720af676d51d589183400a1e31da9d25beea2127fa9becaba796609a9b159e74"
+    },
+    {
+      "path": "static/style.css",
+      "size": 29110,
+      "sha256": "74b272b355624f1d481c09a152045f18370551a558fce1eb0d6312bfbb25c6c5"
+    },
+    {
+      "path": "tests/annotation_activation_dom.cjs",
+      "size": 3309,
+      "sha256": "bdbb6a5d0ca75cb0adaeb5dafe7a92b240626506f1f14a7922af337733ec6337"
+    },
+    {
+      "path": "tests/annotation_manager_dom.cjs",
+      "size": 2740,
+      "sha256": "d814a37c3c6537813e6cd3521f8a4590a217ee26982d537baa6fad6b6de6a7cd"
+    },
+    {
+      "path": "tests/annotations_queue_dom.cjs",
+      "size": 5719,
+      "sha256": "21ce6ae815662bc457dcfd264a32a542cd598a2fc29d439d2717f7fe0d5c9504"
+    },
+    {
+      "path": "tests/bookmarks_dom.cjs",
+      "size": 18706,
+      "sha256": "b96180a7afcf335150abc8c28de793a2c3e48a6d7e5826cd9090d2bfe8792ecd"
+    },
+    {
+      "path": "tests/epub_reader_dom.cjs",
+      "size": 25320,
+      "sha256": "834e3fcc9c17f793fc2dec1cea36d3aecf7fb8b68645bc9fe23c07c67b488dcf"
+    },
+    {
+      "path": "tests/library_dom.cjs",
+      "size": 23721,
+      "sha256": "ec964f950d23e2a3b83bae53cd70aa37d45e9ede2008e8c4159786f1e60736b8"
+    },
+    {
+      "path": "tests/navigation_dom.cjs",
+      "size": 3537,
+      "sha256": "d2eba1b370c9e3d10698e155027de80f314f75db6e71dc45c09cd26779d1021b"
+    },
+    {
+      "path": "tests/package.json",
+      "size": 150,
+      "sha256": "1b9e9ff803d2bcab235a6ebe1ab7454c86849f890d684f97ff9471954e6e0683"
+    },
+    {
+      "path": "tests/pdf_reader_dom.cjs",
+      "size": 18747,
+      "sha256": "06694fd63c36dba0f9ef51c9bd052284a10d26b16d8c7556fa3ea76b26ff08dd"
+    },
+    {
+      "path": "tests/reader_caption_dom.cjs",
+      "size": 4836,
+      "sha256": "2834e8758705e2c12d808566e5b38fa79fa6f245ac35f108a243789542fbf917"
+    },
+    {
+      "path": "tests/reader_chrome_dom.cjs",
+      "size": 9388,
+      "sha256": "1cb126e74149103c58a8261b13c463821f726647dfb2436e21bfdead6e2f395f"
+    },
+    {
+      "path": "tests/reader_chrome_host_dom.cjs",
+      "size": 6713,
+      "sha256": "34665e6a40d4fbb1139fe0282db68a6056bd2ce8c44ab39937ba5c4b352d0c78"
+    },
+    {
+      "path": "tests/reader_layout_dom.cjs",
+      "size": 2257,
+      "sha256": "c3741dde4dbbdc3c66600e556646685d0ab239976fde3ae4bcb7fa1cc8849b72"
+    },
+    {
+      "path": "tests/reader_loader_dom.cjs",
+      "size": 1657,
+      "sha256": "a1ac07cd8640a8cc790c20fa2b3a8e222664c1133485b1113f11546b47370382"
+    },
+    {
+      "path": "tests/reader_native_locations_dom.cjs",
+      "size": 4275,
+      "sha256": "c1b60ff1b9cf5438b80c126f2d9f1fe1214ce0eb60d5cde2c15e0a17e41ca7aa"
+    },
+    {
+      "path": "tests/reader_overview_dom.cjs",
+      "size": 11292,
+      "sha256": "69397a10ffb4be3319bbdfb2a17cd6a1950910deee46de813846eb7d79752728"
+    },
+    {
+      "path": "tests/reader_paper_dom.cjs",
+      "size": 3766,
+      "sha256": "b3ac27af44b3c05d5ecc40e651121a86e6d23c2a830b0c5594e052e083ab0cfa"
+    },
+    {
+      "path": "tests/reader_positions_dom.cjs",
+      "size": 6209,
+      "sha256": "1c22cf26732a56c7b466429a0290887f62c35f45bc31294eb91aece6b8897cb6"
+    },
+    {
+      "path": "tests/reader_progress_dom.cjs",
+      "size": 6097,
+      "sha256": "55666b338215ca0a3134be4d1d779bf73647da53de0faaf6b2e706c4ce6636ee"
+    },
+    {
+      "path": "tests/reader_session_dom.cjs",
+      "size": 6752,
+      "sha256": "692bf3e697e5980090d630187baa89bb194d76eb6c12408ee2f5e180ecfa7b51"
+    },
+    {
+      "path": "tests/reader_shared_dom.cjs",
+      "size": 5854,
+      "sha256": "6c1230accbc97e2e55c5158eb3b98efa67b205b2fc3c04c50ea21e15b119b286"
+    },
+    {
+      "path": "tests/run-dom-tests.cjs",
+      "size": 617,
+      "sha256": "0a5ff64e2ccd7db3d3285c22b9d50185a6f917eb2f99e86f3548505fbb8c855a"
+    },
+    {
+      "path": "tests/selection_annotations_dom.cjs",
+      "size": 5888,
+      "sha256": "d300bd22e9955e5283b476203ccc08bda6cb6dcc57cbfeacca35cc71db76bd7b"
+    },
+    {
+      "path": "tests/selection_dom.cjs",
+      "size": 9558,
+      "sha256": "d0d1a7f5987f6e00ce857e73419b6c1ac2edb204c64e342a77dcabbdd0fa7fc3"
+    },
+    {
+      "path": "tests/selection_panel_dom.cjs",
+      "size": 4959,
+      "sha256": "e5d44d8d323165e4f8eb74c737a2e9ec130a945c3b259f06bf68d7f3dc06356b"
+    },
+    {
+      "path": "tests/selection_position_dom.cjs",
+      "size": 6597,
+      "sha256": "22366912981d2f834d42ffab810a0e671a7100965d6222da2f9d24fdb3dc1ee1"
+    },
+    {
+      "path": "tests/settings_dom.cjs",
+      "size": 34553,
+      "sha256": "be664a45cc15ca5b03a03c37822b1e7e1d317cef6d3e77995acb8f3e028a19e8"
+    },
+    {
+      "path": "tests/sheets_dom.cjs",
+      "size": 7961,
+      "sha256": "16b70b8d326355464a0732b139852c33a17fbacc1740b7d96672b641188b00a9"
+    },
+    {
+      "path": "tests/ssot_runtime_dom.cjs",
+      "size": 4917,
+      "sha256": "a1ac5654ac49ab4f377b5a031ee9166d07645f161311be6fbe09ddcb9c76c409"
+    },
+    {
+      "path": "tests/test_annotation_content.py",
+      "size": 1562,
+      "sha256": "bd0c3f223d4a782629c32f3282f3dd6fa2f83b09842508b883b5b9cb72492f9b"
+    },
+    {
+      "path": "tests/test_annotations.py",
+      "size": 5669,
+      "sha256": "51694193af5b3529cf2f0aee05f97f64f645adf0e355ead2c2d47067fc1a9f6f"
+    },
+    {
+      "path": "tests/test_archive_preflight.py",
+      "size": 4800,
+      "sha256": "b6f9b63583be449db9d66e43a7ab20aa53a78f879eb67475866626d84fe10a57"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "size": 20688,
+      "sha256": "a496ddecd8f76795e0b5590570630060d2bc03aa474041bcdd3bad0386b2590c"
+    },
+    {
+      "path": "tests/test_auth_clock.py",
+      "size": 2682,
+      "sha256": "23f7a97fd2c3f87947245f1e0b16220d8224c54312bb03c0b9802ed72164d813"
+    },
+    {
+      "path": "tests/test_bookmarks.py",
+      "size": 20723,
+      "sha256": "d9f98666050e180dc28d560632e4908fc6f4d722758fe4a460819748a95b1ac5"
+    },
+    {
+      "path": "tests/test_core.py",
+      "size": 7691,
+      "sha256": "fb056ea31c152b5faec165d0c6588303807790eb9bbb4f080e0cbdc9e6b4a458"
+    },
+    {
+      "path": "tests/test_covers.py",
+      "size": 16457,
+      "sha256": "b5a1bb91b9d412b87a5a38772fda573aeeb0cf714c73fe334f00440b4be4a5e7"
+    },
+    {
+      "path": "tests/test_design.py",
+      "size": 6976,
+      "sha256": "a5bf7fefa8df0f6ea8dfd04e4a1b4649a875d7fa1caab48b3986d4dea0555b2e"
+    },
+    {
+      "path": "tests/test_djvu_fidelity.py",
+      "size": 5952,
+      "sha256": "97ea0be8ce13c3ae7338690780b333178dd1d498ebc1bc78d3ec1d202d330b36"
+    },
+    {
+      "path": "tests/test_library.py",
+      "size": 16354,
+      "sha256": "e09627e2f86387e0b6f6c0714cd643af54a7e92b004c82004490c462e8730976"
+    },
+    {
+      "path": "tests/test_library_results.py",
+      "size": 9805,
+      "sha256": "4619ac54431a04302bbf242b09e2f9b1caeafef736a72f34ffdc5a55dc025cb1"
+    },
+    {
+      "path": "tests/test_models.py",
+      "size": 8874,
+      "sha256": "e6f9231c0d7ee5d2305574af5275cdfa6fc50263cc81574e73dd579b57d574ad"
+    },
+    {
+      "path": "tests/test_ordered_locations.py",
+      "size": 4491,
+      "sha256": "66614d1f19fe0f394efe66750620c11daf2a7f373a0921358816c5a20a186e63"
+    },
+    {
+      "path": "tests/test_pdf_continuations.py",
+      "size": 4690,
+      "sha256": "00b4203a932b3a1e4c5bad60b841e59b93f7d610f6ae719a08ea8ebb14e7005e"
+    },
+    {
+      "path": "tests/test_pdf_edges.py",
+      "size": 4764,
+      "sha256": "da3058ef4848b47e1d16926f6784dd1bf19ab680027f4a5033d9bae13f26b03f"
+    },
+    {
+      "path": "tests/test_pdf_unicode.py",
+      "size": 3755,
+      "sha256": "930e4bf7643d7314037b2514a00908cd8f971f02dfbde874e507e26651f42704"
+    },
+    {
+      "path": "tests/test_plugins.py",
+      "size": 8235,
+      "sha256": "9e8b6b2f8824a0a3bb8cf68ce55d425794933b3819a938ea8b2bf040fa9ed4aa"
+    },
+    {
+      "path": "tests/test_preview.py",
+      "size": 3502,
+      "sha256": "1d9b20cf605665db839d15c6114ad75dbb91d4ffe94ae395787bcdc831a9d102"
+    },
+    {
+      "path": "tests/test_reader_books.py",
+      "size": 24089,
+      "sha256": "b239fd38982f9fb49e6957908c5e4053e269490a826df389f5f70175eb0d34a4"
+    },
+    {
+      "path": "tests/test_reader_chrome_config.py",
+      "size": 1251,
+      "sha256": "69403c585917dc36dc364d6ae85959f24c421e98631c0aafc566bb1cfa856927"
+    },
+    {
+      "path": "tests/test_reader_location.py",
+      "size": 9446,
+      "sha256": "ff3433e9a88363af9097649673c8c52b18f31e5c4572a9ee5ae261dde28075b7"
+    },
+    {
+      "path": "tests/test_reader_settings.py",
+      "size": 10223,
+      "sha256": "e6e53ea68486e5341006c8046a5ab989339c9dd7c668016c11d15b61d97b57a5"
+    },
+    {
+      "path": "tests/test_reader_state.py",
+      "size": 10609,
+      "sha256": "0a1ce2e931eb597c4e5407206f4eef35efd25a8fe2d6e7b794ed22dbf74de774"
+    },
+    {
+      "path": "tests/test_regressions.py",
+      "size": 5546,
+      "sha256": "9e26a23b0b2111050fd4810e73f162196c4ac14d5e24d22e878c14f2f8c37667"
+    },
+    {
+      "path": "tests/test_scan_reader.py",
+      "size": 6341,
+      "sha256": "2535a3cadb4e79e1c1393e0da19a146086fc361bb890b56c11b0610374501d4a"
+    },
+    {
+      "path": "tests/test_server.py",
+      "size": 22321,
+      "sha256": "b961850def7f306a863c773b3ec4cf7d5e19df63a39991b104c4264a3bd50550"
+    },
+    {
+      "path": "tests/test_shared_runtime.py",
+      "size": 4641,
+      "sha256": "d0ce082f40688976f446abc184d4f1411692d354a322f79084f78010e131ea14"
+    },
+    {
+      "path": "tests/test_ssot.py",
+      "size": 11112,
+      "sha256": "948bf38085a4fa5c12e7044cbbc48ae767742645bd0bfa2471a88c462be15014"
+    },
+    {
+      "path": "tests/test_ui_contract.py",
+      "size": 4570,
+      "sha256": "a798c122dfb4ca54acc212e864a08ab110185bbfdc9634db9856ffd28902a7be"
+    },
+    {
+      "path": "vendor/gemini-cli/package-lock.json",
+      "size": 5754,
+      "sha256": "65a4b4017a70e90bcd914efdbd61879fe8282240802ab787ac4b7fe9fb75b430"
+    },
+    {
+      "path": "vendor/gemini-cli/package.json",
+      "size": 63,
+      "sha256": "dcb3936a76fc586db63ee7bf9b2521aa98419105fd4319af1416d3de91336c2e"
+    },
+    {
+      "path": "vendor/llama/llama-b11724/LICENSE",
+      "size": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "Войти в Google.command",
+      "size": 1763,
+      "sha256": "1440814f6a478b8da90e2465baab330016ce020e4bd305260f60419a84d39cfb"
+    },
+    {
+      "path": "Запустить BookBridge.command",
+      "size": 714,
+      "sha256": "67876632c28e687fb5e18ff59e78c1b720854b1cde10c399f1f02710907c14c6"
+    }
+  ]
+}

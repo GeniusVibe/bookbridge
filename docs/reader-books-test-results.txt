@@ -1,0 +1,7 @@
+WARNING:root:Reader prepare failed (FileNotFoundError)
+WARNING:root:POST failed (ValueError)
+----------------------------------------------------------------------
+Ran 20 tests in 2.124s
+
+OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

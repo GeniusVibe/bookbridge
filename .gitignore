@@ -1,0 +1,17 @@
+# Personal data: library, secrets, models, backups, caches (never publish)
+data/
+config.json.bak
+config.v*.backup.json
+
+# Local environment
+.venv/
+.claude/
+node_modules/
+__pycache__/
+*.pyc
+
+# Generated during checks
+samples/classics/djvu-export/
+
+# Sample books stay local: the repository ships the service only
+samples/

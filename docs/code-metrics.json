@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-21",
+  "basis": "physical lines, own Python/JS/CSS/HTML/SVG only; vendor, models and generated data excluded",
+  "before": 1957,
+  "after_design": 2320,
+  "tests_after_design": 353,
+  "config_after_design": 359,
+  "files_after_design": {
+    "bookbridge/auth.py": 75,
+    "bookbridge/server.py": 210,
+    "bookbridge/documents.py": 266,
+    "bookbridge/design.py": 108,
+    "bookbridge/__init__.py": 1,
+    "bookbridge/model_manager.py": 177,
+    "bookbridge/jobs.py": 223,
+    "bookbridge/providers.py": 310,
+    "bookbridge/settings.py": 95,
+    "bookbridge/exporters.py": 346,
+    "bookbridge/quality.py": 66,
+    "static/index.html": 41,
+    "static/style.css": 176,
+    "static/components.css": 46,
+    "static/app.js": 142,
+    "static/reader/index.html": 1,
+    "static/reader/reader.css": 10,
+    "static/reader/reader.mjs": 27
+  }
+}

@@ -1,0 +1,7 @@
+# Annotation hit testing
+
+Change ONLY static/reader/annotations.mjs. Do not commit.
+
+Extend createAnnotations with optional onActivate(mark, detail) callback. Existing paint overlay must remain pointer-events:none, preserve original text DOM and text selection. During paint retain projected viewport rectangles for visible annotations, including their original scope/root/frame and restored Range. Attach pointerdown/up handlers to main document and every registered EPUB root.ownerDocument; clean them on destroy/scope replacement. Detect short primary clicks/taps whose projected viewport point intersects a painted rectangle. Ignore drag >10px, long press >300ms, nonprimary, links/controls/dialogs/menu and nonempty current text selection. Values must use optional options.activation.max_move_px, max_tap_ms with technical fallback defaults. Do not prevent default for unrelated clicks. At hit stop propagation and dispatch cancelable bookbridge:annotation-activate on the outer document (navigation can cancel pending turns), then call onActivate(mark,{range,root,scope,frame,text:mark.anchor.quote}). Preserve existing methods and persistence. Avoid per-highlight interactive overlay nodes, duplicate event bindings and accumulating observers. Recompute geometry via existing scheduled paint, no API request on click. Empty geometry shouldn't activate. Do not change API backend or CSS. Use optional callback so current consumers work.
+
+Run only node syntax check on this file; parent adds integration tests and reviews diff. Report actual changed file.

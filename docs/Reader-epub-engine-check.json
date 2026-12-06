@@ -1,0 +1,160 @@
+{
+  "scope": "Actual EPUB.js/JSZip parsing in Node/JSDOM; no visual rendering",
+  "books": [
+    {
+      "id": "09b1c728c8694349a38f216419f51021",
+      "format": "docx",
+      "name": "Александр Пушкин — Капитанская дочка (converted).docx",
+      "native_layout": false,
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 196399,
+        "manifest": 3,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "5a1577b9d75044849992cb40ed6edce5",
+      "format": "epub",
+      "name": "Lewis Carroll — Alice’s Adventures in Wonderland — illustrated.epub",
+      "native_layout": true,
+      "images_preserved": 38,
+      "stylesheets_preserved": 3,
+      "source_sha256": "69c757719102f175303e7e8b8e508f1466e9aa78ddd9afb05609d00150699b3d",
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 15,
+        "toc": 4,
+        "characters": 166907,
+        "manifest": 58,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "02f0a43251504c189fc4ecef2c9a4564",
+      "format": "epub",
+      "name": "Александр Пушкин — Капитанская дочка.epub",
+      "native_layout": true,
+      "images_preserved": 1,
+      "stylesheets_preserved": 1,
+      "source_sha256": "a2a3e7a24b635baa6782d878f6fa436a00860d9d8ebc1deec5ae0fe8f7b2d501",
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 199233,
+        "manifest": 5,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "7a5f219932fb4cab9b56d4b5a3d88d5c",
+      "format": "fb2",
+      "name": "Александр Пушкин — Капитанская дочка.fb2",
+      "native_layout": false,
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 196399,
+        "manifest": 3,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "7506796dd26944d583b8a450fbdd9e42",
+      "format": "epub",
+      "name": "Leo Tolstoy, translated by Aylmer and Louise Maude — War and Peace.epub",
+      "native_layout": true,
+      "images_preserved": 1,
+      "stylesheets_preserved": 3,
+      "source_sha256": "0353122c5a554193a8a777d8156e7a02d9c2014cce90b26891e2057edd30556c",
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 368,
+        "toc": 385,
+        "characters": 3596293,
+        "manifest": 374,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "29575bf93195443497e6843e50ab4d10",
+      "format": "txt",
+      "name": "Lewis Carroll — Alice’s Adventures in Wonderland.txt",
+      "native_layout": false,
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 162099,
+        "manifest": 2,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "fb72930b74534adb9f5acaa065c17ae0",
+      "format": "epub",
+      "name": "Lewis Carroll — Alice (text edition).epub",
+      "native_layout": true,
+      "images_preserved": 1,
+      "stylesheets_preserved": 3,
+      "source_sha256": "4f81245d31380ac1d6eafb9a321e3691369bc70985736ae4bccf849a4f784036",
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 15,
+        "toc": 16,
+        "characters": 165174,
+        "manifest": 21,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "a13e42d2625c4d22aa8591c15a7cd20f",
+      "format": "fb2",
+      "name": " Уолтер Мёрч Искусство монтажа.fb2",
+      "native_layout": false,
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 26613,
+        "manifest": 6,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "ccecdf394d1742858babda3cf69abba0",
+      "format": "txt",
+      "name": "pagination-105.txt",
+      "native_layout": false,
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 5210,
+        "manifest": 2,
+        "actual_rendering": false
+      }
+    },
+    {
+      "id": "dc49277faddd42cf8bcef93817affeed",
+      "format": "epub",
+      "name": "sample.epub",
+      "native_layout": true,
+      "images_preserved": 1,
+      "stylesheets_preserved": 1,
+      "source_sha256": "444add7f186d48c5378a576dbed54026a8ca404924380b858fb328c14ad874a1",
+      "engine": {
+        "engine": "epub.js",
+        "chapters": 1,
+        "toc": 1,
+        "characters": 79729,
+        "manifest": 5,
+        "actual_rendering": false
+      }
+    }
+  ]
+}

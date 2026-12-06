@@ -1,0 +1,55 @@
+/* Trainer screen: phone first, every size and colour comes from the theme tokens. */
+.trainer, body[data-plugin-view=trainer] .page-toolbar { width: 100%; max-width: 40rem; margin-inline: auto; }
+.trainer { display: grid; gap: var(--space-4); padding-bottom: var(--space-6); align-content: start; }
+.trainer-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: var(--space-3) 0; border-radius: var(--radius-lg); background: var(--color-surface); list-style: none; }
+.trainer-counts li { display: grid; justify-items: center; padding-inline: var(--space-2); color: var(--color-muted); font-size: var(--font-size-caption); text-align: center; }
+.trainer-counts li + li { border-inline-start: 1px solid var(--color-border); }
+.trainer-counts strong { color: var(--color-ink); font-size: var(--font-size-heading); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.trainer-pane, .trainer-body, .trainer-editor, .trainer-form { display: grid; gap: var(--space-3); }
+/* The session is one card: progress, the word, the answer, four grades. */
+.trainer-stage { display: grid; gap: var(--space-4); align-content: center; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-paper); }
+.trainer-stage:has(.trainer-prompt) { min-height: calc(var(--space-12) * 8); }
+.trainer-stage > .hint { margin: 0; text-align: center; }
+.trainer-stage .group { background: var(--color-background); }
+.trainer-progress { align-self: start; height: var(--space-1); margin: 0; border-radius: var(--radius-pill); }
+.trainer-big { width: 100%; min-height: calc(var(--control-height) * 1.25); font-size: var(--font-size-base); font-weight: 600; }
+.trainer-prompt { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding-block: var(--space-5); text-align: center; }
+.trainer .icon-button { color: var(--color-muted); }
+.trainer-term { margin: 0; font-family: var(--font-family-book); font-size: var(--font-size-title); line-height: 1.25; overflow-wrap: anywhere; }
+.trainer-body:has(.trainer-rate) { padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.trainer-hint, .trainer-context { margin: 0; color: var(--color-muted); font-size: var(--font-size-small); line-height: 1.6; text-align: center; overflow-wrap: anywhere; }
+.trainer-context { font-family: var(--font-family-book); }
+.trainer-translation { margin: 0; font-size: var(--font-size-section); font-weight: 550; text-align: center; overflow-wrap: anywhere; }
+.trainer-translation.missing, .trainer-card-translation.missing, .trainer-verdict.bad { color: var(--color-danger); }
+.trainer-verdict { margin: 0; font-size: var(--font-size-small); font-weight: 650; text-align: center; }
+.trainer-verdict.ok { color: var(--color-success); }
+.trainer-done { margin: 0; font-size: var(--font-size-section); font-weight: 550; text-align: center; }
+.trainer-rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
+.trainer-rate button { min-height: calc(var(--control-height) * 1.25); padding-inline: var(--space-1); border-color: transparent; background: var(--color-fill); font-size: var(--font-size-small); font-weight: 600; }
+.trainer-rate-again { color: var(--color-danger); }
+.trainer-rate-good { color: var(--color-success); }
+.trainer-rate button.suggested { box-shadow: 0 0 0 2px currentColor; }
+.trainer-form { grid-template-columns: minmax(0, 1fr); }
+.trainer-head { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.trainer-head input { flex: 1 1 14rem; min-width: 0; }
+.trainer-head button { flex: 1 0 auto; }
+.trainer-editor { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); }
+.trainer-editor .field { margin: 0; }
+.trainer-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.trainer-card, .trainer-found { display: grid; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); }
+.trainer-card-main > p { margin: 0; overflow-wrap: anywhere; }
+.trainer-card-main > .hint { margin-top: var(--space-1); }
+.trainer-card-term { font-size: var(--font-size-base); font-weight: 650; }
+.trainer-card-actions, .trainer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.trainer-tools { gap: var(--space-2); }
+.trainer-pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: var(--control-height); font-size: var(--font-size-base); }
+.trainer-pick > strong, .trainer-pick > .trainer-kind, .trainer-pick > .hint { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.trainer-pick > input { grid-row: 1 / span 3; width: var(--space-6); height: var(--space-6); }
+.trainer-kind { color: var(--color-muted); font-size: var(--font-size-caption); }
+@media (hover: hover) { .trainer-rate button:hover:not(:disabled) { background: var(--color-fill-strong); } }
+@media (--regular) {
+  .trainer-form { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .trainer-card { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .trainer-big { width: auto; justify-self: center; min-width: 16rem; }
+  .trainer-head button { flex-grow: 0; }
+}

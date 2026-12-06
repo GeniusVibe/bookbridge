@@ -1,0 +1,201 @@
+[
+ {
+  "book": "alice-illustrated.en.epub",
+  "pair": "en->ru",
+  "format": "epub",
+  "blocks_total": 953,
+  "translated": 10,
+  "translation_in_output": 10,
+  "original_unchanged": true,
+  "structure_diff": {},
+  "structure_original": {
+   "title": 16,
+   "h2": 4,
+   "a": 373,
+   "p": 778,
+   "strong": 8,
+   "img": 41,
+   "h4": 1,
+   "table": 17,
+   "b": 3,
+   "h1": 1,
+   "i": 269,
+   "h3": 2,
+   "blockquote": 1,
+   "li": 175,
+   "image": 1,
+   "media_files": 38
+  },
+  "warnings": [
+   "При экспорте в исходный формат сохраняются стили и фотографии. При смене формата размещение изображений и текстовая структура могут измениться."
+  ],
+  "sample": [
+   "This eBook is for the use of anyone anywhere in the United States and\nmost other",
+   "Эта электронная книга предназначена для использования кем угодно в любой точке С"
+  ],
+  "seconds": {
+   "extract": 0.9,
+   "translate": 5.8,
+   "export": 0.1
+  }
+ },
+ {
+  "book": "war-and-peace.en.epub",
+  "pair": "en->ru",
+  "format": "epub",
+  "blocks_total": 12165,
+  "translated": 10,
+  "translation_in_output": 10,
+  "original_unchanged": true,
+  "structure_diff": {},
+  "structure_original": {
+   "title": 369,
+   "h2": 386,
+   "a": 1154,
+   "p": 11401,
+   "strong": 7,
+   "h1": 1,
+   "table": 1,
+   "b": 17,
+   "i": 974,
+   "blockquote": 1,
+   "li": 389,
+   "image": 1,
+   "media_files": 1
+  },
+  "warnings": [
+   "При экспорте в исходный формат сохраняются стили и фотографии. При смене формата размещение изображений и текстовая структура могут измениться."
+  ],
+  "sample": [
+   "This eBook is for the use of anyone anywhere in the United States and\nmost other",
+   "Эта электронная книга предназначена для использования кем угодно в любой точке С"
+  ],
+  "seconds": {
+   "extract": 0.6,
+   "translate": 1.5,
+   "export": 1.1
+  }
+ },
+ {
+  "book": "captains-daughter.ru.fb2",
+  "pair": "ru->en",
+  "format": "fb2",
+  "blocks_total": 815,
+  "translated": 10,
+  "translation_in_output": 10,
+  "original_unchanged": true,
+  "structure_diff": {},
+  "structure_original": {
+   "p": 756,
+   "image": 1,
+   "a": 69,
+   "epigraph": 17,
+   "section": 77,
+   "title": 78,
+   "emphasis": 104,
+   "poem": 3,
+   "strong": 1
+  },
+  "warnings": [
+   "При экспорте в исходный формат сохраняются стили и фотографии. При смене формата размещение изображений и текстовая структура могут измениться."
+  ],
+  "sample": [
+   "v 2.0 – MCat78 – создание fb2-документа из издательского текста",
+   "v 2.0 – MCat78 – creation of fb2 document from publishing text"
+  ],
+  "seconds": {
+   "extract": 0.0,
+   "translate": 64.6,
+   "export": 0.0
+  }
+ },
+ {
+  "book": "captains-daughter.ru.converted.docx",
+  "pair": "ru->en",
+  "format": "docx",
+  "blocks_total": 815,
+  "translated": 10,
+  "translation_in_output": 10,
+  "original_unchanged": true,
+  "structure_diff": {},
+  "structure_original": {
+   "w:p": 816,
+   "w:b": 815,
+   "w:i": 815,
+   "w:drawing": 1,
+   "media_files": 2
+  },
+  "warnings": [
+   "При экспорте в исходный формат сохраняются стили и фотографии. При смене формата размещение изображений и текстовая структура могут измениться."
+  ],
+  "sample": [
+   "v 2.0 – MCat78 – создание fb2-документа из издательского текста",
+   "v 2.0 – MCat78 – creation of fb2 document from publishing text"
+  ],
+  "seconds": {
+   "extract": 0.1,
+   "translate": 0.7,
+   "export": 0.1
+  }
+ },
+ {
+  "book": "alice.en.converted.pdf",
+  "pair": "en->ru",
+  "format": "pdf",
+  "blocks_total": 947,
+  "translated": 10,
+  "translation_in_output": 10,
+  "original_unchanged": true,
+  "structure_diff": {},
+  "structure_original": {
+   "pages": 79,
+   "images": 1,
+   "sizes": 1
+  },
+  "warnings": [],
+  "sample": [
+   "This eBook is for the use of anyone anywhere in the United States and most other",
+   "Эта электронная книга предназначена для использования кем угодно в Соединенных Ш"
+  ],
+  "seconds": {
+   "extract": 1.1,
+   "translate": 2.6,
+   "export": 5.4
+  }
+ },
+ {
+  "book": "alice.en.txt",
+  "pair": "en->ru",
+  "format": "txt",
+  "blocks_total": 877,
+  "translated": 10,
+  "translation_in_output": 10,
+  "original_unchanged": true,
+  "structure_diff": {
+   "blank_lines": [
+    887,
+    954
+   ],
+   "lines": [
+    3762,
+    1908
+   ]
+  },
+  "structure_original": {
+   "lines": 3762,
+   "blank_lines": 887
+  },
+  "warnings": [
+   "TXT содержит только текст; изображения и оформление в этом формате не сохраняются."
+  ],
+  "sample": [
+   "This eBook is for the use of anyone anywhere in the United States and most other",
+   "Эта электронная книга предназначена для использования кем угодно в Соединенных Ш"
+  ],
+  "seconds": {
+   "extract": 0.0,
+   "translate": 2.4,
+   "export": 0.0
+  }
+ }
+]

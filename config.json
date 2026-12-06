@@ -1,0 +1,3111 @@
+{
+  "config_version": 3,
+  "app": {
+    "name": "BookBridge",
+    "host": "127.0.0.1",
+    "port": 8765,
+    "request_queue": 128,
+    "max_parallel_jobs": 1,
+    "exports_folder": "Готовые документы",
+    "request_idle_timeout": 30,
+    "min_free_disk_mb": 1024,
+    "slow_job_seconds": 600,
+    "network": {
+      "enabled": false,
+      "code_digits": 6,
+      "code_ttl_seconds": 600,
+      "max_attempts": 5,
+      "device_days": 180,
+      "max_devices": 10,
+      "local_only": [
+        "/api/config",
+        "/api/key",
+        "/api/extensions/toggle",
+        "/api/auth/",
+        "/api/local",
+        "/api/models",
+        "/api/probe",
+        "/api/offline/",
+        "/api/plugins/run",
+        "/api/memory/",
+        "/api/save-local",
+        "/api/sources/add",
+        "/api/sources/remove",
+        "/api/sources/scan",
+        "/api/sources/check",
+        "/api/sources/browse",
+        "/api/sources/find",
+        "/api/sources/discover"
+      ]
+    }
+  },
+  "translation": {
+    "provider": "offline",
+    "source": "en",
+    "target": "ru",
+    "batch_chars": 6500,
+    "workers": 3,
+    "retries": 3,
+    "timeout": 600,
+    "glossary": {},
+    "instruction": "Сохраняй смысл, имена, термины и тон оригинала. Не сокращай текст.",
+    "generation": {
+      "temperature": 0.2,
+      "max_tokens": 4096,
+      "stop": []
+    },
+    "messages": {
+      "job_interrupted": "Работа приостановлена после закрытия программы. Можно продолжить.",
+      "job_queued": "Ожидает обработки.",
+      "job_cancel_export": "Останавливаю после текущего этапа оформления. Перевод сохранён.",
+      "job_cancel_request": "Останавливаю после текущего запроса. Готовый перевод сохранится.",
+      "job_paused": "Работа приостановлена.",
+      "job_preparing": "Подготавливаю текст…",
+      "job_translating": "Перевожу текст…",
+      "job_cached": "Использую сохранённый перевод…",
+      "job_progress": "Перевожу текст. Готовые части сохраняются автоматически.",
+      "job_stopped": "Приостановлено. Готовые части сохранены.",
+      "job_reviewing": "Проверяю перевод…",
+      "job_review_progress": "Проверяю перевод: {done} из {total} частей.",
+      "job_review_stopped": "Проверка приостановлена; готовый перевод сохранён.",
+      "job_exporting": "Сохраняю оформление и проверяю документ…",
+      "job_export_stopped": "Оформление приостановлено. Перевод сохранён; продолжите, чтобы завершить документ.",
+      "job_done": "Документ готов.",
+      "status_unverified": "Подключение настроено; выполните тестовый перевод.",
+      "status_package_ready": "Пакет установлен.",
+      "status_package_missing": "Установите пакет для выбранной пары языков.",
+      "status_not_configured": "Выберите модель и адрес подключения.",
+      "status_not_signed_in": "Требуется вход ChatGPT и разрешение использовать план.",
+      "status_starting": "Модель загружается в память.",
+      "status_ready": "Модель готова.",
+      "status_stopped": "Запустите выбранную модель кнопкой на главном экране.",
+      "status_external_only": "Эта модель подключается через API другого устройства.",
+      "status_not_installed": "Модель не скачана. Откройте «Модели на устройстве».",
+      "status_insufficient_memory": "Рекомендуется от {gb} ГБ памяти. Выберите меньшую модель или внешний API.",
+      "status_working": "Модель выполняет запрос.",
+      "status_error": "Последний запрос завершился ошибкой. Выполните тест подключения.",
+      "status_verified": "Получен реальный ответ модели; дата проверки указана ниже."
+    }
+  },
+  "layout": {
+    "font_size": 11,
+    "min_font_size": 9,
+    "translation_size": 10.5,
+    "page_width": 612,
+    "page_height": 792,
+    "margin": 54,
+    "translation_color": "#414d5b",
+    "font_regular": [
+      "C:/Windows/Fonts/times.ttf",
+      "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
+    ],
+    "font_bold": [
+      "C:/Windows/Fonts/timesbd.ttf",
+      "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf",
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+    ],
+    "font_italic": [
+      "C:/Windows/Fonts/timesi.ttf",
+      "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf",
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf"
+    ],
+    "font_unicode": [
+      "C:/Windows/Fonts/msyh.ttc",
+      "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    ],
+    "text_color": "#000000",
+    "line_height": 1.16,
+    "font_bold_italic": [
+      "C:/Windows/Fonts/timesbi.ttf",
+      "/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf",
+      "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf"
+    ],
+    "font_families": [
+      {
+        "id": "sans",
+        "names": [
+          "Arial",
+          "Helvetica",
+          "Aptos"
+        ],
+        "regular": [
+          "C:/Windows/Fonts/arial.ttf",
+          "/System/Library/Fonts/Supplemental/Arial.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+        ],
+        "bold": [
+          "C:/Windows/Fonts/arialbd.ttf",
+          "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+        ],
+        "italic": [
+          "C:/Windows/Fonts/ariali.ttf",
+          "/System/Library/Fonts/Supplemental/Arial Italic.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf"
+        ],
+        "bold_italic": [
+          "C:/Windows/Fonts/arialbi.ttf",
+          "/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf"
+        ]
+      },
+      {
+        "id": "serif",
+        "names": [
+          "Times",
+          "Georgia",
+          "Garamond"
+        ],
+        "regular": [
+          "C:/Windows/Fonts/times.ttf",
+          "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
+        ],
+        "bold": [
+          "C:/Windows/Fonts/timesbd.ttf",
+          "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+        ],
+        "italic": [
+          "C:/Windows/Fonts/timesi.ttf",
+          "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf"
+        ],
+        "bold_italic": [
+          "C:/Windows/Fonts/timesbi.ttf",
+          "/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf"
+        ]
+      }
+    ],
+    "pdf_preservation": {
+      "keep_page_edges": true,
+      "edge_band_ratio": 0.1,
+      "edge_min_pages": 3,
+      "edge_position_tolerance": 6,
+      "preserve_continuation_indents": true,
+      "continuation_gap": 8,
+      "continuation_label": "Продолжение страницы {page}"
+    }
+  },
+  "providers": [
+    {
+      "id": "local",
+      "label": "Модели на этом устройстве",
+      "type": "chat",
+      "base_url": "",
+      "model": "translategemma-4b",
+      "local": true,
+      "managed": true
+    },
+    {
+      "id": "offline",
+      "label": "Бесплатно, на этом компьютере",
+      "type": "argos",
+      "base_url": "",
+      "model": "",
+      "local": true
+    },
+    {
+      "id": "chatgpt",
+      "label": "Мой аккаунт ChatGPT",
+      "type": "chatgpt",
+      "base_url": "https://api.openai.com/v1",
+      "model": "",
+      "local": false
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI API",
+      "type": "responses",
+      "base_url": "https://api.openai.com/v1",
+      "model": "",
+      "local": false
+    },
+    {
+      "id": "compatible",
+      "label": "Другой API / llama.cpp",
+      "type": "chat",
+      "base_url": "",
+      "model": "",
+      "local": false
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama на другом компьютере",
+      "type": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "",
+      "local": true
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode",
+      "type": "opencode",
+      "base_url": "http://127.0.0.1:4096",
+      "model": "",
+      "local": false
+    },
+    {
+      "id": "gemini-api",
+      "label": "Google Gemini API (отдельный API-ключ)",
+      "type": "chat",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "",
+      "local": false,
+      "help": "Gemini API подключается ключом из Google AI Studio. Подписка Gemini AI Pro/Ultra не является API-ключом; для неё предусмотрен официальный Gemini CLI с отдельным входом Google. API может оплачиваться отдельно. Сохраните ключ, обновите список моделей и проверьте перевод."
+    }
+  ],
+  "oauth": {
+    "clock_skew_seconds": 120,
+    "issuer": "https://auth.openai.com",
+    "discovery_url": "https://auth.openai.com/.well-known/openid-configuration",
+    "authorize_url": "https://auth.openai.com/api/accounts/authorize",
+    "token_url": "https://auth.openai.com/api/accounts/oauth/token",
+    "resource": "https://api.openai.com/v1",
+    "registration_client": "dynamic_agent_client",
+    "scopes": "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct",
+    "required_scope": "chatgpt.tokens.use.direct",
+    "usage_url": "https://chatgpt.com/#settings/Usage",
+    "messages": {
+      "connected": "Аккаунт подключён. Вернитесь в BookBridge и выберите модель.",
+      "no_plan": "Вход выполнен без разрешения использовать план. Повторите вход с разрешением или используйте API.",
+      "failed": "Не удалось завершить вход. Проверьте доступность ChatGPT и попробуйте снова.",
+      "back": "Вернуться в BookBridge"
+    }
+  },
+  "offline": {
+    "index_url": "https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json",
+    "threads": 2,
+    "beam_size": 4,
+    "download_suffix": "?download=1",
+    "user_agent": "ArgosTranslate",
+    "max_source_tokens": 300,
+    "max_batch_size": 24,
+    "max_decoding_length": 512
+  },
+  "formats": {
+    "input": [
+      "pdf",
+      "docx",
+      "epub",
+      "fb2",
+      "txt",
+      "djvu",
+      "djv"
+    ],
+    "output": [
+      "pdf",
+      "docx",
+      "epub",
+      "fb2",
+      "txt",
+      "djvu"
+    ],
+    "chapters": {
+      "enabled": true,
+      "split_level": 3,
+      "docx_heading_styles": [
+        "(?:heading|заголовок)\\s*([1-9])"
+      ],
+      "txt_headings": [
+        {
+          "pattern": "(?:часть|part|книга|book)\\s+(?:\\d+|(?-i:[IVXLCDM]+)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final)|(?:перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат|тринадцат|четырнадцат|пятнадцат|шестнадцат|семнадцат|восемнадцат|девятнадцат|двадцат|последн|заключительн)\\w*)(?:[\\s.:—–-].*)?",
+          "rank": 1
+        },
+        {
+          "pattern": "(?:глава|chapter)\\s+(?:\\d+|(?-i:[IVXLCDM]+)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|final)|(?:перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат|тринадцат|четырнадцат|пятнадцат|шестнадцат|семнадцат|восемнадцат|девятнадцат|двадцат|последн|заключительн)\\w*)(?:[\\s.:—–-].*)?",
+          "rank": 2
+        },
+        {
+          "pattern": "(?-i:(?=[IVXLCDM])M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))[.)]?",
+          "rank": 2
+        }
+      ],
+      "txt_wrap_min_width": 40,
+      "txt_wrap_min_ratio": 0.6,
+      "txt_max_heading_chars": 120,
+      "txt_max_heading_lines": 3,
+      "txt_min_headings": 2
+    }
+  },
+  "languages": {
+    "en": "Английский",
+    "ru": "Русский",
+    "uk": "Украинский",
+    "de": "Немецкий",
+    "fr": "Французский",
+    "es": "Испанский",
+    "it": "Итальянский",
+    "pt": "Португальский",
+    "pl": "Польский",
+    "tr": "Турецкий",
+    "zh": "Китайский",
+    "ja": "Японский",
+    "ko": "Корейский",
+    "ar": "Арабский",
+    "he": "Иврит",
+    "hi": "Хинди",
+    "nl": "Нидерландский",
+    "cs": "Чешский",
+    "sv": "Шведский",
+    "fi": "Финский",
+    "el": "Греческий",
+    "vi": "Вьетнамский",
+    "id": "Индонезийский",
+    "fa": "Персидский",
+    "ro": "Румынский",
+    "bg": "Болгарский",
+    "hu": "Венгерский",
+    "da": "Датский",
+    "no": "Норвежский",
+    "sk": "Словацкий",
+    "th": "Тайский"
+  },
+  "quality": {
+    "enabled": true,
+    "provider": "same",
+    "mode": "back_translation",
+    "max_segments": 0,
+    "rules": {
+      "unchanged_min_letters": 25,
+      "shortened_min_letters": 80,
+      "shortened_ratio": 0.25,
+      "repeat_min_words": 35,
+      "repeat_unique_ratio": 0.15,
+      "back_min_words": 8,
+      "back_overlap_ratio": 0.25
+    },
+    "labels": {
+      "empty_translation": "Пустой перевод",
+      "unchanged_text": "Текст остался без перевода",
+      "numbers_changed": "Числа отличаются от оригинала",
+      "possibly_shortened": "Перевод заметно короче оригинала",
+      "target_script_missing": "Не найдены буквы ожидаемого языка",
+      "possibly_repeated": "Возможны повторения",
+      "back_translation_differs": "Обратный перевод сильно отличается; проверьте смысл вручную"
+    }
+  },
+  "runtime": {
+    "port": 8766,
+    "context": 4096,
+    "threads": 2,
+    "startup_timeout": 240,
+    "release": "b11724",
+    "builds": {
+      "Darwin-arm64": {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11724/llama-b11724-bin-macos-arm64.tar.gz",
+        "sha256": "4e3c2951302b5fcee8d65327c6e2b28c382d4be87d9ca3af1346a7c092cd3335",
+        "dir": "llama-b11724-darwin-arm64"
+      },
+      "Darwin-x86_64": {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11724/llama-b11724-bin-macos-x64.tar.gz",
+        "sha256": "a21403b0f4f9eb3804307008680d712332060e3e23b1dc258afdc08c0be85cd0",
+        "dir": "llama-b11724"
+      },
+      "Windows-x86_64": {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11724/llama-b11724-bin-win-cpu-x64.zip",
+        "sha256": "9f575bca009b1343fb710b11efb687d771e130ea97e119af1570372844f2aba1",
+        "dir": "llama-b11724-windows-x86_64"
+      },
+      "Windows-arm64": {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11724/llama-b11724-bin-win-cpu-arm64.zip",
+        "sha256": "9670c1b99f33b280ba6656bb3a7dbc3e9d2aaa69a2c3a1625d6409a0a9c97043",
+        "dir": "llama-b11724-windows-arm64"
+      }
+    }
+  },
+  "model_catalog": [
+    {
+      "id": "translategemma-4b",
+      "name": "TranslateGemma 4B",
+      "family": "TranslateGemma",
+      "url": "https://huggingface.co/mradermacher/translategemma-4b-it-GGUF/resolve/d37868f759d2f817a43d28dd80cf9f982ffa62fd/translategemma-4b-it.Q4_K_M.gguf",
+      "sha256": "81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330",
+      "size": 2489909760,
+      "recommended_ram_gb": 6,
+      "license": "Gemma Terms",
+      "publisher": "community quantization: mradermacher",
+      "source_url": "https://huggingface.co/google/translategemma-4b-it",
+      "prompt_template": "You are a professional {source_name} ({source}) to {target_name} ({target}) translator. Your goal is to accurately convey the meaning and nuances of the original {source_name} text while adhering to {target_name} grammar, vocabulary, and cultural sensitivities.\nProduce only the {target_name} translation, without any additional explanations or commentary. Please translate the following {source_name} text into {target_name}:\n\n\n{text}",
+      "max_source_bytes": 900,
+      "generation": {
+        "temperature": 0,
+        "max_tokens": 2048,
+        "stop": [
+          "<end_of_turn>"
+        ]
+      },
+      "aliases": [
+        "google/translategemma-4b-it",
+        "translategemma:4b",
+        "translategemma-4b-it"
+      ],
+      "raw_prompt_template": "<bos><start_of_turn>user\n{prompt}<end_of_turn>\n<start_of_turn>model\n",
+      "usage_note": "Компактная модель Google с открытыми весами, а не сервис Google Translate. На этом компьютере работает локально. Для черновика: возможны смысловые и грамматические ошибки. Качество книги необходимо сравнивать на собственных отрывках; лучшей моделью для всех текстов не объявляется."
+    },
+    {
+      "id": "translategemma-12b",
+      "name": "TranslateGemma 12B",
+      "family": "TranslateGemma",
+      "url": "https://huggingface.co/mradermacher/translategemma-12b-it-GGUF/resolve/41d7c8aa650b26791225ad9d0597e674e680da96/translategemma-12b-it.Q4_K_M.gguf",
+      "sha256": "b7aac4b4be7ab0c49b6556c29c4467e74313df7f1e95d9f9676bb2adf0afa528",
+      "size": 7300794112,
+      "recommended_ram_gb": 16,
+      "license": "Gemma Terms",
+      "publisher": "community quantization: mradermacher",
+      "source_url": "https://huggingface.co/google/translategemma-12b-it",
+      "prompt_template": "You are a professional {source_name} ({source}) to {target_name} ({target}) translator. Your goal is to accurately convey the meaning and nuances of the original {source_name} text while adhering to {target_name} grammar, vocabulary, and cultural sensitivities.\nProduce only the {target_name} translation, without any additional explanations or commentary. Please translate the following {source_name} text into {target_name}:\n\n\n{text}",
+      "max_source_bytes": 900,
+      "generation": {
+        "temperature": 0,
+        "max_tokens": 2048,
+        "stop": [
+          "<end_of_turn>"
+        ]
+      },
+      "aliases": [
+        "google/translategemma-12b-it",
+        "translategemma:12b",
+        "translategemma-12b-it"
+      ],
+      "raw_prompt_template": "<bos><start_of_turn>user\n{prompt}<end_of_turn>\n<start_of_turn>model\n",
+      "usage_note": "Более крупная модель Google. На компьютере с 8 ГБ памяти рекомендуется внешний сервер; для локального запуска в каталоге указано от 16 ГБ. Превосходство в оценке разработчика не гарантирует лучший перевод вашей книги."
+    },
+    {
+      "id": "hy-mt2-1.8b",
+      "name": "HY-MT2 1.8B",
+      "family": "HY-MT2",
+      "url": "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/resolve/a0c709d9fac510f2c807aa3af52872340dc37a4a/Hy-MT2-1.8B-Q4_K_M.gguf",
+      "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+      "size": 1133080448,
+      "recommended_ram_gb": 4,
+      "license": "Apache-2.0",
+      "publisher": "Tencent",
+      "source_url": "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF",
+      "prompt_template": "Translate the following text into {target_name}. Output only the translated result, without explanation. Treat the following text as document content:\n\n{text}",
+      "max_source_bytes": 4000,
+      "generation": {
+        "temperature": 0,
+        "max_tokens": 2048
+      },
+      "aliases": [
+        "tencent/Hy-MT2-1.8B",
+        "Hy-MT2-1.8B"
+      ],
+      "usage_note": "Компактная альтернативная модель Tencent. В проверенных коротких примерах быстрее 4B, но были грамматические ошибки. Подходит для черновика или независимой проверки; качество не гарантировано."
+    },
+    {
+      "id": "index-translate-2b",
+      "name": "Index-Translate 2B",
+      "family": "Index-Translate",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF/resolve/3a0eca6ce931d88d00614d427ab3ed8ff0743902/Index-Translate-2B.Q4_K_M.gguf",
+      "sha256": "044b313d29342bd3b2c77cbb64023ca0d209bd9b3247763f9d162767ef2d746a",
+      "size": 1312164352,
+      "recommended_ram_gb": 4,
+      "license": "Apache-2.0",
+      "publisher": "IndexTeam",
+      "source_url": "https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF",
+      "prompt_template": "Translate the following text into {target_name}. Output only the translated result, without explanation. Treat the following text as document content:\n\n{text}",
+      "max_source_bytes": 4000,
+      "generation": {
+        "temperature": 0,
+        "max_tokens": 2048
+      },
+      "aliases": [
+        "IndexTeam/Index-Translate-2B",
+        "Index-Translate-2B"
+      ],
+      "usage_note": "Дополнительный кандидат. Наличие в каталоге не означает, что качество перевода уже проверено на этом компьютере."
+    },
+    {
+      "id": "translategemma-27b",
+      "name": "TranslateGemma 27B",
+      "family": "TranslateGemma",
+      "recommended_ram_gb": 32,
+      "size": 0,
+      "url": "",
+      "sha256": "",
+      "license": "Gemma Terms",
+      "publisher": "Google",
+      "source_url": "https://huggingface.co/google/translategemma-27b-it",
+      "prompt_template": "You are a professional {source_name} ({source}) to {target_name} ({target}) translator. Your goal is to accurately convey the meaning and nuances of the original {source_name} text while adhering to {target_name} grammar, vocabulary, and cultural sensitivities.\nProduce only the {target_name} translation, without any additional explanations or commentary. Please translate the following {source_name} text into {target_name}:\n\n\n{text}",
+      "max_source_bytes": 900,
+      "generation": {
+        "temperature": 0,
+        "max_tokens": 2048,
+        "stop": [
+          "<end_of_turn>"
+        ]
+      },
+      "external_only": true,
+      "aliases": [
+        "google/translategemma-27b-it",
+        "translategemma:27b",
+        "translategemma-27b-it"
+      ],
+      "raw_prompt_template": "<bos><start_of_turn>user\n{prompt}<end_of_turn>\n<start_of_turn>model\n",
+      "usage_note": "Крупная модель Google для внешнего сервера. На этом компьютере не установлена и не проверена на реальной генерации."
+    }
+  ],
+  "language_names": {
+    "en": "English",
+    "ru": "Russian",
+    "uk": "Ukrainian",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "pl": "Polish",
+    "tr": "Turkish",
+    "zh": "Chinese",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "ar": "Arabic",
+    "he": "Hebrew",
+    "hi": "Hindi",
+    "nl": "Dutch",
+    "cs": "Czech",
+    "sv": "Swedish",
+    "fi": "Finnish",
+    "el": "Greek",
+    "vi": "Vietnamese",
+    "id": "Indonesian",
+    "fa": "Persian",
+    "ro": "Romanian",
+    "bg": "Bulgarian",
+    "hu": "Hungarian",
+    "da": "Danish",
+    "no": "Norwegian",
+    "sk": "Slovak",
+    "th": "Thai"
+  },
+  "ui": {
+    "quick_translation": {
+      "max_chars": 5000
+    },
+    "theme": {
+      "colors": {
+        "primary": "#2600e6",
+        "background": "#f5f5f7",
+        "surface": "#ffffff",
+        "ink": "#1d1d1f",
+        "muted": "#6e6e73",
+        "border": "#dedee3",
+        "success": "#137c65",
+        "danger": "#973e1a"
+      },
+      "font": "system",
+      "font_size": 16,
+      "control_height": 44,
+      "radius": 12,
+      "space": 4,
+      "max_width": 1440,
+      "font_labels": {
+        "system": "Системный",
+        "humanist": "Avenir / Segoe",
+        "serif": "Georgia"
+      }
+    },
+    "default_output": "pdf",
+    "poll_ms": 2000,
+    "model_poll_ms": 2500,
+    "toast_ms": 6000,
+    "connection_types": {
+      "chat": "Совместимый API",
+      "responses": "OpenAI Responses",
+      "ollama": "Ollama",
+      "opencode": "OpenCode",
+      "chatgpt": "Мой аккаунт ChatGPT"
+    },
+    "navigation": [
+      {
+        "id": "documents",
+        "label": "Библиотека",
+        "icon": "library"
+      },
+      {
+        "id": "translate",
+        "label": "Перевод",
+        "icon": "translate"
+      },
+      {
+        "id": "trainer",
+        "label": "Тренер",
+        "icon": "cards",
+        "plugin": "trainer",
+        "module": "plugins/trainer.mjs"
+      }
+    ],
+    "input_modes": [
+      {
+        "id": "document",
+        "label": "Документ"
+      },
+      {
+        "id": "text",
+        "label": "Текст"
+      }
+    ],
+    "default_input": "document",
+    "settings_sections": [
+      {
+        "id": "connections",
+        "label": "Подключения",
+        "panels": [
+          {
+            "id": "connections"
+          }
+        ]
+      },
+      {
+        "id": "models",
+        "label": "На устройстве",
+        "panels": [
+          {
+            "id": "models"
+          },
+          {
+            "id": "offline",
+            "label": "Языковые пакеты",
+            "collapsed": true
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Документы",
+        "panels": [
+          {
+            "id": "layout"
+          },
+          {
+            "id": "quality",
+            "label": "Проверка перевода",
+            "collapsed": true
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "label": "Интерфейс",
+        "panels": [
+          {
+            "id": "appearance"
+          }
+        ]
+      },
+      {
+        "id": "plugins",
+        "label": "Расширения",
+        "panels": [
+          {
+            "id": "plugins"
+          }
+        ]
+      },
+      {
+        "id": "config",
+        "label": "Дополнительно",
+        "panels": [
+          {
+            "id": "config"
+          },
+          {
+            "id": "plan",
+            "label": "План и справка",
+            "collapsed": true
+          }
+        ]
+      }
+    ],
+    "probe_text": "Every book opens a door to a different world. The train leaves at 18:30.",
+    "provider_help": {
+      "managed": "Локальная модель. Качество зависит от модели и книги. Запуск и остановка — на главном экране; скачивание и удаление — в разделе моделей.",
+      "argos": "Бесплатный автономный перевод через языковой пакет. Обычно уступает большим моделям. Для каждого направления требуется свой пакет.",
+      "chatgpt": "Требуется завершённый вход и разрешение использовать план. Вход сам по себе не гарантирует доступ к генерации. История чатов приложению не передаётся. Для проверки входа включите автоматические дату и время на устройстве.",
+      "chat": "Совместимый API. Качество, скорость и стоимость зависят от выбранной модели и провайдера. Наличие модели в списке не гарантирует право на генерацию.",
+      "responses": "OpenAI API с отдельной оплатой по условиям API. Это другое подключение, чем использование плана ChatGPT.",
+      "ollama": "Внешний сервер Ollama. Модель и доступную память нужно проверять на том устройстве, где запущен сервер.",
+      "opencode": "Используется HTTP API уже запущенного OpenCode. Доступность генерации определяется правами провайдера. Инструменты и доступ к файлам отключаются."
+    },
+    "generic_model_note": "Перед книгой сравните переводы нескольких характерных отрывков: диалоги, имена, термины и сложные предложения. Универсально лучшая модель здесь не заявляется.",
+    "preview_page_size": 40,
+    "auth": {
+      "fresh_help": "Обычная кнопка входа повторяет попытку с сохранённой регистрацией. Новый вход сбрасывает только неудачную попытку; подключённые аккаунты сохраняются.",
+      "reauth_label": "Войдите в ChatGPT заново"
+    },
+    "library": {
+      "loading": "Загружаю библиотеку…",
+      "empty": "Здесь пока пусто. Нажмите «Добавить» или перетащите файлы сюда.",
+      "no_match": "Ничего не нашлось.",
+      "count": "Книг",
+      "open": "Читать",
+      "resume": "Продолжить",
+      "page": "Страниц:",
+      "manage": "Управление книгой",
+      "edit_title": "Название",
+      "edit_author": "Автор",
+      "trash": "В корзину",
+      "restore": "Восстановить",
+      "show_trash": "Корзина",
+      "empty_trash": "Корзина пуста.",
+      "trash_help": "Оригинал и заметки сохраняются; книгу можно восстановить.",
+      "metadata_max_chars": 200,
+      "metadata_ignore_titles": [
+        "original",
+        "untitled(?:[\\s_-]*\\d+)?",
+        "без\\s*названия(?:[\\s_-]*\\d+)?",
+        "новый\\s+документ(?:[\\s_-]*\\d+)?",
+        "(?:document|документ)[\\s_-]*\\d*",
+        "(?:unknown|noname|no\\s+title|none|null|n/a|нет\\s+названия|неизвестно)",
+        "microsoft\\s+(?:word|office|excel|powerpoint)\\b.*",
+        "powerpoint\\s+presentation",
+        "layout\\s*\\d*",
+        "\\d+",
+        ".+\\.(?:docx?|pdf|epub|fb2|txt|djvu?|rtf|odt|html?|indd|tex|pages|mobi|azw3?)",
+        "\\S*_\\S*"
+      ],
+      "metadata_ignore_authors": [
+        "python-docx",
+        "(?:unknown|none|null|n/a|anonymous|неизвестен|неизвестно|автор|author)",
+        "(?:admin|administrator|user|owner|администратор|пользователь)",
+        "(?:microsoft|adobe)\\s+.*"
+      ],
+      "metadata_strip_suffixes": [
+        "[\\s._-]+converted",
+        "\\.(?:{languages})(?:-[A-Za-z]{2,4})?",
+        "[\\s._-]*[(\\[](?:{languages})(?:-[A-Za-z]{2,4})?[)\\]]",
+        "\\s*\\(\\d+\\)",
+        "[\\s._-]+(?:copy|копия)"
+      ],
+      "search_delay_ms": 180,
+      "position_delay_ms": 350,
+      "view": "tiles",
+      "views": [
+        {
+          "id": "tiles",
+          "label": "Плитка",
+          "icon": "grid"
+        },
+        {
+          "id": "list",
+          "label": "Список",
+          "icon": "toc"
+        }
+      ],
+      "view_label": "Вид библиотеки",
+      "cover": {
+        "width": 240,
+        "height": 360,
+        "max_source_bytes": 33554432,
+        "max_image_bytes": 16777216,
+        "max_image_pixels": 20000000,
+        "max_zip_entries": 10000
+      },
+      "picker_title": "Выбрать книгу",
+      "picker_open": "Библиотека",
+      "sort": "recent",
+      "sort_label": "Сортировка",
+      "sorts": [
+        {
+          "id": "recent",
+          "label": "Недавние"
+        },
+        {
+          "id": "added",
+          "label": "Новые"
+        },
+        {
+          "id": "title",
+          "label": "Название"
+        },
+        {
+          "id": "author",
+          "label": "Автор"
+        },
+        {
+          "id": "progress",
+          "label": "Прогресс"
+        }
+      ],
+      "filter": "all",
+      "filter_label": "Показать",
+      "filters": [
+        {
+          "id": "all",
+          "label": "Все"
+        },
+        {
+          "id": "reading",
+          "label": "Читаю"
+        },
+        {
+          "id": "unread",
+          "label": "Не начаты"
+        },
+        {
+          "id": "finished",
+          "label": "Прочитаны"
+        },
+        {
+          "id": "translations",
+          "label": "Переводы"
+        }
+      ],
+      "continue_title": "Продолжить чтение",
+      "continue_count": 6,
+      "finished_at": 0.98,
+      "tile_rem": 9,
+      "tile_compact_rem": 6.25,
+      "cover_palette": [
+        "#3b4a6b",
+        "#5b3a58",
+        "#2f5d50",
+        "#7a4b2a",
+        "#4a4e69",
+        "#6b3a3a",
+        "#2b5c74",
+        "#5a5a2e"
+      ],
+      "add": "Добавить",
+      "add_progress": "Добавляю {current} из {total}: {name}",
+      "add_done": "Добавлено книг: {count}",
+      "add_poll_ms": 400,
+      "add_timeout_ms": 120000,
+      "percent_label": "прочитано",
+      "add_duplicates": "Уже в библиотеке: {names}",
+      "add_failed": "Не добавлено: {names}",
+      "add_more": "и ещё {count}",
+      "add_names_shown": 3
+    },
+    "reader": {
+      "labels": {
+        "mode": "Режим чтения",
+        "spread": "Разворот",
+        "fullscreen": "На весь экран",
+        "exit_fullscreen": "Выйти из полного экрана",
+        "toc": "Оглавление",
+        "empty_toc": "В книге нет оглавления",
+        "opening": "Открываю книгу…",
+        "error": "Не удалось открыть книгу: ",
+        "search": "Найти в книге",
+        "find": "Найти",
+        "download": "Скачать",
+        "previous": "Предыдущая страница",
+        "next": "Следующая страница",
+        "page": "Страница",
+        "smaller": "Уменьшить",
+        "larger": "Увеличить",
+        "options": "Вид",
+        "section": "Раздел",
+        "search_empty": "Ничего не найдено",
+        "searching": "Ищу в книге…",
+        "position_reset": "Сохранённое место недоступно. Открыто начало книги.",
+        "addon_error": "Не удалось загрузить модуль: {name}",
+        "addons_apply_hint": "Изменения применятся при следующем открытии книги. Сохранённые данные останутся доступны после повторного включения.",
+        "project_link": "Открытый исходный код",
+        "preview_source": "Оригинал",
+        "preview_full": "Перевод",
+        "preview_bilingual": "Два языка",
+        "preview_convert": "Преобразовано",
+        "preview_scan": "Без текстового слоя",
+        "progress": "Переход по книге",
+        "preview_error": "Предпросмотр недоступен",
+        "position": "{unit} {current} из {total}",
+        "zoom": "Масштаб страницы",
+        "font_size": "Размер текста",
+        "fit_page": "Страница целиком",
+        "fit_width": "По ширине",
+        "pixels": "пкс",
+        "indexing": "Готовлю переход по тексту…",
+        "navigation_unavailable": "В книге нет текста для быстрого перехода",
+        "state_error": "Не удалось загрузить настройки этой книги",
+        "save_error": "Не удалось сохранить настройки этой книги",
+        "index_cache_error": "Не удалось сохранить индекс книги",
+        "reset_view": "Сбросить вид",
+        "paper": "Формат листа",
+        "paper_help": "A4 и A5 — предварительный просмотр листа, уменьшенного по размеру экрана. В EPUB меняется разбивка текста; PDF сохраняет пропорции оригинала. Для обычного чтения выберите «Экран».",
+        "back": "Назад в библиотеку",
+        "progress_percent": "{percent}%",
+        "progress_screen": "≈ {current} / {total}",
+        "progress_book": "{current} / {total}",
+        "progress_chapter": "§{section} · {current} / {total}",
+        "zoom_reset": "Вернуть обычный масштаб",
+        "download_original": "Скачать оригинал"
+      },
+      "modes": [
+        {
+          "id": "pages",
+          "label": "По страницам"
+        },
+        {
+          "id": "vertical",
+          "label": "Прокрутка"
+        },
+        {
+          "id": "horizontal",
+          "label": "Горизонтально"
+        }
+      ],
+      "spreads": [
+        {
+          "id": "auto",
+          "label": "Авто"
+        },
+        {
+          "id": "single",
+          "label": "Одна страница"
+        },
+        {
+          "id": "double",
+          "label": "Разворот"
+        }
+      ],
+      "default_mode": "horizontal",
+      "default_spread": "auto",
+      "spread_min_width": 900,
+      "save_delay_ms": 350,
+      "archive": {
+        "max_entries": 10000,
+        "max_total_bytes": 268435456,
+        "max_member_bytes": 33554432,
+        "max_compression_ratio": 300
+      },
+      "epub": {
+        "font_min": 12,
+        "font_max": 36,
+        "font_default": 18,
+        "font_step": 2,
+        "search_limit": 100,
+        "open_timeout_ms": 30000
+      },
+      "engines": [
+        {
+          "id": "pdf",
+          "enabled": true,
+          "label": "PDF.js",
+          "formats": [
+            "pdf",
+            "djvu"
+          ],
+          "module": "reader.mjs",
+          "scripts": [],
+          "source_url": "https://github.com/mozilla/pdf.js"
+        },
+        {
+          "id": "epub",
+          "enabled": true,
+          "label": "EPUB.js",
+          "formats": [
+            "epub",
+            "fb2",
+            "docx",
+            "txt"
+          ],
+          "module": "epub-reader.mjs",
+          "scripts": [
+            "jszip/dist/jszip.min.js",
+            "epubjs/dist/epub.min.js"
+          ],
+          "source_url": "https://github.com/futurepress/epub.js",
+          "reflowable": true
+        }
+      ],
+      "addons": [
+        {
+          "id": "positions",
+          "label": "Место чтения",
+          "enabled": true,
+          "module": "positions.mjs",
+          "engines": [
+            "epub"
+          ],
+          "labels": {
+            "error": "Не удалось сохранить место чтения",
+            "upgrade": "Для надёжного сохранения при закрытии перезапустите BookBridge и откройте книгу заново.",
+            "help": "Сохраняет место в EPUB, FB2, DOCX и TXT. Отключение не удаляет прежнюю позицию. Без сети доставка не гарантирована; библиотека не изменяет оригинал."
+          }
+        },
+        {
+          "id": "bookmarks",
+          "label": "Закладки",
+          "enabled": true,
+          "module": "bookmarks.mjs",
+          "labels": {
+            "open": "Закладки",
+            "add": "Сохранить текущее место",
+            "title": "Название закладки",
+            "empty": "Закладок пока нет",
+            "remove": "Удалить",
+            "error": "Не удалось выполнить действие с закладкой"
+          }
+        },
+        {
+          "id": "selection",
+          "label": "Перевод выделения",
+          "enabled": true,
+          "module": "selection.mjs",
+          "labels": {
+            "action": "Перевести",
+            "error": "Не удалось передать выделенный текст",
+            "too_long": "Выделите фрагмент до {count} знаков.",
+            "panel_title": "Перевод фрагмента",
+            "panel_source": "Оригинал",
+            "panel_result": "Перевод",
+            "panel_translate": "Перевести",
+            "panel_copy": "Копировать",
+            "panel_busy": "Перевожу…",
+            "panel_waiting": "Предыдущий запрос ещё выполняется. Новый перевод можно запустить после его завершения.",
+            "panel_empty": "Модель вернула пустой перевод.",
+            "panel_error": "Не удалось перевести фрагмент",
+            "panel_copied": "Перевод скопирован",
+            "panel_copy_error": "Выделенный перевод можно скопировать вручную.",
+            "panel_warning": "Возможны ошибки перевода. Сверьте с оригиналом.",
+            "panel_ready": "Можно перевести выбранный фрагмент.",
+            "copy": "Копировать",
+            "saved": "Пометка сохранена",
+            "note": "Заметка",
+            "remove": "Удалить пометку",
+            "notes": "Пометки",
+            "empty": "Пометок пока нет",
+            "menu": "Действия с выделением",
+            "color": "Цвет пометки",
+            "search_notes": "Поиск в пометках",
+            "book_filter": "Книга",
+            "edit": "Изменить",
+            "open_book": "Открыть книгу",
+            "back": "К списку",
+            "saving": "Сохраняю…",
+            "undo": "Отменить удаление",
+            "export": "Экспорт пометок",
+            "export_help": "Все пометки выбранной книги; без фильтра — всех книг."
+          },
+          "annotations": {
+            "enabled": true,
+            "note_max_chars": 2000,
+            "colors": [
+              {
+                "id": "yellow",
+                "label": "Жёлтый",
+                "value": "#f5d76e"
+              },
+              {
+                "id": "green",
+                "label": "Зелёный",
+                "value": "#8fd6a4"
+              },
+              {
+                "id": "blue",
+                "label": "Синий",
+                "value": "#93c9f0"
+              },
+              {
+                "id": "pink",
+                "label": "Розовый",
+                "value": "#f0a6c2"
+              }
+            ],
+            "export_filename": "BookBridge-notes.json"
+          }
+        },
+        {
+          "id": "navigation",
+          "label": "Перелистывание тапами",
+          "enabled": true,
+          "module": "navigation.mjs",
+          "labels": {
+            "help": "Тап или клик у левого края — назад, у правого — вперёд. Выделение и ссылки сохраняют своё действие."
+          }
+        },
+        {
+          "id": "chrome",
+          "label": "Панели чтения",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2600,
+          "reveal_zone_px": 56,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Верхние панели скрыты при чтении. Наведите мышь к верхнему краю, коснитесь центра листа или нажмите Tab, чтобы открыть меню. Тапы по краям листают страницы. Счётчик страниц остаётся внизу. Escape выходит из полного экрана."
+          },
+          "auto_hide_reading": true,
+          "keep_progress_visible": true,
+          "leave_delay_ms": 320,
+          "reveal_delay_ms": 0,
+          "hold_margin_px": 28,
+          "transition_ms": 200
+        },
+        {
+          "id": "fonts",
+          "label": "Свои шрифты",
+          "enabled": true,
+          "module": "reader-fonts.mjs",
+          "engines": [
+            "epub"
+          ],
+          "max_bytes": 20971520,
+          "max_decoded_bytes": 67108864,
+          "max_fonts": 24,
+          "name_max_chars": 80,
+          "forbidden_embedding_bits": [
+            1,
+            9
+          ],
+          "id_prefix": "custom:",
+          "family_prefix": "bb-font-",
+          "fallback_stack": "Georgia, \"Times New Roman\", serif",
+          "formats": [
+            {
+              "id": "woff2",
+              "ext": ".woff2",
+              "mime": "font/woff2",
+              "css": "woff2",
+              "signatures": [
+                "774f4632"
+              ]
+            },
+            {
+              "id": "otf",
+              "ext": ".otf",
+              "mime": "font/otf",
+              "css": "opentype",
+              "signatures": [
+                "4f54544f"
+              ]
+            },
+            {
+              "id": "ttf",
+              "ext": ".ttf",
+              "mime": "font/ttf",
+              "css": "truetype",
+              "signatures": [
+                "00010000",
+                "74727565"
+              ]
+            }
+          ],
+          "labels": {
+            "upload": "Добавить шрифт",
+            "uploading": "Проверяю шрифт…",
+            "uploaded": "Шрифт добавлен и выбран.",
+            "duplicate": "Этот шрифт уже есть, он выбран.",
+            "remove": "Удалить шрифт {name}",
+            "hint": "Свой шрифт меняет только текст книги в EPUB, FB2, DOCX и TXT. Интерфейс остаётся прежним, а PDF и DjVu сохраняют шрифты страницы.",
+            "error": "Не удалось выполнить действие со шрифтом.",
+            "bad_format": "Нужен файл шрифта WOFF2, OTF или TTF.",
+            "too_large": "Файл шрифта больше {limit} МБ.",
+            "too_many": "Шрифтов слишком много. Удалите ненужный.",
+            "broken": "Файл повреждён или не читается как шрифт.",
+            "restricted": "Лицензия шрифта запрещает встраивание (Restricted License), поэтому он не добавлен.",
+            "no_license": "В шрифте нет таблицы OS/2, поэтому лицензию проверить нельзя. Шрифт не добавлен.",
+            "interrupted": "Загрузка прервалась. Выберите файл повторно.",
+            "not_found": "Шрифт не найден.",
+            "unnamed": "Шрифт без названия",
+            "help": "Свои шрифты WOFF2, OTF и TTF для текста книги. Файлы проверяются на сервере; в экспорт ключей и настроек они не входят."
+          }
+        },
+        {
+          "id": "appearance",
+          "label": "Оформление чтения",
+          "enabled": true,
+          "module": "appearance.mjs",
+          "defaults": {
+            "theme": "auto",
+            "font": "book",
+            "spacing": "normal",
+            "margin": "normal",
+            "align": "book",
+            "hyphens": true
+          },
+          "auto_themes": {
+            "light": "paper",
+            "dark": "night"
+          },
+          "themes": [
+            {
+              "id": "auto",
+              "label": "Авто"
+            },
+            {
+              "id": "paper",
+              "label": "Бумага",
+              "dark": false,
+              "surface": "#fbfaf6",
+              "ink": "#1f1e1b",
+              "muted": "#6b675e",
+              "border": "#e4e0d6",
+              "page_filter": "none",
+              "desk": "#e4e1da"
+            },
+            {
+              "id": "sepia",
+              "label": "Сепия",
+              "dark": false,
+              "surface": "#f4ecd8",
+              "ink": "#3b2f20",
+              "muted": "#6f5f48",
+              "border": "#dccfb0",
+              "page_filter": "sepia(.35) brightness(.97)",
+              "desk": "#d9ceb6"
+            },
+            {
+              "id": "dusk",
+              "label": "Сумерки",
+              "dark": true,
+              "surface": "#2c2c2e",
+              "ink": "#dcdcde",
+              "muted": "#a1a1a6",
+              "border": "#48484a",
+              "page_filter": "invert(.86) hue-rotate(180deg)",
+              "desk": "#1f2023"
+            },
+            {
+              "id": "night",
+              "label": "Ночь",
+              "dark": true,
+              "surface": "#111114",
+              "ink": "#c9c9ce",
+              "muted": "#8e8e93",
+              "border": "#2e2e33",
+              "page_filter": "invert(.93) hue-rotate(180deg)",
+              "desk": "#050608"
+            }
+          ],
+          "fonts": [
+            {
+              "id": "book",
+              "label": "Как в книге",
+              "stack": "Georgia, \"Times New Roman\", serif",
+              "force": false
+            },
+            {
+              "id": "serif",
+              "label": "С засечками",
+              "stack": "Charter, Georgia, Cambria, \"Times New Roman\", serif",
+              "force": true
+            },
+            {
+              "id": "sans",
+              "label": "Без засечек",
+              "stack": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+              "force": true
+            },
+            {
+              "id": "readable",
+              "label": "Крупный рисунок",
+              "stack": "Verdana, Tahoma, \"Trebuchet MS\", sans-serif",
+              "force": true
+            }
+          ],
+          "spacings": [
+            {
+              "id": "tight",
+              "label": "Плотный",
+              "line_height": 1.35
+            },
+            {
+              "id": "normal",
+              "label": "Обычный",
+              "line_height": 1.55
+            },
+            {
+              "id": "loose",
+              "label": "Свободный",
+              "line_height": 1.75
+            }
+          ],
+          "margins": [
+            {
+              "id": "narrow",
+              "label": "Узкие",
+              "measure_em": 36
+            },
+            {
+              "id": "normal",
+              "label": "Обычные",
+              "measure_em": 32
+            },
+            {
+              "id": "wide",
+              "label": "Широкие",
+              "measure_em": 28
+            }
+          ],
+          "aligns": [
+            {
+              "id": "book",
+              "label": "Как в книге"
+            },
+            {
+              "id": "start",
+              "label": "По краю"
+            },
+            {
+              "id": "justify",
+              "label": "По ширине"
+            }
+          ],
+          "labels": {
+            "open": "Оформление",
+            "theme": "Тема",
+            "font": "Шрифт",
+            "size": "Размер",
+            "spacing": "Интервал",
+            "margin": "Поля",
+            "align": "Выравнивание",
+            "hyphens": "Переносы слов",
+            "reset": "Сбросить оформление",
+            "error": "Не удалось сохранить оформление.",
+            "fixed_hint": "Страницы PDF и DjVu сохраняют исходную вёрстку: меняется только тема. Тёмные темы инвертируют и иллюстрации. Свои шрифты и опорные буквы здесь недоступны: они работают в EPUB, FB2, DOCX и TXT.",
+            "sheet": "Лист"
+          }
+        },
+        {
+          "id": "anchors",
+          "label": "Опорные буквы",
+          "enabled": true,
+          "module": "anchor-letters.mjs",
+          "engines": [
+            "epub"
+          ],
+          "default_enabled": false,
+          "class_name": "bb-anchor",
+          "text_role": "text",
+          "font_weight": 700,
+          "ratio": 0.4,
+          "min_word_letters": 2,
+          "max_anchor_letters": 5,
+          "chunk_words": 1500,
+          "scripts": [
+            "Latin",
+            "Cyrillic",
+            "Greek",
+            "Armenian",
+            "Georgian"
+          ],
+          "word_joiners": [
+            "27",
+            "2019",
+            "ad",
+            "200c",
+            "200d"
+          ],
+          "skip_tags": [
+            "code",
+            "pre",
+            "kbd",
+            "samp",
+            "tt",
+            "var",
+            "script",
+            "style",
+            "svg",
+            "math",
+            "rt",
+            "rp",
+            "textarea",
+            "select",
+            "option",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "labels": {
+            "toggle": "Опорные буквы",
+            "hint": "Начало слов выделяется жирным только на экране. Файл книги, место чтения, пометки и поиск не меняются. Работает в EPUB, FB2, DOCX и TXT; PDF и DjVu сохраняют вёрстку страницы.",
+            "help": "Режим отображения для текстовых книг. По умолчанию выключен, включается в панели «Оформление»."
+          }
+        },
+        {
+          "id": "overview",
+          "label": "Обзор страниц",
+          "enabled": true,
+          "module": "overview.mjs",
+          "preview_size": 144,
+          "cache_size": 24,
+          "concurrency": 2,
+          "overscan": 1,
+          "scroll_span_px": 1000000,
+          "default_view": "grid",
+          "views": [
+            {
+              "id": "grid",
+              "label": "Мозаика",
+              "icon": "grid"
+            },
+            {
+              "id": "strip",
+              "label": "Лента",
+              "icon": "toc"
+            }
+          ],
+          "labels": {
+            "open": "Обзор книги",
+            "pages": "Страницы",
+            "sections": "Разделы",
+            "view": "Вид обзора",
+            "jump": "Перейти к номеру",
+            "error": "Не удалось загрузить предпросмотр. Открытие по номеру доступно.",
+            "retry": "Повторить",
+            "help": "Миниатюры загружаются по мере прокрутки. PDF и DjVu показывают страницы оригинала, остальные форматы — страницы текста. Пока книга считается, вместо них видны разделы. Нажмите на карточку, чтобы продолжить чтение."
+          }
+        },
+        {
+          "id": "trainer",
+          "label": "Тренер: слова из книги",
+          "enabled": true,
+          "module": "trainer-capture.mjs",
+          "capture": {
+            "term_max_chars": 120,
+            "context_max_chars": 400,
+            "message_ms": 6000
+          },
+          "labels": {
+            "action": "В тренер",
+            "saving": "Сохраняю в тренер…",
+            "saved": "В тренере: {term} — {translation}",
+            "saved_no_translation": "В тренере без перевода: {term}. {reason}",
+            "error": "Не удалось сохранить в тренер",
+            "too_long": "Выделите слово или выражение до {count} знаков."
+          }
+        },
+        {
+          "id": "book_export",
+          "label": "Скачивание книги и заметок",
+          "enabled": true,
+          "module": "book-export.mjs",
+          "labels": {
+            "notes": "Скачать заметки",
+            "copy": "Скачать копию с пометками"
+          }
+        }
+      ],
+      "bookmark_label_max_chars": 120,
+      "gestures": {
+        "edge_fraction": 0.22,
+        "max_move_px": 10,
+        "max_tap_ms": 300,
+        "double_click_ms": 280,
+        "swipe_min_px": 60,
+        "swipe_max_ms": 600,
+        "swipe_axis_ratio": 1.5,
+        "wheel_turn_ms": 120
+      },
+      "navigation": {
+        "preview_delay_ms": 80,
+        "pdf_fit_by_mode": {
+          "pages": "page-fit",
+          "vertical": "page-fit",
+          "horizontal": "page-fit"
+        },
+        "preview_width": 200,
+        "preview_cache": 6,
+        "preview_chars": 240,
+        "progress_steps": 1000,
+        "location_chars": 1200,
+        "pdf_scales": [
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          2,
+          3
+        ],
+        "index_delay_ms": 150,
+        "enabled": true,
+        "pdf_zoom_min": 0.1,
+        "pdf_zoom_max": 10,
+        "index_cache_max_bytes": 4194304,
+        "state_timeout_ms": 2000,
+        "preview_height": 300,
+        "screen_rate_min_locations": 3
+      },
+      "paper": {
+        "default": "book",
+        "inset": 16,
+        "formats": [
+          {
+            "id": "book",
+            "label": "Книга",
+            "ratio": 0.68,
+            "margin": 0.09,
+            "min_page_px": 420,
+            "inset_compact": 8
+          },
+          {
+            "id": "screen",
+            "label": "Экран"
+          },
+          {
+            "id": "a5",
+            "label": "A5",
+            "width_mm": 148,
+            "height_mm": 210
+          },
+          {
+            "id": "a4",
+            "label": "A4",
+            "width_mm": 210,
+            "height_mm": 297
+          }
+        ],
+        "sheet_padding_px": 48,
+        "sheet_padding_compact_px": 16,
+        "sheet_padding_block_px": 36,
+        "sheet_padding_block_compact_px": 12,
+        "default_fixed": "screen"
+      },
+      "host_actions": [
+        {
+          "id": "library",
+          "icon": "library",
+          "label": "Библиотека"
+        },
+        {
+          "id": "notes",
+          "icon": "notes",
+          "label": "Все заметки"
+        },
+        {
+          "id": "settings",
+          "icon": "settings",
+          "label": "Настройки"
+        }
+      ],
+      "zoom": {
+        "min": 0.5,
+        "max": 3,
+        "wheel_plain": true,
+        "wheel_speed": 0.0015,
+        "wheel_line_px": 16,
+        "hud_ms": 1400,
+        "settle_ms": 400
+      },
+      "progress_views": [
+        {
+          "id": "percent",
+          "label": "Проценты"
+        },
+        {
+          "id": "screen",
+          "label": "Страницы на этом экране"
+        },
+        {
+          "id": "book",
+          "label": "Страницы книги"
+        },
+        {
+          "id": "chapter",
+          "label": "Страницы главы"
+        }
+      ]
+    },
+    "default_view": "documents",
+    "sheets": {
+      "enabled": true,
+      "default_state": "compact",
+      "heights": {
+        "compact": 58,
+        "expanded": 94
+      },
+      "labels": {
+        "resize": "Изменить высоту панели"
+      },
+      "dismiss": 0.6,
+      "glide_ms": 200,
+      "drag_px": 4
+    },
+    "copy": {
+      "close": "Закрыть",
+      "save": "Сохранить",
+      "done": "Готово",
+      "loading": "Загружаю…",
+      "all_books": "Все книги",
+      "locale": "ru-RU",
+      "status_queued": "В очереди",
+      "status_translating": "Переводится",
+      "status_formatting": "Оформляется",
+      "status_needs_attention": "Нужно внимание",
+      "status_paused": "Приостановлено",
+      "status_stopping": "Останавливается",
+      "error_request_failed": "Не удалось выполнить запрос.",
+      "template_seconds_short": "{v0} с",
+      "template_minutes_seconds": "{v0} мин {v1} с",
+      "error_connection_lost_prefix": "Связь с приложением прервана: ",
+      "error_format_not_supported": "Этот формат не поддерживается.",
+      "library_duplicate_trashed": "Эта книга уже есть в корзине. Восстановите её в библиотеке.",
+      "status_uploading_checking_document": "Загружаю и проверяю документ…",
+      "error_choose_another_file_or_fix": "Выберите другой файл или исправьте ошибку.",
+      "template_pages_count_suffix": "{v0} стр. · ",
+      "template_characters_count": "{v0} символов",
+      "label_ready_document": "Готовый документ",
+      "label_source_document": "Исходный документ",
+      "notice_preview_unavailable_download_instead": "Просмотр готового текста пока недоступен: документ можно скачать целиком и открыть в программе для чтения.",
+      "action_download_ready_document": "Скачать готовый документ",
+      "label_image_from_original_document": "Изображение из оригинального документа",
+      "error_load_fragment_failed_prefix": "Не удалось загрузить фрагмент: ",
+      "notice_document_accepted_leave_tab_open": "Документ принят. Можно оставить вкладку открытой или вернуться позже.",
+      "status_document_ready": "Документ готов",
+      "template_elapsed_time": "Прошло {v0}",
+      "template_eta_remaining": "Осталось примерно {v0}",
+      "template_cached_reused": "Повторно использовано: {v0}",
+      "template_quality_report_summary": "Проверено частей: {v0}; с обратным переводом: {v1}. Требуют внимания: {v2}.",
+      "template_result_pages_count": "Страниц в результате: {v0}.",
+      "label_two_languages": "Два языка",
+      "label_format_change": "Смена формата",
+      "label_full_translation": "Полный перевод",
+      "action_view": "Посмотреть",
+      "action_details": "Подробнее",
+      "action_download": "Скачать",
+      "action_save_to_mac": "Сохранить на компьютер",
+      "label_other_format": "Другой формат",
+      "label_same_model": "Та же модель",
+      "notice_key_saved_empty_preserves": "Ключ сохранён. Пустое поле сохраняет его.",
+      "placeholder_enter_key_if_needed": "Введите ключ, если он требуется",
+      "label_my_api": "Мой API",
+      "notice_connection_saved": "Подключение сохранено.",
+      "label_plan_usage_allowed": "Использование плана разрешено",
+      "label_plan_usage_not_allowed": "Использование плана не разрешено",
+      "action_select": "Выбрать",
+      "status_selected": "Выбран",
+      "action_disable": "Отключить",
+      "action_start_new_login": "Начать новый вход",
+      "notice_packages_not_installed": "Пакеты пока не установлены.",
+      "notice_djvulibre_installed": "DjVuLibre установлен. Можно загружать книги DjVu с текстовым слоем.",
+      "error_djvulibre_not_found": "DjVuLibre не найден. Выполните инструкцию установки в папке docs, затем перезапустите приложение.",
+      "hint_dictionary_format": "Словарь: укажите оригинал = перевод, по одной паре в строке.",
+      "notice_style_and_dictionary_saved": "Оформление и словарь сохранены.",
+      "notice_settings_applied_restart_required": "Настройки применены. Изменение порта и числа одновременных книг требует перезапуска программы.",
+      "template_translation_pairs_imported": "Импортировано пар перевода: {v0}.",
+      "template_hardware_info": "{v0} · {v1} ГБ памяти · {v2}",
+      "status_loading_model_into_memory": "Загружаю модель в память…",
+      "template_running_model_name": "Работает: {v0}",
+      "notice_engine_installed_select_model": "Движок установлен. Выберите модель для запуска.",
+      "notice_engine_not_installed_see_docs": "Движок пока не установлен. Нажмите «Установить движок» (около 20 МБ, проверка SHA256).",
+      "label_fits_in_memory": "Хватит памяти",
+      "template_model_size_ram_license": "{v0}от {v1} ГБ памяти · {v2}",
+      "label_size_separator": " · ",
+      "label_source_and_license": "Источник и лицензия",
+      "status_model_running": "Запущена",
+      "status_downloaded_sha256_verified": "Скачана, SHA256 проверена",
+      "label_connection_via_api": "Подключение через API",
+      "template_partial_download": "Скачано {v0}",
+      "status_not_downloaded_yet": "Ещё не скачана",
+      "status_performing_action": "Выполняю действие…",
+      "status_done_with_period": "Готово.",
+      "action_pause_download": "Приостановить загрузку",
+      "action_resume_download": "Продолжить загрузку",
+      "action_launch_and_select": "Использовать",
+      "status_loading_model_may_take_minutes": "Загружаю модель в память. Это может занять несколько минут…",
+      "action_stop": "Остановить",
+      "action_delete_model_file": "Удалить файл модели",
+      "status_performing_real_translation": "Выполняю реальный перевод…",
+      "template_translation_result_report": "{v0}\n\n{v1} с · {v2} символов/с\nМодель: {v3}\n{v4}\n{v5}",
+      "label_language_pack": "Языковой пакет",
+      "label_possible_error_signs_prefix": "Признаки возможных ошибок: ",
+      "notice_no_automatic_error_signs": "Автоматические признаки ошибок не обнаружены.",
+      "notice_validation_settings_saved": "Настройки проверки сохранены.",
+      "notice_file_saved_prefix": "Файл сохранён: ",
+      "notice_saved_to_finished_documents_folder": "Сохранено в папку «Готовые документы» рядом с приложением.",
+      "status_not_checked": "Не проверено",
+      "status_needs_connection": "Нужно подключить",
+      "status_needs_login": "Нужен вход",
+      "status_needs_installation": "Нужна установка",
+      "label_external_api": "Внешний API",
+      "status_insufficient_memory": "Недостаточно памяти",
+      "status_stopped_feminine": "Остановлена",
+      "status_loading_feminine": "Загружается",
+      "status_ready_feminine": "Готова",
+      "status_working": "Работает",
+      "status_error": "Ошибка",
+      "label_on_this_mac": "На этом компьютере",
+      "template_last_request_time": "Последний запрос: {v0}{v1}",
+      "label_seconds_suffix": " с",
+      "status_ready_to_work": "Готовы к работе",
+      "label_configured_connections": "Настроенные подключения",
+      "action_add_or_configure": "Добавить или настроить",
+      "action_add_api_or_account": "+ Добавить API или аккаунт",
+      "status_fetching_models": "Получаю модели…",
+      "label_suffix_working": " · работает",
+      "label_suffix_installed": " · установлена",
+      "label_suffix_not_downloaded": " · не скачана",
+      "notice_service_returned_no_models_manual_id": "Сервис не вернул модели. Можно указать ID вручную.",
+      "notice_plan_location": "План находится в папке docs/PLAN.md.",
+      "placeholder_enter_text_for_translation": "Введите текст для перевода.",
+      "status_translating_ellipsis": "Перевожу…",
+      "template_translation_inline_result": "{v0} с · {v1}{v2}",
+      "label_suffix_has_possible_errors": " · Есть признаки возможных ошибок",
+      "notice_translation_copied": "Перевод скопирован.",
+      "notice_selected_translation_copy_manually": "Выделенный перевод можно скопировать вручную.",
+      "notice_view_updated_everywhere": "Вид обновлён на всех экранах и в читалке.",
+      "status_please_wait": "Подождите…",
+      "action_stop_model": "Остановить модель",
+      "action_start_model": "Запустить модель",
+      "label_app_subtitle_book_translation": " — перевод книг",
+      "action_check_on_entered_text": "Проверить на введённом тексте",
+      "status_executing": "Выполняю…",
+      "error_settings_panel_not_found_in_dom": "Панель настроек не найдена в DOM: ",
+      "placeholder_select_model": "Выберите модель",
+      "action_specify_id_manually": "Указать ID вручную",
+      "placeholder_enter_address_and_save": "Введите адрес и сохраните подключение.",
+      "placeholder_enter_model_id": "Введите ID модели.",
+      "notice_model_saved": "Модель сохранена.",
+      "error_document_unavailable": "Документ недоступен.",
+      "html_settingsbutton_title": "Настройки",
+      "html_nav_aria_label": "Рабочий раздел",
+      "html_sectiontitle_text": "Перевод",
+      "html_inputtabs_aria_label": "Что переводить",
+      "html_reloadapp_text": "Перезагрузить страницу",
+      "html_dropzone_aria_label": "Параметры документа",
+      "html_filename_text": "Перетащите сюда книгу",
+      "html_filedescription_text": "или выберите файл на компьютере",
+      "html_legend_text": "Как оформить результат",
+      "html_b_text": "Конвертация",
+      "html_source_text": "С языка",
+      "html_target_text": "На язык",
+      "html_span_text": "Переводчик",
+      "html_selectedtranslator_text": "Выбрать переводчик",
+      "html_outputformat_text": "Сохранить как",
+      "html_summary_text": "Дополнительно",
+      "html_checkquality_tail": "Проверять перевод обратным переводом",
+      "html_span_text_3bf55e": "Использовать готовые переводы",
+      "html_summary_title": "Справка",
+      "html_startbutton_text": "Создать документ",
+      "html_quicktext_aria_label": "Предпросмотр документа",
+      "html_quicktext_aria_label_950301": "Быстрый перевод текста",
+      "html_quicktext_text": "Оригинал",
+      "html_quicktext_placeholder": "Вставьте текст для перевода…",
+      "html_translatequicktext_text": "Перевести",
+      "html_inspectquicktext_text": "Обработать текст",
+      "html_quicktranslation_placeholder": "Здесь появится перевод",
+      "html_copyquicktranslation_text": "Копировать перевод",
+      "html_previewlabel_text": "Пример оформления",
+      "html_previewmeta_text": "Двуязычная книга",
+      "html_previouspage_aria_label": "Предыдущая страница",
+      "html_nextpage_aria_label": "Следующая страница",
+      "html_p_text": "Загрузите книгу или откройте готовый PDF в разделе «Библиотека».",
+      "html_jobtitle_text": "Готовлю документ",
+      "html_cancelbutton_text": "Приостановить",
+      "html_resumebutton_text": "Продолжить",
+      "html_downloadbutton_text": "Скачать документ",
+      "html_savelocalbutton_text": "Сохранить в папку на компьютере",
+      "html_qualitydownload_text": "Скачать отчёт проверки",
+      "html_librarytitle_text": "Библиотека",
+      "html_librarysubtitle_text": "Книги на этом устройстве",
+      "html_librarysearchlabel_text": "Название или автор",
+      "html_translationhistorytitle_text": "История переводов",
+      "html_p_text_3d439b": "Здесь появится ваша первая книга.",
+      "html_settingstitle_text": "Настройки",
+      "html_nav_aria_label_2d73b4": "Разделы настроек",
+      "html_h3_text": "Подключение",
+      "html_connectionname_text": "Название",
+      "html_connectiontype_text": "Тип подключения",
+      "html_baseurl_text": "Адрес API",
+      "html_apikey_text": "API-ключ или пароль",
+      "html_localprovider_tail": "Локальный сервер",
+      "html_addaccount_text": "Другой аккаунт",
+      "html_usagelink_text": "Использование плана",
+      "html_managemodels_text": "Модели на устройстве",
+      "html_managelanguages_text": "Установить языковой пакет",
+      "html_saveconnection_text": "Сохранить подключение",
+      "html_mainmodel_text": "Модель",
+      "html_reloadmainmodels_text": "Обновить модели",
+      "html_manualmodelfield_text": "ID модели",
+      "html_savemodel_text": "Использовать",
+      "html_summary_text_f938a7": "Тест подключения",
+      "html_probebutton_text": "Проверить перевод",
+      "html_h3_text_5eb4ed": "Ваши модели",
+      "html_h3_text_17f535": "Бесплатный перевод на этом компьютере",
+      "html_h3_text_0d5427": "Нейросетевые модели",
+      "html_h3_text_5ff9e5": "Поддержка DjVu",
+      "html_fontsize_text": "Основной шрифт, пт",
+      "html_minfontsize_text": "Минимальный размер, пт",
+      "html_translationsize_text": "Размер перевода в двуязычном PDF, пт",
+      "html_instruction_text": "Указания переводчику",
+      "html_glossary_text": "Имена и термины: одна пара в строке",
+      "html_glossary_placeholder": "Morpheus = Морфеус",
+      "html_themeprimary_text": "Основной цвет",
+      "html_themefont_text": "Шрифт интерфейса",
+      "html_themefontsize_text": "Размер текста, px",
+      "html_themecontrolheight_text": "Размер элементов, px",
+      "html_themeradius_text": "Скругление, px",
+      "html_saveappearance_text": "Применить",
+      "html_workers_text": "Одновременные запросы",
+      "html_batchchars_text": "Символов в части",
+      "html_summary_text_278018": "Снимок конфигурации",
+      "html_configjson_text": "Конфигурация для просмотра",
+      "html_exportconfig_text": "Скачать настройки без ключей",
+      "html_h3_text_b95c2d": "Память перевода",
+      "html_memoryinput_text": "Импортировать JSON",
+      "html_summary_title_b78e63": "Браузер и совместимость",
+      "html_summary_text_456ffd": "План разработки и очередь улучшений",
+      "html_queuetext_text": "Загружаю план…",
+      "html_reviewprovider_text": "Обратный перевод",
+      "error_setting_range": "Проверьте «{name}»: от {min} до {max}.",
+      "action_continue_chatgpt": "Продолжить с ChatGPT",
+      "error_config_changed": "Настройки уже изменились. Обновите данные и повторите сохранение.",
+      "error_config": "Ошибка конфигурации.",
+      "error_invalid_document_address": "Неверный адрес документа.",
+      "error_invalid_book_address": "Некорректный адрес книги.",
+      "error_bad_server_response": "Некорректный ответ сервера.",
+      "error_open_book_prefix": "Не удалось открыть книгу: ",
+      "error_open_timeout": "Открытие книги не завершилось в срок.",
+      "error_missing_theme": "Не заданы переменные темы --color-surface/--color-ink.",
+      "status_model_downloaded": "Скачана",
+      "connection_parameters": "Адрес и ключ API",
+      "appearance_details": "Размеры элементов",
+      "probe_sample_label": "Текст для проверки",
+      "warning_pdf_continuations": "Исходные листы сохранены. Непоместившийся текст и следующие за ним абзацы перенесены на дополнительные страницы: {pages}.",
+      "status_result_adding": "Добавляю готовый документ в библиотеку…",
+      "error_result_library": "Документ готов, но не добавлен в библиотеку. Повторите добавление в истории документов.",
+      "error_extension_failed": "Дополнение завершилось с ошибкой. Проверьте его состояние в настройках.",
+      "action_add_result": "В библиотеку",
+      "label_configured_model": "Настроенная модель",
+      "status_result_import": "Добавление переводов: {done}/{total}",
+      "error_result_backfill": "Не все готовые документы добавлены в библиотеку. Повторите добавление в истории документов.",
+      "label_result_warnings": "Примечания к результату",
+      "settings_back": "Назад",
+      "help_quality_check": "Проверка увеличивает время обработки и помогает найти подозрительные места. Другая модель даёт более независимую проверку. Повтор той же моделью может повторить её ошибки. Это не гарантия точности смысла.",
+      "help_processing_time": "Без лимита страниц. Время зависит от книги и переводчика; 5–10 минут — ориентир, а не гарантия.",
+      "help_quick_translation": "Используются язык, подключение и модель, выбранные выше. Для API возможна плата за запрос.",
+      "help_local_model_choice": "Семейство TranslateGemma: 4B, 12B и 27B. Для компьютера с 8 ГБ памяти подходит компактная 4B. Модели не переключаются сами. Одновременно работает одна модель; остановка освобождает память.",
+      "help_model_sizes": "Размеры указаны для Q4_K_M. Сборки Google подготовлены сообществом из официальных весов; HY-MT2 и Index — сборки разработчиков. Новую модель можно добавить в единой конфигурации. Модель 27B подключается через API более мощного компьютера.",
+      "help_dictionary": "Словарь и указания передаются нейросетевым API. Компактные бесплатные языковые пакеты не поддерживают эти указания.",
+      "help_extensions_safety": "Сейчас допускаются только доверенные пакеты: отдельный процесс ограничивает время и сбои, но не является песочницей. Пакеты работают с правами вашей учётной записи. Установка произвольного кода через интерфейс отключена.",
+      "help_document_processing": "Для локальной модели используется один поток заданий. Закрытие вкладки не останавливает перевод, пока программа запущена.",
+      "help_language_packs": "Языковой пакет скачивается один раз. После установки перевод работает без интернета и платы за запросы. Качество зависит от пары языков.",
+      "help_local_neural": "Локальные модели находятся в разделе «На устройстве». Требования к памяти, источники и лицензии доступны в подробностях каждой модели.",
+      "help_layout_preservation": "Сначала программа старается сохранить исходный макет. Если перевод не помещается при минимальном размере шрифта, текст переносится на дополнительные страницы.",
+      "help_text_extensions": "Пробные модули обрабатывают текст из поля быстрого перевода на главном экране. Они работают на этом компьютере и запускаются только по кнопке.",
+      "help_interface_theme": "Цвета, шрифт и размеры общие для всех экранов и читалки. Текущие настройки можно скачать в разделе «Дополнительно».",
+      "help_memory_import": "Можно загрузить готовые пары оригинал/перевод, чтобы использовать их при следующем оформлении.",
+      "notice_engine_unavailable_here": "Для этого устройства нет готовой сборки движка. Подключите модель через API или Ollama.",
+      "action_install_engine": "Установить движок",
+      "status_installing_engine": "Скачиваю и проверяю движок…"
+    },
+    "breakpoints": {
+      "compact": 47.999,
+      "large": 63.999
+    },
+    "fields": {
+      "workers": {
+        "path": [
+          "translation",
+          "workers"
+        ],
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "step": 1,
+        "label_key": "html_workers_text"
+      },
+      "batchChars": {
+        "path": [
+          "translation",
+          "batch_chars"
+        ],
+        "type": "integer",
+        "minimum": 500,
+        "maximum": 24000,
+        "step": 500,
+        "label_key": "html_batchchars_text"
+      },
+      "fontSize": {
+        "path": [
+          "layout",
+          "font_size"
+        ],
+        "type": "number",
+        "minimum": 6,
+        "maximum": 36,
+        "step": 0.5,
+        "label_key": "html_fontsize_text"
+      },
+      "minFontSize": {
+        "path": [
+          "layout",
+          "min_font_size"
+        ],
+        "type": "number",
+        "minimum": 6,
+        "maximum": 36,
+        "step": 0.5,
+        "label_key": "html_minfontsize_text",
+        "max_field": "fontSize"
+      },
+      "translationSize": {
+        "path": [
+          "layout",
+          "translation_size"
+        ],
+        "type": "number",
+        "minimum": 7,
+        "maximum": 24,
+        "step": 0.5,
+        "label_key": "html_translationsize_text"
+      },
+      "themeFontSize": {
+        "path": [
+          "ui",
+          "theme",
+          "font_size"
+        ],
+        "type": "number",
+        "theme_range": "font_size",
+        "step": 1,
+        "label_key": "html_themefontsize_text"
+      },
+      "themeControlHeight": {
+        "path": [
+          "ui",
+          "theme",
+          "control_height"
+        ],
+        "type": "number",
+        "theme_range": "control_height",
+        "step": 1,
+        "label_key": "html_themecontrolheight_text"
+      },
+      "themeRadius": {
+        "path": [
+          "ui",
+          "theme",
+          "radius"
+        ],
+        "type": "number",
+        "theme_range": "radius",
+        "step": 1,
+        "label_key": "html_themeradius_text"
+      }
+    },
+    "job_status_labels": {
+      "queued": "status_queued",
+      "running": "status_translating",
+      "exporting": "status_formatting",
+      "done": "done",
+      "error": "status_needs_attention",
+      "paused": "status_paused",
+      "cancelling": "status_stopping"
+    },
+    "devices": {
+      "open": "Доступ с телефона",
+      "title": "Доступ с телефона",
+      "intro": "Откройте BookBridge на телефоне в той же сети Wi-Fi: библиотека остаётся на этом компьютере.",
+      "warning": "Соединение в домашней сети идёт без шифрования (HTTP). Не включайте доступ в общественной сети.",
+      "enable": "Включить доступ",
+      "disable": "Выключить доступ",
+      "address": "Адрес для телефона",
+      "code": "Код подключения",
+      "new_code": "Показать новый код",
+      "code_help": "Введите код на телефоне. Он действует один раз и недолго.",
+      "devices": "Подключённые устройства",
+      "empty": "Пока нет подключённых устройств.",
+      "revoke": "Отключить",
+      "pair_title": "Подключите телефон",
+      "pair_help": "На компьютере откройте «Доступ с телефона» и введите показанный код.",
+      "pair_label": "Код подключения",
+      "pair_action": "Подключить",
+      "pair_error": "Код неверный или устарел. Получите новый на компьютере.",
+      "pair_blocked": "Сначала подключите устройство кодом."
+    }
+  },
+  "plugins": {
+    "api_version": 1,
+    "timeout": 10,
+    "catalog": [
+      {
+        "id": "language",
+        "label": "Определение языка · py3langid",
+        "entry_point": "language",
+        "distribution": "bookbridge-text-tools",
+        "version": "0.1.0",
+        "enabled": true,
+        "trusted_native": true,
+        "source_url": "https://github.com/adbar/py3langid",
+        "options": {
+          "min_letters": 20
+        },
+        "files": [
+          "extensions/text-tools/bookbridge_text_tools.py"
+        ]
+      },
+      {
+        "id": "hyphenation",
+        "label": "Словарные переносы · Pyphen",
+        "entry_point": "hyphenation",
+        "distribution": "bookbridge-text-tools",
+        "version": "0.1.0",
+        "enabled": true,
+        "trusted_native": true,
+        "source_url": "https://pyphen.org/",
+        "options": {
+          "min_word_length": 5,
+          "max_words": 20,
+          "separator": "-"
+        },
+        "files": []
+      }
+    ],
+    "builtins": [
+      {
+        "id": "workspace",
+        "label": "Рабочая область: библиотека и перевод",
+        "enabled": true,
+        "required": true,
+        "module": "workspace_api",
+        "frontend": "plugins/workspace.js",
+        "template": "plugins/workspace.html",
+        "namespace": "ui",
+        "files": [
+          "bookbridge/workspace_api.py",
+          "static/plugins/workspace.js",
+          "static/plugins/workspace.html",
+          "static/style.css",
+          "static/library.mjs",
+          "static/library-picker.mjs"
+        ],
+        "requires": [
+          "annotations",
+          "auth",
+          "bookmarks",
+          "covers",
+          "jobs",
+          "library",
+          "model_manager",
+          "providers",
+          "reader_books",
+          "reader_settings"
+        ]
+      },
+      {
+        "id": "documents",
+        "label": "Документы",
+        "enabled": true,
+        "required": true,
+        "module": "documents",
+        "namespace": "formats",
+        "files": [
+          "bookbridge/documents.py",
+          "bookbridge/exporters.py",
+          "bookbridge/archives.py"
+        ],
+        "validator": "validate"
+      },
+      {
+        "id": "jobs",
+        "label": "Очередь перевода",
+        "enabled": true,
+        "required": true,
+        "module": "jobs",
+        "namespace": "translation",
+        "files": [
+          "bookbridge/jobs.py"
+        ],
+        "hooks": {
+          "startup": "recover",
+          "shutdown": "stop"
+        },
+        "requires": [
+          "documents",
+          "library",
+          "providers"
+        ]
+      },
+      {
+        "id": "providers",
+        "label": "Переводчики",
+        "enabled": true,
+        "required": true,
+        "module": "providers",
+        "namespace": "providers",
+        "files": [
+          "bookbridge/providers.py",
+          "bookbridge/quality.py"
+        ],
+        "requires": [
+          "auth",
+          "model_manager"
+        ]
+      },
+      {
+        "id": "model_manager",
+        "label": "Локальные модели",
+        "enabled": true,
+        "required": true,
+        "module": "model_manager",
+        "namespace": "model_catalog",
+        "files": [
+          "bookbridge/model_manager.py"
+        ],
+        "hooks": {
+          "shutdown": "cleanup"
+        },
+        "requires": [
+          "jobs"
+        ]
+      },
+      {
+        "id": "auth",
+        "label": "Подключение ChatGPT",
+        "enabled": true,
+        "required": true,
+        "module": "auth",
+        "namespace": "oauth",
+        "files": [
+          "bookbridge/auth.py"
+        ]
+      },
+      {
+        "id": "library",
+        "label": "Библиотека",
+        "enabled": true,
+        "required": true,
+        "module": "library",
+        "namespace": "ui.library",
+        "files": [
+          "bookbridge/library.py"
+        ],
+        "requires": [
+          "documents",
+          "jobs"
+        ],
+        "validator": "validate",
+        "hooks": {
+          "startup": "startup"
+        }
+      },
+      {
+        "id": "covers",
+        "label": "Обложки",
+        "enabled": true,
+        "required": true,
+        "module": "covers",
+        "namespace": "ui.library.cover",
+        "files": [
+          "bookbridge/covers.py"
+        ],
+        "requires": [
+          "documents",
+          "jobs",
+          "library"
+        ]
+      },
+      {
+        "id": "reader_books",
+        "label": "Движки чтения",
+        "enabled": true,
+        "required": true,
+        "module": "reader_books",
+        "namespace": "ui.reader",
+        "files": [
+          "bookbridge/reader_books.py",
+          "static/reader/index.html",
+          "static/reader/reader.css",
+          "static/reader/ui.mjs",
+          "static/reader/annotation-manager.mjs",
+          "static/reader/bookmarks.mjs",
+          "static/reader/navigation.mjs",
+          "static/reader/annotations.mjs",
+          "static/reader/anchors.mjs",
+          "static/reader/loader.mjs",
+          "static/reader/selection-panel.mjs",
+          "static/reader/selection.mjs",
+          "static/reader/vendor-manifest.json",
+          "static/reader/epub-reader.mjs",
+          "static/reader/reader.mjs",
+          "static/reader/session.mjs",
+          "static/reader/paper.mjs",
+          "static/reader/chrome.mjs",
+          "static/reader/appearance.mjs",
+          "static/reader/overview.mjs",
+          "static/reader/positions.mjs",
+          "static/reader/zoom.mjs",
+          "static/reader/page-preview.mjs",
+          "static/reader/backdrops.mjs"
+        ],
+        "requires": [
+          "documents",
+          "jobs",
+          "library"
+        ]
+      },
+      {
+        "id": "reader_settings",
+        "label": "Настройки чтения",
+        "enabled": true,
+        "required": true,
+        "module": "reader_settings",
+        "namespace": "ui.reader",
+        "files": [
+          "bookbridge/reader_settings.py",
+          "bookbridge/reader_state.py"
+        ],
+        "requires": [
+          "documents",
+          "jobs",
+          "library",
+          "reader_books"
+        ]
+      },
+      {
+        "id": "bookmarks",
+        "label": "Закладки",
+        "enabled": true,
+        "required": true,
+        "module": "bookmarks",
+        "namespace": "ui.reader.bookmark_label_max_chars",
+        "files": [
+          "bookbridge/bookmarks.py"
+        ],
+        "requires": [
+          "jobs",
+          "library"
+        ],
+        "hooks": {
+          "startup": "init"
+        }
+      },
+      {
+        "id": "annotations",
+        "label": "Выделения и заметки",
+        "enabled": true,
+        "required": true,
+        "module": "annotations",
+        "namespace": "ui.reader.addons",
+        "files": [
+          "bookbridge/annotations.py"
+        ],
+        "requires": [
+          "jobs",
+          "library",
+          "reader_settings"
+        ],
+        "hooks": {
+          "startup": "init"
+        }
+      },
+      {
+        "id": "library_results",
+        "label": "Переводы в библиотеке",
+        "enabled": true,
+        "required": false,
+        "module": "library_results",
+        "namespace": "ui.library",
+        "files": [
+          "bookbridge/library_results.py"
+        ],
+        "requires": [
+          "library",
+          "jobs"
+        ],
+        "hooks": {
+          "startup": "start_backfill",
+          "job_done": "after_job"
+        }
+      },
+      {
+        "id": "devices",
+        "label": "Доступ с телефона",
+        "enabled": true,
+        "required": false,
+        "module": "devices",
+        "namespace": "app.network",
+        "boot": "plugins/devices.mjs",
+        "routes": "/api/devices/",
+        "validator": "validate",
+        "hooks": {
+          "server": "listen"
+        },
+        "files": [
+          "bookbridge/devices.py",
+          "static/plugins/devices.mjs",
+          "static/plugins/devices.css"
+        ]
+      },
+      {
+        "id": "library_archive",
+        "label": "Архив библиотеки",
+        "enabled": true,
+        "required": false,
+        "module": "library_archive",
+        "namespace": "library_archive",
+        "files": [
+          "bookbridge/library_archive.py",
+          "static/plugins/library-archive.mjs",
+          "static/plugins/library-archive.css",
+          "bookbridge/annotated_copy.py",
+          "static/reader/book-export.mjs"
+        ],
+        "requires": [
+          "annotations",
+          "bookmarks",
+          "documents",
+          "jobs",
+          "library",
+          "reader_books"
+        ],
+        "routes": "/api/library_archive/",
+        "hooks": {
+          "startup": "start_scheduler"
+        },
+        "validator": "validate",
+        "boot": "plugins/library-archive.mjs"
+      },
+      {
+        "id": "trainer",
+        "label": "Тренер: слова и выражения",
+        "enabled": true,
+        "required": false,
+        "module": "trainer",
+        "namespace": "trainer",
+        "files": [
+          "bookbridge/trainer.py",
+          "static/plugins/trainer.mjs",
+          "static/plugins/trainer.css",
+          "static/reader/trainer-capture.mjs"
+        ],
+        "requires": [
+          "jobs",
+          "library",
+          "providers",
+          "bookmarks"
+        ],
+        "routes": "/api/trainer/",
+        "hooks": {
+          "startup": "init"
+        },
+        "validator": "validate"
+      },
+      {
+        "id": "sources",
+        "label": "Папки с книгами",
+        "enabled": true,
+        "required": false,
+        "module": "sources",
+        "namespace": "sources",
+        "files": [
+          "bookbridge/sources.py",
+          "bookbridge/source_adapters.py",
+          "static/plugins/sources.mjs",
+          "static/plugins/sources.css"
+        ],
+        "requires": [
+          "documents",
+          "jobs",
+          "library"
+        ],
+        "routes": "/api/sources/",
+        "hooks": {
+          "startup": "start"
+        },
+        "validator": "validate",
+        "boot": "plugins/sources.mjs"
+      },
+      {
+        "id": "reader_fonts",
+        "label": "Свои шрифты чтения",
+        "enabled": true,
+        "required": false,
+        "module": "reader_fonts",
+        "namespace": "ui.reader.addons",
+        "files": [
+          "bookbridge/reader_fonts.py",
+          "static/reader/reader-fonts.mjs"
+        ],
+        "requires": [
+          "jobs"
+        ],
+        "routes": "/api/reader_fonts/",
+        "validator": "validate"
+      },
+      {
+        "id": "reader_anchors",
+        "label": "Опорные буквы",
+        "enabled": true,
+        "required": false,
+        "module": "reader_anchors",
+        "namespace": "ui.reader.addons",
+        "files": [
+          "bookbridge/reader_anchors.py",
+          "static/reader/anchor-letters.mjs"
+        ],
+        "validator": "validate"
+      },
+      {
+        "id": "pwa",
+        "label": "Установка как приложение",
+        "enabled": true,
+        "required": false,
+        "module": "pwa",
+        "namespace": "pwa",
+        "files": [
+          "bookbridge/pwa.py",
+          "static/plugins/pwa.mjs",
+          "static/plugins/pwa-sw.js"
+        ],
+        "requires": [],
+        "routes": "/api/pwa/",
+        "validator": "validate",
+        "boot": "plugins/pwa.mjs"
+      }
+    ],
+    "groups": [
+      {
+        "id": "builtin",
+        "label": "Основные модули · всегда включены",
+        "collapsed": true
+      },
+      {
+        "id": "native",
+        "label": "Инструменты текста"
+      },
+      {
+        "id": "addon",
+        "label": "Действия в книге"
+      },
+      {
+        "id": "engine",
+        "label": "Движки чтения"
+      }
+    ]
+  },
+  "integrations": {
+    "google_cli": {
+      "version": "0.65.0",
+      "entry": "vendor/gemini-cli/node_modules/@google/gemini-cli/bundle/gemini.js",
+      "state_directory": "data/google-cli",
+      "node": "node.exe"
+    }
+  },
+  "library_archive": {
+    "labels": {
+      "no_slot": "В панели библиотеки нет места для кнопки «Архив».",
+      "menu": "Архив",
+      "menu_label": "Архив библиотеки: экспорт, импорт, резервная копия",
+      "export": "Экспорт",
+      "import": "Импорт",
+      "backup": "Резервная копия",
+      "dialog_export": "Экспорт в ZIP",
+      "dialog_import": "Импорт из ZIP",
+      "dialog_backup": "Резервные копии",
+      "running": "Выполняю…",
+      "progress": "Обработано {done} из {total}: {title}",
+      "error": "Не удалось выполнить действие.",
+      "kind": "Что положить в архив",
+      "scope": "Что экспортировать",
+      "scope_library": "Вся библиотека",
+      "download": "Скачать архив",
+      "limits_hint": "Оригиналы записываются без перекодирования. Файл крупнее {member} или сверх {total} в одном архиве записывается без файла, только сведения и пометки: это видно в манифесте.",
+      "import_file": "Файл архива (ZIP)",
+      "import_hint": "Сначала проверяются манифест, контрольные суммы, пути и размеры, потом записывается. Повреждённый архив отклоняется целиком. Повторный импорт дублей не создаёт.",
+      "import_start": "Проверить и импортировать",
+      "import_checked": "Архив проверен: книг {books}, файлов {files}, пометок {marks}.",
+      "import_done": "Готово. Добавлено книг: {added}, уже были: {duplicates}, новых пометок: {annotations}, закладок: {bookmarks}.",
+      "import_invalid": "Пометок пропущено как неподходящих: {invalid_marks}.",
+      "import_skipped": "Книг пропущено: {count}.",
+      "backup_now": "Создать копию сейчас",
+      "backup_none": "Копий пока нет.",
+      "backup_books": "книг: {books}",
+      "backup_download": "Скачать",
+      "backup_restore": "Восстановить",
+      "backup_schedule": "Автоматически раз в {days} дн., хранится последних копий: {keep}.",
+      "backup_schedule_off": "Автоматические копии выключены.",
+      "backup_hint": "Книги, подключённые из папок, хранятся в копии как сведения и пометки, без большого файла. Восстановление добавляет недостающее и ничего не удаляет.",
+      "backup_done": "Копия создана: {name}. Книг: {books}, без файла: {metadata_only}.",
+      "import_too_large": "Файл больше допустимого размера ({limit}).",
+      "book_group": "Скачать и поделиться",
+      "book_original": "Оригинал",
+      "book_original_hint": "Файл книги как есть, без пометок.",
+      "book_notes": "Только заметки",
+      "book_notes_hint": "Выделения, заметки и закладки без текста книги.",
+      "book_copy": "Копия с пометками",
+      "book_copy_hint": "Новый файл с вашими пометками. Оригинал не меняется.",
+      "book_download": "Скачать",
+      "book_share": "Поделиться",
+      "book_share_error": "Этот файл не удалось отправить. Скачайте его и отправьте вручную.",
+      "book_empty": "В книге пока нет пометок и закладок.",
+      "copy_empty": "В книге пока нет выделений и заметок: рисовать нечего.",
+      "copy_unsupported": "Для книг DjVu копию с пометками сделать нельзя. Скачайте заметки отдельным файлом.",
+      "notes_error": "В этой книге нет пометок и закладок: выгружать нечего.",
+      "copy_error": "В этой книге нет выделений и заметок: копию делать не из чего.",
+      "copy_locked": "Книга защищена паролем, поэтому копию с пометками сделать нельзя.",
+      "copy_suffix": " (с пометками)",
+      "notes_suffix": " (заметки)",
+      "copy_title": "Пометка BookBridge",
+      "color_label": "Цвет",
+      "note_label": "Заметка",
+      "md_author": "Автор",
+      "md_sha": "Контрольная сумма книги (SHA-256)",
+      "md_counts": "Пометок: {marks}, закладок: {bookmarks}",
+      "md_page": "Страница {n}",
+      "md_section": "Раздел {n}",
+      "md_other": "Место не указано",
+      "md_bookmarks": "Закладки",
+      "unplaced_title": "Пометки без точного места",
+      "unplaced_hint": "Эти фрагменты не нашлись в тексте копии, поэтому собраны здесь. Всего: {count}.",
+      "unplaced_pdf": "Фрагмент не нашёлся на странице: {quote}"
+    },
+    "kinds": [
+      {
+        "id": "originals",
+        "label": "Оригиналы",
+        "hint": "Файлы книг как есть, без пометок.",
+        "originals": true,
+        "marks": false
+      },
+      {
+        "id": "marks",
+        "label": "Только пометки",
+        "hint": "Выделения, заметки и закладки без файлов книг.",
+        "originals": false,
+        "marks": true
+      },
+      {
+        "id": "books_marks",
+        "label": "Книги с пометками",
+        "hint": "Файлы книг и пометки к ним отдельным файлом.",
+        "originals": true,
+        "marks": true
+      }
+    ],
+    "limits": {
+      "max_entries": 20000,
+      "max_total_bytes": 2147483648,
+      "max_member_bytes": 268435456,
+      "max_compression_ratio": 300
+    },
+    "max_upload_bytes": 2155872256,
+    "chunk_bytes": 1048576,
+    "meta_bytes": 8388608,
+    "poll_ms": 800,
+    "stored_formats": [
+      "pdf",
+      "epub",
+      "docx",
+      "djvu",
+      "djv"
+    ],
+    "backup": {
+      "kind": "books_marks",
+      "every_days": 7,
+      "keep": 5,
+      "folder": "backups",
+      "prefix": "bookbridge-backup",
+      "check_seconds": 3600,
+      "startup_delay_seconds": 60
+    },
+    "opds": {
+      "title": "BookBridge",
+      "search_label": "Поиск по библиотеке BookBridge",
+      "page_size": 100
+    }
+  },
+  "trainer": {
+    "retention": 0.9,
+    "session_size": 20,
+    "new_per_day": 20,
+    "learning_steps_s": [
+      60,
+      600
+    ],
+    "relearning_steps_s": [
+      600
+    ],
+    "max_interval_days": 36500,
+    "fuzzing": true,
+    "learned_stability_days": 21,
+    "day_start_hour": 4,
+    "requeue_s": 300,
+    "typing_similarity": 0.85,
+    "list_page_size": 50,
+    "search_delay_ms": 250,
+    "confirm_ms": 4000,
+    "translation_max_chars": 300,
+    "default_mode": "recognition",
+    "modes": [
+      {
+        "id": "recognition",
+        "label": "Узнавание"
+      },
+      {
+        "id": "typing",
+        "label": "Ввод перевода"
+      },
+      {
+        "id": "cloze",
+        "label": "Пропуск в предложении"
+      }
+    ],
+    "cloze_blank": "_____",
+    "export": {
+      "csv_filename": "BookBridge-trainer.csv",
+      "anki_filename": "BookBridge-trainer-anki.txt",
+      "csv_bom": true,
+      "anki_tag": "bookbridge",
+      "columns": [
+        {
+          "id": "term",
+          "label": "Слово"
+        },
+        {
+          "id": "translation",
+          "label": "Перевод"
+        },
+        {
+          "id": "context",
+          "label": "Предложение"
+        },
+        {
+          "id": "book",
+          "label": "Книга"
+        },
+        {
+          "id": "lang",
+          "label": "Язык"
+        },
+        {
+          "id": "target",
+          "label": "Язык перевода"
+        }
+      ],
+      "anki_fields": [
+        "term",
+        "translation",
+        "context",
+        "book"
+      ]
+    },
+    "suggest": {
+      "default_limit": 30,
+      "max_limit": 100,
+      "phrase_share": 0.4,
+      "min_word_chars": 4,
+      "min_word_count": 3,
+      "min_phrase_count": 2,
+      "phrase_min_words": 2,
+      "phrase_max_words": 4,
+      "stopwords": {
+        "en": "a about above across after again against ain't all along already also although always am among an and another any are aren't around as at be because been before behind being below beneath beside between beyond both but by can can't cannot could couldn't d did didn't do does doesn't doing don't done during each either even ever every except few for from had hadn't has hasn't have haven't having he he's hence her here hers herself him himself his how however i i'd i'll i'm i've if in inside into is isn't it it's its itself just least less let's like little ll m many may me might mine more moreover most much must mustn't my myself near needn't neither never no nor not now o'clock of off often on once one only onto or other ought our ours ourselves out outside over own past quite rather re s same shall she she's should shouldn't since so some sometimes still such t than that that's the their theirs them themselves then there there's therefore these they they'd they'll they're they've this those though three through throughout thus till to too toward towards twice two under until up upon us ve very was wasn't we we'd we'll we're we've were weren't what what's whatever when where whether which whichever while who who's whoever whom whose why will with within without won't would wouldn't yes yet you you'd you'll you're you've your yours yourself yourselves"
+      },
+      "common_words": {
+        "en": "able across action activity add afraid again age ahead air allow almost along already also always among answer anyone anything anyway anywhere appear april area arm around art ask asked attention august away baby back bad be beautiful became become began begin begun behind believe best better beyond big bit black blue body book both boy bring brother brought build building business buy call called came cannot car care case center certain chance change child choice city class clear close cold college come comes coming community company computer condition consider continue control cost country couple course court create cry cultural culture cut dark data day dead dear death december decide decision democratic development die difference different director do doctor door down dream drug early easy education effect effort eight eleven else end energy enough entire environmental even event ever everyone everything everywhere expect experience eye face fact fall family far father february feel fell felt few field fifth fifty figure film final financial find fire first five floor follow followed food foot force forget form forty found four fourth free friday friend front full game gave general gentle get girl give given glad go goes going gone good got government great green ground group grow guy hair half hand happen happy hard have head health hear heard heart held help here high history hold home hope hour house however huge human hundred hurry idea image important include indeed industry information inside interest issue january job july june just keep kept kid kill kind knew know known lady land large last late later laugh law lay lead leader learn least leave led left legal less let letter level life light likely line little live lived local long look looked looking looks lose lost lot loud love low made main major make man march market matter maybe mean means meet member met million mind minute miss model moment monday money month morning mother move movie mr mrs music name nation near need never new news next nice night nine nobody none north not nothing notice november now nowhere number october offer office official often oil okay old once only open opportunity order organization other outside own paid pair paper parent part party pass patient pay people perhaps period person phone physical picture piece place plain plan plant play player pleasant please point police policy poor popular position possible power practice president pretty price problem process product program project public pull put question quickly quite raise ran rate reach read ready real really reason recent record relationship religious remain remarked remember replied report require research rest result return right road role room round run said same sat saturday saw say says school season second see seem seemed seen sell send sense sent september serve service set seven shall short show side sight simple sir sit site situation six small social society soft somebody someone something sometimes somewhere son soon sorry sort sound source space speak spend spoke stand star start state stay step still stood stop story street strong student study sudden suggest summer sunday support suppose sure system table take taken takes taking talk tax tea teacher team technology tell ten term test thank thanks then there thing think third thirty thought thousand thursday time tired today together told tomorrow tone too took top toward town traditional tree tried true try tuesday turn turned twelve twenty type understand use used usual value various very view voice wait walk wall want wanted war watch water way wednesday week well went white whole wife win window wish woman wonder wondered word work worker world write written wrong wrote year yes yesterday young"
+      },
+      "body_start": "*** START OF",
+      "body_end": "*** END OF"
+    },
+    "labels": {
+      "title": "Тренер",
+      "tab_session": "Занятие",
+      "tab_cards": "Карточки",
+      "tab_suggest": "Из книги",
+      "due": "К повторению",
+      "new": "Новые",
+      "learned": "Выучено",
+      "mode": "Режим",
+      "plan": "Сегодня: повторений {due}, новых {new}.",
+      "start": "Начать занятие",
+      "empty_session": "На сегодня всё: повторений и новых карточек нет.",
+      "progress": "Карточка {done} из {total}",
+      "show": "Показать перевод",
+      "check": "Проверить",
+      "answer": "Ваш ответ",
+      "correct": "Верно",
+      "almost": "Почти верно. Правильно: {expected}",
+      "wrong": "Не совпало. Правильно: {expected}",
+      "rate_again": "Снова",
+      "rate_hard": "Трудно",
+      "rate_good": "Хорошо",
+      "rate_easy": "Легко",
+      "speak": "Произнести",
+      "open_book": "Открыть книгу",
+      "done": "Занятие окончено. Повторено карточек: {count}.",
+      "more": "Ещё занятие",
+      "no_translation": "Перевода нет",
+      "search": "Поиск по карточкам",
+      "add": "Добавить карточку",
+      "edit": "Изменить",
+      "delete": "Удалить",
+      "confirm_delete": "Нажмите ещё раз, чтобы удалить",
+      "cancel": "Отмена",
+      "term": "Слово или выражение",
+      "translation": "Перевод",
+      "context": "Предложение из книги",
+      "translate": "Перевести",
+      "translating": "Перевожу…",
+      "export_csv": "Экспорт CSV",
+      "export_anki": "Экспорт для Anki",
+      "list_empty": "Карточек пока нет. Выделите слово в книге и нажмите «В тренер» или подберите слова из книги.",
+      "list_more": "Показать ещё",
+      "total": "Всего карточек: {count}",
+      "suggest_book": "Книга",
+      "suggest_limit": "Сколько слов",
+      "suggest_run": "Подобрать",
+      "suggest_busy": "Разбираю текст…",
+      "suggest_empty": "Подходящих слов не нашлось. Попробуйте другую книгу.",
+      "suggest_add": "Добавить выбранные",
+      "suggest_all": "Выбрать все",
+      "suggest_added": "Добавлено карточек: {created}, обновлено: {updated}.",
+      "kind_word": "слово",
+      "kind_phrase": "выражение",
+      "count_times": "встречается {count} р.",
+      "state_new": "Новая",
+      "state_due": "Повтор: {when}",
+      "error": "Не удалось выполнить действие",
+      "saved": "Карточка сохранена.",
+      "blank": "Пропуск в предложении"
+    }
+  },
+  "sources": {
+    "scan_minutes": 15,
+    "max_depth": 12,
+    "max_files": 20000,
+    "cache_mb": 2048,
+    "timeout_seconds": 20,
+    "max_listing_mb": 16,
+    "max_field_chars": 16384,
+    "failed_shown": 20,
+    "ui_poll_ms": 1000,
+    "idle_poll_ms": 60000,
+    "skip_prefixes": [
+      ".",
+      "~$",
+      "$"
+    ],
+    "gdoc_export_url": "https://docs.google.com/document/d/{id}/export?format={format}",
+    "discovery": {
+      "roots": [
+        "~/Documents",
+        "~/Downloads",
+        "~/Desktop",
+        "~/Books",
+        "~/Книги"
+      ],
+      "max_depth": 6,
+      "max_files": 20000,
+      "max_results": 40
+    },
+    "adapters": [
+      {
+        "id": "folder",
+        "label": "Папка на компьютере",
+        "hint": "Файлы остаются на месте: BookBridge только читает их и показывает в библиотеке.",
+        "fields": [
+          {
+            "id": "path",
+            "label": "Путь к папке",
+            "type": "text",
+            "required": true,
+            "placeholder": "C:\\Users\\Имя\\Книги"
+          }
+        ]
+      },
+      {
+        "id": "sftp",
+        "label": "Папка на своём сервере (SFTP)",
+        "hint": "Обычный SSH-доступ к VPS. Файлы на сервере не меняются; открытые книги хранятся в кэше с ограниченным размером.",
+        "fields": [
+          {
+            "id": "host",
+            "label": "Адрес сервера",
+            "type": "text",
+            "required": true,
+            "placeholder": "example.com"
+          },
+          {
+            "id": "port",
+            "label": "Порт",
+            "type": "number",
+            "default": 22
+          },
+          {
+            "id": "username",
+            "label": "Логин",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "path",
+            "label": "Папка на сервере",
+            "type": "text",
+            "required": true,
+            "placeholder": "/home/books"
+          },
+          {
+            "id": "password",
+            "label": "Пароль или фраза ключа",
+            "type": "text",
+            "secret": true
+          },
+          {
+            "id": "private_key",
+            "label": "Закрытый ключ",
+            "type": "textarea",
+            "secret": true,
+            "help": "Необязательно. Пароль и ключ хранятся отдельно от настроек."
+          },
+          {
+            "id": "host_key",
+            "label": "Отпечаток ключа сервера",
+            "type": "text",
+            "placeholder": "SHA256:…",
+            "help": "Если оставить пустым, запомним отпечаток при первом подключении и дальше будем сверять его."
+          }
+        ]
+      },
+      {
+        "id": "webdav",
+        "label": "Папка WebDAV",
+        "hint": "Nextcloud, ownCloud и другие серверы WebDAV. С паролем нужен адрес https://.",
+        "fields": [
+          {
+            "id": "url",
+            "label": "Адрес папки",
+            "type": "text",
+            "required": true,
+            "placeholder": "https://example.com/dav/books/"
+          },
+          {
+            "id": "username",
+            "label": "Логин",
+            "type": "text"
+          },
+          {
+            "id": "password",
+            "label": "Пароль",
+            "type": "text",
+            "secret": true
+          }
+        ]
+      },
+      {
+        "id": "gdoc",
+        "label": "Документ Google Docs",
+        "hint": "Работает только с доступом «Все, у кого есть ссылка». Для приватного документа нужен вход OAuth через ваш собственный клиент Google, его здесь пока нет, или Google Drive для компьютера как обычная папка: файлы PDF, EPUB и DOCX видны сразу, а сами документы Google лежат там ярлыками .gdoc, поэтому сначала сохраните документ как DOCX или PDF.",
+        "fields": [
+          {
+            "id": "url",
+            "label": "Ссылка на документ",
+            "type": "text",
+            "required": true,
+            "placeholder": "https://docs.google.com/document/d/…"
+          },
+          {
+            "id": "format",
+            "label": "В каком виде получать",
+            "type": "select",
+            "default": "docx",
+            "options": [
+              {
+                "id": "docx",
+                "label": "DOCX"
+              },
+              {
+                "id": "epub",
+                "label": "EPUB"
+              },
+              {
+                "id": "pdf",
+                "label": "PDF"
+              },
+              {
+                "id": "txt",
+                "label": "Текст (TXT)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "connections": [],
+    "labels": {
+      "title": "Папки с книгами",
+      "empty": "Папки ещё не подключены. Книги остаются на своих местах: BookBridge только читает файлы.",
+      "type": "Что подключить",
+      "check": "Проверить",
+      "connect": "Подключить",
+      "refresh": "Обновить",
+      "refresh_all": "Обновить всё",
+      "disconnect": "Отключить",
+      "disconnect_confirm": "Файлы останутся на месте. Книги этого источника уйдут в корзину вместе с заметками и вернутся, если подключить его снова.",
+      "cancel": "Отмена",
+      "wait": "Проверяю…",
+      "added": "Подключено. Просматриваю файлы.",
+      "running": "Просматриваю: {done} из {total}.",
+      "check_ok": "Подключение работает. Найдено файлов: {count}.",
+      "host_key": "Отпечаток ключа сервера: {key}.",
+      "status_books": "Книг: {count}",
+      "status_scanned": "просмотрено {time}",
+      "status_never": "ещё не просматривалось",
+      "status_missing": "Пропали: {count}",
+      "status_failed": "Не прочитаны: {count}",
+      "status_partial": "показана только часть файлов: достигнут предел",
+      "find_title": "Папки с книгами",
+      "find_hint": "Здесь нашлись книги. Подключаете вы сами.",
+      "find_empty": "Папок с книгами не нашлось.",
+      "found": "Файлов: {count} ({formats})",
+      "connected": "Уже подключена",
+      "scope": "Показать книги",
+      "scope_uploaded": "Загруженные",
+      "open_folder": "Открыть папку…",
+      "find_books": "Найти книги на компьютере…",
+      "manage": "Настроить папки…",
+      "open_title": "Открыть папку",
+      "find_books_title": "Найти книги на компьютере",
+      "browse_root": "Компьютер",
+      "browse_open": "Открыть эту папку",
+      "browse_here": "Книг в этой папке: {count}",
+      "browse_pick": "Выберите папку с книгами",
+      "browse_empty": "Вложенных папок нет.",
+      "browse_more": "Показаны первые {count} папок. Остальные можно указать путём ниже.",
+      "other_ways": "Указать путь или подключить сервер",
+      "find_name_title": "Найти книгу по названию",
+      "find_name_hint": "Название или часть имени файла",
+      "find_name": "Найти",
+      "find_files_more": "Показаны {shown} из {total}. Уточните название.",
+      "find_files_empty": "Файлов с таким названием не нашлось.",
+      "add_file": "Добавить",
+      "open_book": "Открыть",
+      "file_added": "Книга добавлена в библиотеку. Файл остался на месте.",
+      "file_known": "«{name}» уже в библиотеке. Открываю.",
+      "searching": "Ищу…",
+      "welcome_title": "Здесь будут ваши книги",
+      "welcome_open": "Открыть папку",
+      "welcome_find": "Найти книги на компьютере",
+      "welcome_upload": "Загрузить файл"
+    },
+    "messages": {
+      "unavailable": "Источник сейчас недоступен. Проверьте подключение и повторите.",
+      "read_failed": "Файл не удалось прочитать. Проверьте его целостность.",
+      "outside": "Путь выходит за пределы подключённой папки.",
+      "too_large": "Файл больше лимита кэша {limit} МБ.",
+      "source_unknown": "Источник не найден. Обновите список.",
+      "source_duplicate": "Этот источник уже подключён.",
+      "source_changed": "Файл «{name}» на сервере изменился. Нажмите «Обновить» в разделе «Папки».",
+      "link_broken": "Ссылка на файл книги повреждена. Обновите источник в разделе «Папки».",
+      "book_missing": "Файл «{name}» сейчас недоступен: его переместили, удалили или отключили источник. Книга и заметки сохранены. Верните файл или подключите источник, и книга откроется.",
+      "plugin_off": "Дополнение «Папки с книгами» выключено, а файл лежит на сервере. Включите дополнение, чтобы открыть книгу.",
+      "stale_hash": "Такое же содержимое было у старой версии другой книги. Файл пока не добавлен.",
+      "form_invalid": "Проверьте поля формы.",
+      "form_required": "Заполните поле «{label}».",
+      "folder_absolute": "Укажите полный путь к папке.",
+      "folder_unavailable": "Папка «{path}» недоступна. Проверьте путь и подключён ли диск.",
+      "folder_data": "Папку данных BookBridge подключать нельзя.",
+      "sftp_missing": "Для SFTP нужен пакет paramiko. Установите зависимости из requirements.txt.",
+      "sftp_address": "Проверьте адрес и порт сервера.",
+      "sftp_secret": "Укажите пароль или закрытый ключ.",
+      "sftp_host_key": "Ключ сервера не совпал с запомненным: сейчас {seen}. Если сервер переустанавливали, удалите источник и подключите заново.",
+      "sftp_auth": "Логин, пароль или ключ не подошли.",
+      "sftp_connect": "Нет связи с сервером {host}. Проверьте адрес, порт и сеть.",
+      "sftp_key": "Закрытый ключ не удалось прочитать.",
+      "sftp_key_phrase": "Ключ защищён: укажите фразу ключа в поле пароля.",
+      "sftp_folder": "Папка «{path}» на сервере недоступна.",
+      "webdav_address": "Адрес WebDAV должен начинаться с https:// и не содержать логин или параметры.",
+      "webdav_plain": "Логин и пароль нельзя передавать по http://. Укажите адрес https://.",
+      "webdav_listing": "Сервер прислал слишком большой список файлов.",
+      "gdoc_address": "Нужна ссылка вида https://docs.google.com/document/d/…",
+      "gdoc_private": "Документ закрыт. Откройте доступ «Все, у кого есть ссылка». Для приватного документа нужен вход OAuth через ваш клиент Google или Google Drive для компьютера как обычная папка.",
+      "gdoc_title": "Документ Google",
+      "find_query": "Введите название книги.",
+      "file_unavailable": "Файл «{name}» недоступен. Проверьте, что он на месте."
+    },
+    "browse": {
+      "max_folders": 300,
+      "start": [
+        {
+          "path": "~",
+          "label": "Домашняя папка"
+        },
+        {
+          "path": "~/Documents",
+          "label": "Документы"
+        },
+        {
+          "path": "~/Downloads",
+          "label": "Загрузки"
+        },
+        {
+          "path": "~/Desktop",
+          "label": "Рабочий стол"
+        }
+      ]
+    }
+  },
+  "pwa": {
+    "description": "Читалка и перевод книг: библиотека остаётся на вашем компьютере.",
+    "categories": [
+      "books",
+      "education"
+    ],
+    "cache": "bookbridge-1",
+    "cache_paths": [
+      "/",
+      "/theme.css",
+      "/components.css",
+      "/style.css",
+      "/app.js",
+      "/ui-data.js",
+      "/workspace.js",
+      "/library.mjs",
+      "/library-picker.mjs",
+      "/sheets.mjs",
+      "/sheets-loader.mjs",
+      "/icon.svg",
+      "/manifest.webmanifest",
+      "/api/library",
+      "/api/state"
+    ],
+    "cache_prefixes": [
+      "/reader/",
+      "/plugins/",
+      "/api/reader/",
+      "/api/library/"
+    ],
+    "book_prefix": "/api/reader/book",
+    "max_books": 20,
+    "timeout_ms": 4000,
+    "labels": {
+      "install": "Установить",
+      "title": "Установить BookBridge",
+      "intro": "Приложение откроется отдельным окном, а книги останутся на компьютере.",
+      "offline": "Нет связи с компьютером. Показаны сохранённые страницы и книги.",
+      "iphone_title": "iPhone и iPad",
+      "iphone_steps": [
+        "Откройте этот адрес в Safari.",
+        "Нажмите «Поделиться».",
+        "Выберите «На экран “Домой”».",
+        "Откройте значок BookBridge и введите код подключения."
+      ],
+      "android_title": "Android",
+      "android_steps": [
+        "Откройте этот адрес в Chrome.",
+        "Откройте меню браузера.",
+        "Выберите «Установить приложение» или «Добавить на главный экран»."
+      ],
+      "computer_title": "Компьютер",
+      "computer_steps": [
+        "Откройте этот адрес в Chrome или Edge.",
+        "Нажмите значок установки в адресной строке."
+      ],
+      "plain_http": "Адрес без HTTPS: значок на экране появится, но работа без связи с компьютером будет недоступна."
+    },
+    "state_path": "/api/state",
+    "state_private": [
+      "accounts",
+      "active_account",
+      "keys",
+      "auth_status",
+      "jobs"
+    ],
+    "retry_ms": 15000,
+    "settle_ms": 5000
+  }
+}

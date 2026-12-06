@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: epub reader DOM controller
+    # Subtest: restores saved CFI before autosave writes
+    ok 1 - restores saved CFI before autosave writes
+      ---
+      duration_ms: 208.318291
+      ...
+    # Subtest: switch mode then relocated still saves after default changes
+    ok 2 - switch mode then relocated still saves after default changes
+      ---
+      duration_ms: 459.472385
+      ...
+    # Subtest: failed location write does not infinite loop nor overwrite newer queued CFI
+    ok 3 - failed location write does not infinite loop nor overwrite newer queued CFI
+      ---
+      duration_ms: 1181.984707
+      ...
+    # Subtest: keyboard in chapter doc respects ctrl/meta/input ignores
+    ok 4 - keyboard in chapter doc respects ctrl/meta/input ignores
+      ---
+      duration_ms: 90.966412
+      ...
+    # Subtest: TOC retains \#anchor and disables malicious href
+    ok 5 - TOC retains \#anchor and disables malicious href
+      ---
+      duration_ms: 51.876646
+      ...
+    # Subtest: search reaches last spine chapter and clears searching and old results
+    ok 6 - search reaches last spine chapter and clears searching and old results
+      ---
+      duration_ms: 150.378952
+      ...
+    # Subtest: selected text button only explicit post valid text no autofetch probe
+    ok 7 - selected text button only explicit post valid text no autofetch probe
+      ---
+      duration_ms: 43.742616
+      ...
+    # Subtest: changed mode preferences failure visible rollback and position retained
+    ok 8 - changed mode preferences failure visible rollback and position retained
+      ---
+      duration_ms: 89.457781
+      ...
+    # Subtest: output never location write
+    ok 9 - output never location write
+      ---
+      duration_ms: 78.732813
+      ...
+# epub_reader_dom: PASS 10/10
+    # Subtest: HTTP book error visible
+    ok 10 - HTTP book error visible
+      ---
+      duration_ms: 31.187846
+      ...
+    1..10
+ok 1 - epub reader DOM controller
+  ---
+  duration_ms: 2391.042732
+  ...
+1..1
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3191.096498

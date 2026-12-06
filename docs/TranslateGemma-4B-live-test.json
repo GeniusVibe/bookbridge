@@ -1,0 +1,25 @@
+{
+  "model": "translategemma-4b",
+  "kind": "real_generation",
+  "device": "Intel i5-7360U / 8 GiB",
+  "cases": [
+    {
+      "source": "Every book opens a door to a different world.",
+      "translation": "Каждая книга открывает дверь в другой мир.",
+      "status": "ok",
+      "seconds": 6.99
+    },
+    {
+      "source": "The train leaves at 18:30. Do not forget your ticket.",
+      "translation": "Поезд отправляется в 18:30. Не забудьте взять с собой билет.",
+      "status": "ok",
+      "seconds": 9.5
+    },
+    {
+      "source": "She had been waiting for him for three years, but he never came back.",
+      "translation": "Она ждала его уже три года, но он так и не вернулся.",
+      "status": "ok",
+      "seconds": 8.59
+    }
+  ]
+}

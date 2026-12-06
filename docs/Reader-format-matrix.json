@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-24",
+  "scope": "Backend/API and actual file parsing; not visual/browser QA",
+  "books": [
+    {
+      "id": "e2ea9ab9a82f40eb9e15461b163141a8",
+      "format": "djvu",
+      "name": "Lewis Carroll — Alice’s Adventures in Wonderland (converted).djvu",
+      "original_sha256": "99b750abe57f4c401e68d6007fc213dcae7cf7664d1ab3e541f96766a45d1b8e",
+      "all_pdf_pages_rasterized": 79,
+      "current_engine": "PDF.js",
+      "browser_visual_verified": false,
+      "native_resolution_pixels_preserved": true,
+      "native_resolution_report": "Reader-djvu-native-check.json"
+    },
+    {
+      "id": "358f0061fe184876a7263b4d750ef2dd",
+      "format": "pdf",
+      "name": "Lewis Carroll — Alice’s Adventures in Wonderland (converted).pdf",
+      "original_sha256": "4b0dc89cf712be899f6f77ed6839bfff846c2ede7b0083ee5e3880bb137ec1b9",
+      "all_pdf_pages_rasterized": 79,
+      "current_engine": "PDF.js",
+      "browser_visual_verified": false
+    },
+    {
+      "id": "09b1c728c8694349a38f216419f51021",
+      "format": "docx",
+      "name": "Александр Пушкин — Капитанская дочка (converted).docx",
+      "original_sha256": "7b906652c1029e60f2db50045ad3a2dbdf720c6ecb616d468b9d69c61748578f",
+      "all_text_preview_blocks_accessible": 815,
+      "virtual_pages": 21,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": true
+    },
+    {
+      "id": "5a1577b9d75044849992cb40ed6edce5",
+      "format": "epub",
+      "name": "Lewis Carroll — Alice’s Adventures in Wonderland — illustrated.epub",
+      "original_sha256": "69c757719102f175303e7e8b8e508f1466e9aa78ddd9afb05609d00150699b3d",
+      "all_text_preview_blocks_accessible": 953,
+      "virtual_pages": 24,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": false
+    },
+    {
+      "id": "02f0a43251504c189fc4ecef2c9a4564",
+      "format": "epub",
+      "name": "Александр Пушкин — Капитанская дочка.epub",
+      "original_sha256": "a2a3e7a24b635baa6782d878f6fa436a00860d9d8ebc1deec5ae0fe8f7b2d501",
+      "all_text_preview_blocks_accessible": 217,
+      "virtual_pages": 6,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": false
+    },
+    {
+      "id": "7a5f219932fb4cab9b56d4b5a3d88d5c",
+      "format": "fb2",
+      "name": "Александр Пушкин — Капитанская дочка.fb2",
+      "original_sha256": "d7f19f8075117e1a3fb59a3658c5831650fc2a1ac753b2c2fcf6af4e24c6a08b",
+      "all_text_preview_blocks_accessible": 815,
+      "virtual_pages": 21,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": true
+    },
+    {
+      "id": "7506796dd26944d583b8a450fbdd9e42",
+      "format": "epub",
+      "name": "Leo Tolstoy, translated by Aylmer and Louise Maude — War and Peace.epub",
+      "original_sha256": "0353122c5a554193a8a777d8156e7a02d9c2014cce90b26891e2057edd30556c",
+      "all_text_preview_blocks_accessible": 12165,
+      "virtual_pages": 305,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": false
+    },
+    {
+      "id": "29575bf93195443497e6843e50ab4d10",
+      "format": "txt",
+      "name": "Lewis Carroll — Alice’s Adventures in Wonderland.txt",
+      "original_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "all_text_preview_blocks_accessible": 877,
+      "virtual_pages": 22,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": true
+    },
+    {
+      "id": "fb72930b74534adb9f5acaa065c17ae0",
+      "format": "epub",
+      "name": "Lewis Carroll — Alice (text edition).epub",
+      "original_sha256": "4f81245d31380ac1d6eafb9a321e3691369bc70985736ae4bccf849a4f784036",
+      "all_text_preview_blocks_accessible": 875,
+      "virtual_pages": 22,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": false
+    },
+    {
+      "id": "a13e42d2625c4d22aa8591c15a7cd20f",
+      "format": "fb2",
+      "name": " Уолтер Мёрч Искусство монтажа.fb2",
+      "original_sha256": "3b3abaad7b41837e5bf4f0fe87d03a49446cde2ad1cd4ec9a8bdd918931ab60b",
+      "all_text_preview_blocks_accessible": 96,
+      "virtual_pages": 3,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": true
+    },
+    {
+      "id": "ccecdf394d1742858babda3cf69abba0",
+      "format": "txt",
+      "name": "pagination-105.txt",
+      "original_sha256": "4708cfe602304f8460f4ddae3bca229d432db9deb8dc223aa40f2d1d0c07de0f",
+      "all_text_preview_blocks_accessible": 105,
+      "virtual_pages": 3,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": true
+    },
+    {
+      "id": "fe9c8687928e4782abe165974ccee368",
+      "format": "pdf",
+      "name": "user-document.pdf",
+      "original_sha256": "2b68c3fa5b3b1a8584f5ffb4e86ef464c5b0ed0f599d56d67d0917b30b73315e",
+      "all_pdf_pages_rasterized": 180,
+      "current_engine": "PDF.js",
+      "browser_visual_verified": false
+    },
+    {
+      "id": "dc49277faddd42cf8bcef93817affeed",
+      "format": "epub",
+      "name": "sample.epub",
+      "original_sha256": "444add7f186d48c5378a576dbed54026a8ca404924380b858fb328c14ad874a1",
+      "all_text_preview_blocks_accessible": 82,
+      "virtual_pages": 3,
+      "current_engine": "EPUB.js",
+      "browser_visual_verified": false,
+      "conversion_required": false
+    }
+  ],
+  "current_engine_check_report": "Reader-epub-engine-check.json",
+  "preview_checks_are_not_visual_browser_acceptance": true
+}

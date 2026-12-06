@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-26",
+  "books": 13,
+  "formats": [
+    {
+      "format": "epub",
+      "create_read_update_all_books": true,
+      "source_download": true,
+      "delete_and_restore": true
+    },
+    {
+      "format": "fb2",
+      "create_read_update_all_books": true,
+      "source_download": true,
+      "delete_and_restore": true
+    },
+    {
+      "format": "docx",
+      "create_read_update_all_books": true,
+      "source_download": true,
+      "delete_and_restore": true
+    },
+    {
+      "format": "txt",
+      "create_read_update_all_books": true,
+      "source_download": true,
+      "delete_and_restore": true
+    },
+    {
+      "format": "djvu",
+      "create_read_update_all_books": true,
+      "source_download": true,
+      "delete_and_restore": true
+    },
+    {
+      "format": "pdf",
+      "create_read_update_all_books": true,
+      "source_download": true,
+      "delete_and_restore": true
+    }
+  ],
+  "translations": [
+    {
+      "source": "en",
+      "target": "ru",
+      "translation": "Читатель открыл книгу и сохранил записку.",
+      "seconds": 1.53,
+      "characters_per_second": 28.85,
+      "provider": "offline",
+      "model": "",
+      "warnings": [],
+      "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+    },
+    {
+      "source": "ru",
+      "target": "en",
+      "translation": "The reader opened the book and kept a note.",
+      "seconds": 1.57,
+      "characters_per_second": 26.09,
+      "provider": "offline",
+      "model": "",
+      "warnings": [],
+      "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+    }
+  ],
+  "plugins": [
+    {
+      "id": "language",
+      "result": {
+        "id": "language",
+        "result": {
+          "language": "en",
+          "note": "Статистическая подсказка; короткий или смешанный текст может определяться неверно."
+        },
+        "seconds": 1.193
+      }
+    },
+    {
+      "id": "hyphenation",
+      "result": {
+        "id": "hyphenation",
+        "result": {
+          "language": "en",
+          "words": [
+            {
+              "original": "wonderful",
+              "hyphenated": "won-der-ful"
+            },
+            {
+              "original": "collection",
+              "hyphenated": "col-lec-tion"
+            },
+            {
+              "original": "interesting",
+              "hyphenated": "in-ter-est-ing"
+            },
+            {
+              "original": "books",
+              "hyphenated": "books"
+            },
+            {
+              "original": "language",
+              "hyphenated": "lan-guage"
+            },
+            {
+              "original": "learning",
+              "hyphenated": "learn-ing"
+            }
+          ],
+          "note": "Предпросмотр словарных переносов. Документы не изменены."
+        },
+        "seconds": 0.333
+      }
+    }
+  ],
+  "originals_unchanged": true,
+  "test_annotations_removed": true,
+  "browser_visual_test": false
+}

@@ -1,0 +1,18 @@
+PyMuPDF==1.28.2
+python-docx>=1.1,<2
+reportlab>=4.2,<5
+lxml>=5,<7
+Pillow>=10,<13
+PyJWT>=2.9,<3
+cryptography==44.0.3
+ctranslate2==4.6.0
+setuptools<81; sys_platform == "win32"
+sentencepiece>=0.2,<0.3
+pluggy==1.7.0
+py3langid==0.4.0
+pyphen==0.18.1
+paramiko>=5.1,<6
+fsrs>=6,<7
+fonttools==4.68.0
+brotli==1.2.1
+./extensions/text-tools

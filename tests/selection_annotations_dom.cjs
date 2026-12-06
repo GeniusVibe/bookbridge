@@ -1,0 +1,34 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {JSDOM}=require(process.env.BOOKBRIDGE_TEST_MODULES||'jsdom');
+const reader=JSON.parse(fs.readFileSync(path.join(__dirname,'../config.json'))).ui.reader,addon=reader.addons.find(a=>a.id==='selection');
+const tick=()=>new Promise(r=>setTimeout(r,35));
+test('selection opens anchored menu; color persists and translation requires explicit click',async()=>{
+ const dom=new JSDOM('<nav></nav><dialog id="readerOptions"><div class="dialog-content"></div></dialog><p id="message"></p><div id="viewerContainer"><div id="viewer"><div class="page" data-page-number="1"><div class="textLayer"><span>Hello reader</span></div></div></div></div>',{pretendToBeVisual:true,runScripts:'outside-only',url:'http://localhost/reader/'}),w=dom.window,d=w.document;
+ const calls=[],posted=[],marks=[];let removed;
+ w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+ const fake=async(p,o)=>{calls.push([p,o]);if(o?.body){const body=JSON.parse(o.body);if(p.endsWith('/remove'))removed=marks.splice(0)[0];else if(p.endsWith('/restore'))marks.push(removed);else{marks.splice(0,marks.length,{...body,id:'b'.repeat(32),book_id:body.id});}}return {ok:true,json:async()=>({book_id:'a'.repeat(32),marks:structuredClone(marks)})};};
+ w.BookBridgeUI=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../config.json'))).ui.copy;w.fetch=fake;w.eval(require('node:fs').readFileSync(require('node:path').join(__dirname,'../static/app.js'),'utf8'));
+ Object.assign(global,{window:w,document:d,parent:{postMessage:(...a)=>posted.push(a)},location:w.location,innerWidth:390,innerHeight:800,CustomEvent:w.CustomEvent,MutationObserver:w.MutationObserver,ResizeObserver:class{observe(){}disconnect(){}},requestAnimationFrame:w.requestAnimationFrame.bind(w),fetch:fake});
+ w.Range.prototype.getClientRects=()=>[{left:25,top:200,width:150,height:20}];
+ d.getElementById('viewerContainer').getBoundingClientRect=()=>({left:0,top:80,width:390,height:720});
+ const {install}=await import('../static/reader/selection.mjs');await install({reader,addon,kind:'source',id:'a'.repeat(32),documentId:'a'.repeat(32),selectionLimit:5000});await tick();
+ function select(){const r=d.createRange();r.selectNodeContents(d.querySelector('.textLayer span'));d.getSelection().removeAllRanges();d.getSelection().addRange(r);d.dispatchEvent(new w.Event('selectionchange'));}
+ select();assert.equal(d.querySelector('.selection-menu').hidden,false);assert.equal(posted.length,0);assert.equal(d.querySelectorAll('.selection-color').length,4);
+ const palette=d.querySelector('.selection-palette');assert.equal(palette.hidden,false,'colors available immediately');assert.equal(d.querySelector('[data-icon=highlight]'),null,'no intermediate highlight toggle');
+ d.querySelector('.selection-color').click();assert.equal(d.querySelector('.selection-menu').hidden,true);assert.equal(String(d.getSelection()),'');await tick();assert.equal(marks.length,1);assert.equal(marks[0].anchor.quote,'Hello reader');assert.equal(marks[0].anchor.scope,'pdf:1');assert.ok(d.querySelector('.annotation-layer span'));
+ select();assert.equal(d.querySelector('.selection-color[aria-pressed=true]').dataset.color,'yellow');
+ select();d.getElementById('translateSelection').click();assert.equal(posted.length,1);assert.equal(posted[0][0].text,'Hello reader');assert.equal(calls.filter(c=>c[0].includes('/probe')).length,0);
+ d.getSelection().removeAllRanges();d.dispatchEvent(new w.Event('selectionchange'));
+ const target=d.querySelector('.textLayer span'),event=(type,x,y)=>target.dispatchEvent(new w.MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button:0}));
+ event('pointerdown',40,210);event('pointerup',100,210);assert.equal(d.querySelector('.annotation-dialog').open,false);
+ let activations=0;d.addEventListener('bookbridge:annotation-activate',()=>activations++);
+ event('pointerdown',40,210);event('pointerup',40,210);assert.equal(activations,1);assert.equal(d.querySelector('.annotation-dialog').open,true);assert.equal(d.querySelectorAll('.annotation-dialog').length,1);
+ d.querySelector('dialog .annotation-color[aria-label="Синий"]').click();d.querySelector('textarea').value='Note from highlight';
+ const button=label=>[...d.querySelectorAll('dialog button')].find(b=>b.textContent===label||b.getAttribute('aria-label')===label);
+ button(w.BookBridgeUI.save).click();await tick();assert.equal(marks[0].note,'Note from highlight');assert.equal(marks[0].color,'blue');
+ d.querySelector('.annotation-dialog').close();event('pointerdown',40,210);event('pointerup',40,210);button(addon.labels.remove).click();await tick();assert.equal(marks.length,0);assert.equal(d.querySelector('.annotation-layer').children.length,0);
+ const undo=button(addon.labels.undo);assert.equal(undo.hidden,false);undo.click();await tick();assert.equal(undo.hidden,true);assert.equal(marks[0].note,'Note from highlight');assert.equal(marks[0].color,'blue');assert.equal(d.querySelector('.annotation-layer').children.length,1);
+ const exportLink=d.querySelector('a[download]');assert.equal(exportLink.getAttribute('href'),'/api/reader/annotations/export?id='+'a'.repeat(32));assert.equal(exportLink.getAttribute('aria-label'),addon.labels.export);
+ marks[0].color='pink';w.dispatchEvent(new w.CustomEvent(w.BookBridge.events.annotations));await tick();const expected=d.createElement('span');expected.style.backgroundColor=addon.annotations.colors.find(c=>c.id==='pink').value;assert.equal(d.querySelector('.annotation-layer span').style.backgroundColor,expected.style.backgroundColor);
+ dom.window.close();for(const k of ['window','document','parent','location','innerWidth','innerHeight','CustomEvent','MutationObserver','ResizeObserver','requestAnimationFrame','fetch'])delete global[k];
+});

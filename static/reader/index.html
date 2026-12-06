@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{app.name}}</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/reader/pdfjs/legacy/web/pdf_viewer.css">
+<link id="themeStylesheet" rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/components.css">
+<link rel="stylesheet" href="/reader/reader.css">
+<script src="/ui-data.js" defer></script><script src="/app.js" defer></script><script type="module" src="/sheets-loader.mjs"></script></head>
+<body>
+<div id="readerBar" class="reader-bar">
+<header id="readerHead" class="reader-head">
+  <button id="readerBack" class="icon-button" data-icon="previous" type="button"></button>
+  <div class="reader-title"><strong id="readerTitle"></strong><small id="readerMeta"></small></div>
+  <div id="readerHost" class="reader-host"></div>
+</header>
+<nav class="reader-controls">
+  <button id="previous" class="icon-button" data-icon="previous" type="button" aria-label="{{reader.labels.previous}}">‹</button>
+  <input id="page" type="number" min="1" aria-label="{{reader.labels.page}}">
+  <span id="pages"></span>
+  <button id="next" class="icon-button" data-icon="next" type="button" aria-label="{{reader.labels.next}}">›</button>
+  <span class="reader-controls-gap"></span>
+  <button id="tocToggle" class="icon-button" data-icon="toc" type="button" aria-label="{{reader.labels.toc}}" aria-controls="tocPanel" aria-haspopup="dialog"></button>
+  <button id="optionsToggle" class="icon-button" data-icon="grid" type="button" aria-label="{{reader.labels.options}}" aria-controls="readerOptions" aria-haspopup="dialog"></button>
+  <button id="fullscreen" class="icon-button" data-icon="fullscreen" type="button" aria-label="{{reader.labels.fullscreen}}"></button>
+</nav>
+</div>
+<p id="message" role="status"></p>
+<main id="readingSurface"><div id="viewerContainer">
+  <div id="viewer" class="pdfViewer"></div>
+</div></main>
+<button id="zoomHud" type="button" hidden></button>
+<footer id="readerProgress"><button id="progressStatus" type="button"></button><input id="progress" type="range" min="0" max="1" value="0" disabled><aside id="progressPreview"><div></div><output></output></aside></footer>
+<dialog id="readerOptions" class="reader-dialog" aria-labelledby="readerOptionsTitle">
+  <header class="dialog-head"><h2 id="readerOptionsTitle">{{reader.labels.options}}</h2><button id="optionsClose" data-dialog-close class="quiet" type="button" aria-label="{{copy.close}}" data-icon="close"></button></header>
+  <div class="dialog-content">
+  <div class="group">
+    <label class="row"><span id="readingModeLabel"></span><select id="readingMode"></select></label>
+    <label class="row"><span id="spreadModeLabel"></span><select id="spreadMode"></select></label>
+    <label class="row"><span id="paperLabel"></span><select id="paperFormat" disabled></select></label>
+    <label class="row"><span id="zoomLabel"></span><select id="zoom" disabled></select></label>
+  </div>
+  <div class="reader-zoom">
+    <button id="smaller" type="button" disabled aria-label="{{reader.labels.smaller}}" data-icon="minus"></button>
+    <button id="resetAppearance" class="quiet" type="button" disabled>{{reader.labels.reset_view}}</button>
+    <button id="larger" type="button" disabled aria-label="{{reader.labels.larger}}" data-icon="plus"></button>
+  </div>
+  <div class="reader-search">
+    <input id="search" type="search" aria-label="{{reader.labels.search}}">
+    <button id="find" type="button">{{reader.labels.find}}</button>
+  </div>
+  <div class="group"><a id="download" href="#">{{reader.labels.download}}</a></div>
+  </div>
+</dialog>
+<dialog id="tocPanel" class="reader-dialog" aria-labelledby="tocTitle">
+  <header class="dialog-head"><h2 id="tocTitle"></h2><button id="tocClose" data-dialog-close class="quiet" type="button" aria-label="{{copy.close}}" data-icon="close"></button></header>
+  <div class="dialog-content"><div id="tocItems" class="group"></div></div>
+</dialog>
+<script type="module" src="/reader/loader.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,4930 @@
+{
+  "date": "2026-10-29",
+  "library_total": 18,
+  "formats": [
+    "djvu",
+    "docx",
+    "epub",
+    "fb2",
+    "pdf",
+    "txt"
+  ],
+  "production_library_unchanged": true,
+  "bookmark_crud_on_disposable_real_library_snapshot": [
+    {
+      "format": "txt",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "epub",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "djvu",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "pdf",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "docx",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "epub",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "fb2",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "epub",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "txt",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "epub",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "fb2",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "pdf",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    },
+    {
+      "format": "epub",
+      "save_list_remove_passed": true,
+      "last_position_unchanged": true
+    }
+  ],
+  "actual_local_inference": [
+    {
+      "source": "en",
+      "target": "ru",
+      "translation": "Алиса начала уставать от того, что сидела рядом с сестрой на берегу.",
+      "seconds": 0.61,
+      "warnings": []
+    },
+    {
+      "source": "ru",
+      "target": "en",
+      "translation": "Save your honor young.",
+      "seconds": 0.15,
+      "warnings": []
+    }
+  ],
+  "selection_limit_single_source": 5000,
+  "browser_visual_verified": false,
+  "external_accounts": {
+    "chatgpt_verified": false,
+    "gemini_subscription_verified": false
+  },
+  "addon_enabled_api_test": [
+    {
+      "id": "bookmarks",
+      "toggle_persisted": true,
+      "unrelated_config_preserved": true
+    },
+    {
+      "id": "selection",
+      "toggle_persisted": true,
+      "unrelated_config_preserved": true
+    }
+  ],
+  "addon_flags_restored": true,
+  "literary_translation_quality_accepted": false,
+  "application_lines": 7403,
+  "previous_application_lines": 5428,
+  "plugin_controls_delta_lines": 96,
+  "test_summary": {
+    "server_tests_total": 299,
+    "server_tests_passed": 299,
+    "server_tests_skipped": 0,
+    "ui_runner_tests_passed": 165,
+    "native_real_book_checks_passed": 2,
+    "browser_visual_verified": false
+  },
+  "addon_controls": {
+    "config_driven": true,
+    "existing_settings_section": true,
+    "post_failure_rollback_tested": true,
+    "post_commit_read_failure_tested": true,
+    "in_flight_lock_tested": true,
+    "independent_review_vendor": "kmc/k3",
+    "applies_on_next_book_open": true
+  },
+  "native_epub_cfi_range_probe": {
+    "sections": 15,
+    "all_section_ranges_resolved": true,
+    "browser_rendering_verified": false
+  },
+  "djvu_native_fidelity_report": "Reader-djvu-native-check.json",
+  "latest_check": {
+    "date": "2026-10-29",
+    "server_tests": 299,
+    "dom_tests": 165,
+    "server_running": true,
+    "contextual_panel_implemented": true,
+    "application_changes_rolled_back": false,
+    "annotation_click_editor": true,
+    "optimistic_highlight_rollback_tested": true,
+    "epub_frame_coordinates_dom_tested": true,
+    "shared_sheet_close_and_two_sizes_tested": true,
+    "live_evidence": "Reader-selection-live.json",
+    "application_metrics": "code-metrics-current.json",
+    "visual_browser_check": false,
+    "visual_limitation": "Browser tool previously denied localhost. No bypass attempted; real Safari/iPhone/Android visual acceptance remains open.",
+    "independent_review": {
+      "passed": true,
+      "vendor": "GLM-5.3 Flash",
+      "scope": "Targeted source review of core gates, registry, copy escaping, revision and assets; not a comprehensive security audit.",
+      "additional_vendor_review": "Not retrieved: automatic approval review did not complete because of usage limit."
+    },
+    "architecture": "Config-driven modular Python service, required trusted builtins and reader addons; community plugin isolation, installer and distributed microservices remain open.",
+    "original_preservation": "Real library checks compare original SHA-256 before/after; annotations stored separately. Byte-exact backup/import remains planned.",
+    "deduplication_live_check": {
+      "shared_ui_asset": true,
+      "configured_bookmark_limit": 120,
+      "real_reader_books": [
+        "epub",
+        "fb2",
+        "docx",
+        "txt"
+      ],
+      "library_books": 13,
+      "browser_visual_check": false
+    },
+    "ssot_live": {
+      "date": "2026-10-26",
+      "core_lines": 951,
+      "core_budget": 1000,
+      "builtin_plugins": 12,
+      "catalog_entries": 19,
+      "ui_copy_entries": 243,
+      "numeric_fields": 8,
+      "shared_gestures": true,
+      "shared_breakpoints": true,
+      "stale_write_rejected_409": true,
+      "atomic_toggle_and_restore": true,
+      "config_restored": true,
+      "asset_headers_ok": true,
+      "browser_visual_check": false,
+      "current_core_lines": 970
+    },
+    "test_scope": "Full Python and DOM suites ran before final small validation changes; 11 SSOT and 18 server tests rerun after them.",
+    "final_live_check": {
+      "date": "2026-10-27",
+      "restarted": true,
+      "session_and_state_status": 200,
+      "reader_preferences_status": 200,
+      "plugin_catalog_status": 200,
+      "asset_headers_ok": true,
+      "browser_visual_check": false
+    },
+    "library_stage": {
+      "date": "2026-10-27",
+      "python_tests": 218,
+      "python_skipped": 1,
+      "dom_tests": 76,
+      "focused_ssot_after_final_copy_change": 11,
+      "focused_library_dom_after_final_copy_change": 16,
+      "real_library_books_after_migration": 13,
+      "real_library_trashed": 0,
+      "migration_tested_on_temporary_database": true,
+      "original_sha256_and_real_annotation_preserved_on_temporary_book": true,
+      "http_trash_restore_on_temporary_book": true,
+      "upload_collision_preserves_existing_directory": true,
+      "visual_browser_check": false,
+      "review": "Targeted independent GLM review identified an upload directory collision risk; fixed and regression tested. Not a complete security audit."
+    },
+    "ssot_audit_2026_10_27": {
+      "scope": "Source ownership/kernel budget, targeted automated scan for identical Python function bodies, and targeted frontend/backend configuration review; not a proof that all code is free of duplication.",
+      "changes": [
+        "Library headings now use ui.copy only",
+        "Config save and library metadata share length validation",
+        "UTF-16 length agrees with browser input",
+        "Brand name follows app.name",
+        "One helper for download filename"
+      ],
+      "python_suite": {
+        "total": 221,
+        "skipped": 1,
+        "note": "Full run followed by focused library and SSOT checks after final backend edit."
+      },
+      "dom_suite": {
+        "total": 76,
+        "note": "Full run followed by 21 focused tests after final UI guard and test."
+      },
+      "live_check": "Invalid metadata config returned 400, revision unchanged; 13 books remain; server restarted.",
+      "visual_browser_check": false,
+      "remaining": [
+        "Old configuration migrations",
+        "Reader message protocol constants",
+        "Sheet config derivation in Python and JavaScript",
+        "Locale formatting review"
+      ],
+      "review": "Targeted Qwen frontend audit and GLM review; not a comprehensive security audit."
+    },
+    "ssot_ui_audit_2026_10_27": {
+      "scope": "Targeted configuration, frontend and design review; not proof that all semantic duplication is eliminated.",
+      "changes": [
+        "Shared server-derived sheet configuration for state and reader",
+        "Cached latest sheet configuration and recovery on subsequent configuration event",
+        "Default sheet height updates unless user manually changed it",
+        "Derived accessible button, hover and accent text colors from theme",
+        "Duplicate auth action label removed"
+      ],
+      "python_suite": {
+        "total": 223,
+        "skipped": 1,
+        "note": "Full suite before final targeted fixes; design and SSOT suites rerun afterward."
+      },
+      "dom_suite": {
+        "total": 79,
+        "note": "Full suite before final targeted fixes; 9 sheet/runtime tests rerun afterward."
+      },
+      "live_check": {
+        "library_books": 13,
+        "sheet_config_equals_reader_preferences": true,
+        "button_contrast": 5.53,
+        "button_hover_contrast": 5.09,
+        "accent_on_subtle_contrast": 4.87
+      },
+      "independent_review": "Targeted GLM review identified and prompted fixes for sheet configuration changes, recovery and accent background. Not a full security audit.",
+      "visual_browser_check": false,
+      "remaining": [
+        "Real Safari and mobile visual acceptance",
+        "Reader protocol and duplicate semantic labels audit",
+        "Old configuration migrations",
+        "Retry initial reader preferences after sustained failure",
+        "Extreme custom theme contrast validation"
+      ]
+    },
+    "design_library_stage_2026_10_27": {
+      "changes": [
+        "Shared theme and breakpoint stylesheet refresh for workspace and reader",
+        "Library cover remains opening action; compact management button retains accessible label and dialog semantics",
+        "Unlabelled trash control hidden until initialized",
+        "Sticky navigation tracks measured header height"
+      ],
+      "python_suite": {
+        "total": 223,
+        "skipped": 1
+      },
+      "dom_suite": {
+        "total": 82,
+        "note": "Full suite followed by 34 focused DOM tests after final library and navigation changes."
+      },
+      "live_check": "13 existing books; theme, common, workspace and reader stylesheet endpoints returned 200 and sheet preferences matched. No user books modified.",
+      "visual_browser_check": false,
+      "visual_limitation": "Prior browser access denial remains; no Safari or mobile screenshot validation performed.",
+      "remaining": [
+        "Visual acceptance against Apple Books references at desktop and mobile sizes",
+        "Full design-system audit and all reader states",
+        "User font uploads and other open backlog items"
+      ]
+    },
+    "ui_component_inventory": {
+      "definition": "27 named visual component families, including variants; not a count of independent JS modules or DOM elements.",
+      "primitive_families": 12,
+      "composite_families": 15,
+      "entries": [
+        {
+          "id": "buttons",
+          "label": "Кнопки и ссылки действия",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "icons",
+          "label": "Векторные иконки и компактная кнопка",
+          "kind": "primitive",
+          "source": "static/app.js + static/components.css"
+        },
+        {
+          "id": "disclosure",
+          "label": "Раскрытие подробностей с вариантами по роли",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "text_inputs",
+          "label": "Текстовые поля и области",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "native_selects",
+          "label": "Списки выбора",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "field_labels",
+          "label": "Подписи полей",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "choices",
+          "label": "Флажки и переключатели",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "notices",
+          "label": "Уведомления и подсказки статуса",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "progress",
+          "label": "Индикатор прогресса",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "dialogs",
+          "label": "Общее окно",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "sheets",
+          "label": "Мобильная панель",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "highlight_colors",
+          "label": "Выбор цвета пометки",
+          "kind": "primitive",
+          "source": "static/components.css"
+        },
+        {
+          "id": "app_shell",
+          "label": "Шапка и навигация приложения",
+          "kind": "composite",
+          "source": "static/plugins/workspace.html"
+        },
+        {
+          "id": "segmented",
+          "label": "Сегментированные переключатели",
+          "kind": "composite",
+          "source": "static/style.css"
+        },
+        {
+          "id": "library_toolbar",
+          "label": "Поиск и вид библиотеки",
+          "kind": "composite",
+          "source": "static/plugins/workspace.html"
+        },
+        {
+          "id": "book_card",
+          "label": "Карточка книги и запасная обложка",
+          "kind": "composite",
+          "source": "static/library.mjs"
+        },
+        {
+          "id": "book_editor",
+          "label": "Редактор книги",
+          "kind": "composite",
+          "source": "static/library.mjs"
+        },
+        {
+          "id": "library_picker",
+          "label": "Быстрый выбор книги",
+          "kind": "composite",
+          "source": "static/library-picker.mjs"
+        },
+        {
+          "id": "settings",
+          "label": "Навигация и разделы настроек",
+          "kind": "composite",
+          "source": "static/plugins/workspace.js"
+        },
+        {
+          "id": "provider_card",
+          "label": "Карточка подключения и модели",
+          "kind": "composite",
+          "source": "static/plugins/workspace.js"
+        },
+        {
+          "id": "reader_toolbar",
+          "label": "Панель читалки",
+          "kind": "composite",
+          "source": "static/reader/ui.mjs"
+        },
+        {
+          "id": "reader_options",
+          "label": "Окно вида чтения",
+          "kind": "composite",
+          "source": "static/reader/index.html"
+        },
+        {
+          "id": "toc",
+          "label": "Оглавление и результаты поиска",
+          "kind": "composite",
+          "source": "static/reader/index.html"
+        },
+        {
+          "id": "bookmarks",
+          "label": "Быстрая закладка и список закладок",
+          "kind": "composite",
+          "source": "static/reader/bookmarks.mjs"
+        },
+        {
+          "id": "selection",
+          "label": "Меню выделения и его окно перевода",
+          "kind": "composite",
+          "source": "static/reader/selection-panel.mjs"
+        },
+        {
+          "id": "annotations",
+          "label": "Список и редактор пометок",
+          "kind": "composite",
+          "source": "static/reader/annotation-manager.mjs"
+        },
+        {
+          "id": "reader_scrubber",
+          "label": "Полоса перехода с отложенным предпросмотром",
+          "kind": "composite",
+          "source": "static/reader/ui.mjs + static/reader/reader.css"
+        }
+      ],
+      "theme_tokens": 47,
+      "runtime_geometry_tokens": 6
+    },
+    "ui_visible_redesign": {
+      "date": "2026-10-27",
+      "changes": [
+        "Desktop sidebar and mobile bottom navigation in a single DOM",
+        "Library title/search/view/trash hierarchy and cover shelf",
+        "Neutral theme from existing ui.theme; primary accent preserved",
+        "Header SVG icons with config-sourced accessible names",
+        "Shared dialog head/content/close across reader and library",
+        "Consolidated application and reader styles, removed footer duplication and model-card reuse in books",
+        "Native hidden states protected from author display rules"
+      ],
+      "python_suite": {
+        "total": 224,
+        "skipped": 1
+      },
+      "dom_suite": {
+        "total": 82,
+        "passed": 82,
+        "scope": "Full final DOM suite after review fixes."
+      },
+      "css_syntax": "All three stylesheets parsed with CSSOM",
+      "tokens": "No undefined CSS custom property references in owned UI sources; covered by test.",
+      "visual_browser_check": false,
+      "visual_limitation": "Prior browser access restriction remains; no actual Safari or device screenshots.",
+      "config_scope": "Only ui.theme neutral colors, radius and max_width changed; non-UI config unchanged.",
+      "original_files_sha256_matches": {
+        "matched": 13,
+        "registered": 13
+      },
+      "focused_python": {
+        "design": 9,
+        "ssot": 14
+      },
+      "independent_review": "Qwen initial cascade audit and GLM current redesign review; verified findings fixed. Not a rendered visual audit.",
+      "ui_lines": 2345,
+      "application_lines": 6227,
+      "core_lines": 983,
+      "before_application_lines": 6289,
+      "remaining": [
+        "Actual Safari and mobile visual acceptance",
+        "Full semantic label/migration audit remains in PLAN.md"
+      ]
+    },
+    "ui_compact_icons": {
+      "date": "2026-10-27",
+      "scope": "UI only; preserve translation engines and book data",
+      "changes": [
+        "Single SVG renderer/catalog in static/app.js, shared across header, selection, sheet controls and all generated dialog closes",
+        "Compact 5-action selection toolbar; color palette under a highlighter button; accessible names from configuration",
+        "Icon-only sheet close/expand/collapse with 44px minimum hit target derived from ui.theme.control_height; two sizes still from ui.sheets",
+        "Six configuration-driven settings groups: connections, device, translation/export, appearance, extensions, advanced; one editor per panel",
+        "Local model status and progress visible, technical details in native disclosure; preserve open state and keyboard focus across refresh; destructive action uses named trash icon"
+      ],
+      "dom_tests": {
+        "total": 84,
+        "passed": 84,
+        "fixture_checks": "Translation/copy/dismiss, selection palette and persisted annotations, all model action endpoints including error recovery, disclosure/focus persistence, sheet size and config changes. Test model requests are fixtures, not real model downloads."
+      },
+      "python_focused": {
+        "ssot": 14,
+        "design": 9,
+        "ui_contract": 6,
+        "passed": 29
+      },
+      "css_syntax": "Three configured stylesheets parsed with rrweb-cssom; hidden and shared token contracts tested",
+      "independent_review": {
+        "served_model": "glm/glm-5.3-flash",
+        "thread": "ask-1027-ea53bd",
+        "scope": "Source review; no real browser claims. Assertions about minimum hit area independently checked against validated theme range."
+      },
+      "executor": "DeepSeek executor returned 401; main session implemented under prior user permission for executor failure",
+      "live_service": {
+        "service": {
+          "settings_title": "Настройки",
+          "settings_groups": [
+            "Подключения",
+            "На устройстве",
+            "Перевод и экспорт",
+            "Внешний вид",
+            "Расширения",
+            "Дополнительно"
+          ]
+        },
+        "models": {
+          "listed": 5,
+          "installed": 2,
+          "running": false
+        },
+        "library_count": 13,
+        "assets": {
+          "/app.js": 200,
+          "/components.css": 200,
+          "/style.css": 200,
+          "/workspace.js": 200,
+          "/reader/selection.mjs": 200,
+          "/reader/reader.css": 200,
+          "/sheets.mjs": 200
+        },
+        "originals": {
+          "matched": 13,
+          "registered": 13
+        }
+      },
+      "visual_verification": false,
+      "visual_limitation": "User supplied screenshots were the design input. Earlier explicit localhost browser-tool restriction remains; no bypass attempted. Safari/mobile rendering and physical tap geometry remain unverified.",
+      "metrics": {
+        "application_lines": 6247,
+        "core_lines": 997,
+        "plugin_lines": 5250,
+        "ui_lines": 2365,
+        "config_lines": 1470,
+        "tests_lines": 6308,
+        "compact_icons_delta": {
+          "application_lines": 20,
+          "core_lines": 14,
+          "plugin_lines": 6,
+          "ui_lines": 20,
+          "config_lines": 5,
+          "tests_lines": 55
+        }
+      }
+    },
+    "independent_ssot_ui_audit": {
+      "date": "2026-10-27",
+      "scope": "All own service/plugin/UI source files across complementary read-only roles; no claim that source review proves every runtime state",
+      "audited_source_files": [
+        "bookbridge/__init__.py",
+        "bookbridge/annotations.py",
+        "bookbridge/archives.py",
+        "bookbridge/auth.py",
+        "bookbridge/bookmarks.py",
+        "bookbridge/core_contract.py",
+        "bookbridge/covers.py",
+        "bookbridge/design.py",
+        "bookbridge/documents.py",
+        "bookbridge/exporters.py",
+        "bookbridge/extensions.py",
+        "bookbridge/jobs.py",
+        "bookbridge/library.py",
+        "bookbridge/model_manager.py",
+        "bookbridge/plugin_worker.py",
+        "bookbridge/plugins.py",
+        "bookbridge/providers.py",
+        "bookbridge/quality.py",
+        "bookbridge/reader_books.py",
+        "bookbridge/reader_settings.py",
+        "bookbridge/server.py",
+        "bookbridge/settings.py",
+        "bookbridge/ui.py",
+        "bookbridge/workspace_api.py",
+        "extensions/text-tools/bookbridge_text_tools.py",
+        "static/app.js",
+        "static/components.css",
+        "static/library-picker.mjs",
+        "static/library.mjs",
+        "static/plugins/workspace.html",
+        "static/plugins/workspace.js",
+        "static/reader/anchors.mjs",
+        "static/reader/annotation-manager.mjs",
+        "static/reader/annotations.mjs",
+        "static/reader/bookmarks.mjs",
+        "static/reader/epub-reader.mjs",
+        "static/reader/index.html",
+        "static/reader/loader.mjs",
+        "static/reader/navigation.mjs",
+        "static/reader/reader.css",
+        "static/reader/reader.mjs",
+        "static/reader/selection-panel.mjs",
+        "static/reader/selection.mjs",
+        "static/reader/ui.mjs",
+        "static/sheets-loader.mjs",
+        "static/sheets.mjs",
+        "static/style.css"
+      ],
+      "roles": [
+        {
+          "role": "Architecture/configuration",
+          "model": "qwen/qwen3.8-max",
+          "thread": "ask-1027-17df7f"
+        },
+        {
+          "role": "UX/components",
+          "model": "glm/glm-5.3-flash",
+          "thread": "ask-1027-046989"
+        },
+        {
+          "role": "Adversarial functional recheck",
+          "model": "qwen/qwen3.8-max",
+          "thread": "ask-1027-43ae41"
+        },
+        {
+          "role": "Security/archive and plugin boundary",
+          "model": "glm/glm-5.3-flash",
+          "thread": "ask-1027-862b43"
+        },
+        {
+          "role": "Remaining source/plugin audit",
+          "model": "glm/glm-5.3-flash",
+          "thread": "ask-1027-ea7fd5"
+        },
+        {
+          "role": "Export diff recheck",
+          "model": "qwen/qwen3.8-max",
+          "thread": "ask-1027-301db0"
+        }
+      ],
+      "executor": "DeepSeek code executor returned401. Main session implemented under existing user permission for executor failure; reviewers did not implement.",
+      "changes": [
+        "One ZIP limit contract used by config, reader preparation and extraction with security ceilings preserved",
+        "Numeric form binding uses the existing ui.fields paths; removed eight manual read/write mappings",
+        "One server font registry with validated config labels; removed duplicated HTML option enum",
+        "Quality checkbox moved to its quality settings panel; jobs use saved configuration; unsaved draft cannot silently affect translation",
+        "Connection parameters and appearance sizing in native disclosures; no duplicate controls created",
+        "Shared summary primitive, responsive settings fields, content-only dialog scrolling, visible status footer, shared role-based close controls",
+        "Reader toolbar/close icons and library view icons use one renderer; contextual help labels use ui.help titles, with text/title validation",
+        "Three missing export font defaults now use layout.font_size; DOCX preserves large original sizes",
+        "DjVu export uses unique temporary directory and closes intermediate PDF even on encoder failure; cleanup tested with actual c44/djvm",
+        "Removed redundant ID-specific sheet close selectors and reader overflow overrides; shared dialog roles own scrolling",
+        "Added missing test-text accessible name and consolidated quality help into its single settings panel"
+      ],
+      "rejected_review_suggestions": [
+        {
+          "suggestion": "Remove localhost or metadata/gesture security ceilings",
+          "reason": "Chosen values are already configurable within guards; network exposure is a separate authenticated deployment feature."
+        },
+        {
+          "suggestion": "Derive required reader label keys from the label object itself",
+          "reason": "That would make missing required labels impossible to reject; required-key schema is a contract, not duplicate UI text."
+        },
+        {
+          "suggestion": "Exclude shared CSS from core to meet budget",
+          "reason": "Would only reclassify code; protected boundary unchanged."
+        },
+        {
+          "suggestion": "Rename pause because route is called cancel",
+          "reason": "Verified jobs.cancel sets paused and preserves completed work, so pause wording is accurate."
+        },
+        {
+          "suggestion": "Delete offline language pair controls",
+          "reason": "Installing a language package and choosing a document translation pair are different tasks; they share one option catalog."
+        },
+        {
+          "suggestion": "Treat unsaved quality draft as saved job policy",
+          "reason": "Native modal/settings Save semantics are deliberate and covered by tests."
+        },
+        {
+          "suggestion": "New ChatGPT editor is empty",
+          "reason": "It contains name, type and Save; selecting the created connection then exposes account sign-in. No real ChatGPT login verified."
+        }
+      ],
+      "research": [
+        {
+          "url": "https://developer.apple.com/design/human-interface-guidelines/sheets",
+          "decision": "Scoped tasks in sheets; keep one primary workspace and compact related actions."
+        },
+        {
+          "url": "https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts",
+          "decision": "Existing list/detail desktop settings and compact single-pane navigation fit the adaptive pattern."
+        },
+        {
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "decision": "Keep programmatic labels when visible labels become icons; contextual help names."
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG21/Understanding/target-size/",
+          "decision": "Keep configured controls at44 CSS pixels minimum; compact visuals do not mean smaller touch targets."
+        },
+        {
+          "url": "https://www.radix-ui.com/primitives",
+          "decision": "Accessible React primitives; replacing the current vanilla UI would require React integration. Not added without an isolated proof."
+        },
+        {
+          "url": "https://opensource.adobe.com/spectrum-web-components/",
+          "decision": "Framework-independent Lit-based component candidate; evaluate an isolated plugin only if native controls fail acceptance."
+        },
+        {
+          "url": "https://github.com/johnfactotum/foliate-js/blob/main/README.md",
+          "decision": "Small modular MIT reader adapter candidate; upstream API explicitly unstable and PDF adapter experimental. Existing PDF.js/EPUB.js retained."
+        },
+        {
+          "url": "https://github.com/readest/readest/blob/main/README.md",
+          "decision": "Reading/library feature and UX reference; not imported as a replacement application."
+        }
+      ],
+      "tests": {
+        "python_full": {
+          "total": 232,
+          "passed": 231,
+          "skipped": 1,
+          "result": "OK",
+          "scope": "Entire Python suite after export fixes; subsequent copy/help-only edits covered by UI contract/settings DOM checks."
+        },
+        "dom_final": {
+          "total": 84,
+          "passed": 84
+        },
+        "focused_after_help_validation": {
+          "ssot": 17,
+          "design": 9,
+          "result": "OK"
+        },
+        "css": "Configured stylesheets parse with CSSOM; final shared scroll selectors inspected as source.",
+        "real_export_cases": [
+          "Generated PDF missing-style text17pt",
+          "Generated DOCX default30pt and explicit source32pt",
+          "Actual DjVu export cleanup",
+          "Encoder failure cleanup"
+        ],
+        "final_ui_contract": 6
+      },
+      "live": {
+        "service": "running",
+        "fonts": [
+          "system",
+          "humanist",
+          "serif"
+        ],
+        "font_labels_match": true,
+        "library_count": 13,
+        "local_models": {
+          "listed": 5,
+          "installed": 2
+        },
+        "provider": {
+          "id": "offline",
+          "type": "argos",
+          "model": "",
+          "local": true,
+          "managed": null
+        },
+        "reader": {
+          "mode": "pages",
+          "spread": "auto"
+        },
+        "assets": {
+          "/app.js": 200,
+          "/components.css": 200,
+          "/style.css": 200,
+          "/workspace.js": 200,
+          "/reader/ui.mjs": 200,
+          "/reader/selection.mjs": 200,
+          "/sheets.mjs": 200
+        },
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "reader_preparation": [
+          {
+            "source_format": "fb2",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 572387,
+            "zip_magic": true
+          },
+          {
+            "source_format": "txt",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 2118,
+            "zip_magic": true
+          }
+        ]
+      },
+      "real_local_translations": [
+        {
+          "source": "en",
+          "target": "ru",
+          "translation": "Книга находится на столе.",
+          "seconds": 1.16,
+          "model": "",
+          "warnings": []
+        },
+        {
+          "source": "ru",
+          "target": "en",
+          "translation": "The book is on the table.",
+          "seconds": 0.85,
+          "model": "",
+          "warnings": []
+        }
+      ],
+      "non_ui_config_unchanged": {
+        "app": true,
+        "translation": true,
+        "layout": true,
+        "providers": true,
+        "oauth": true,
+        "offline": true,
+        "formats": true,
+        "languages": true,
+        "quality": true,
+        "runtime": true,
+        "model_catalog": true,
+        "language_names": true,
+        "plugins": true,
+        "integrations": true
+      },
+      "visual_acceptance": false,
+      "visual_limitation": "Prior explicit browser-tool prohibition on localhost remains. User references guided design; no Safari/iPhone/Android rendering, touch geometry or UI latency measurements were fabricated.",
+      "remaining": "Safari/macOS/iPhone/Android visual acceptance, physical touch geometry and long-book latency; legacy config migrations, protocol/localization, third-party sandbox and schema-generated plugin forms remain open in PLAN.md.",
+      "metrics": {
+        "application_lines": 6253,
+        "application_bytes": 452949,
+        "core_lines": 999,
+        "plugin_lines": 5254,
+        "ui_lines": 2375,
+        "config_lines": 1473,
+        "tests_lines": 6394,
+        "independent_audit_delta": {
+          "application_lines": 6,
+          "application_bytes": -660,
+          "core_lines": 2,
+          "plugin_lines": 4,
+          "ui_lines": 10,
+          "config_lines": 3,
+          "tests_lines": 86
+        }
+      },
+      "component_families": {
+        "before": 25,
+        "after": 26,
+        "note": "Named visual families, not separate JS modules"
+      },
+      "icon_catalog": {
+        "before": 11,
+        "after": 18
+      },
+      "static_workspace_fields": {
+        "before": 39,
+        "after": 39
+      },
+      "export_review_note": "GLM secondary export review stalled; cancellation requested. Qwen independent diff review completed; session verified generated outputs."
+    },
+    "independent_code_reduction": {
+      "date": "2026-10-27",
+      "scope": "Independent whole-service reduction audit; preserve functionality, original books, local translation and security guards. No minification, engine replacement or code moved out of accounting.",
+      "independent_workers": [
+        {
+          "role": "UI duplication and feasibility; regression review",
+          "served_model": "qwen/qwen3.8-max",
+          "result": "Shared controls/persistence/TOC accepted; reviewer retracted incorrect missing Home/End claim after checking callbacks and test."
+        },
+        {
+          "role": "Whole service/plugin duplication; backend correctness and security review",
+          "served_model": "glm/glm-5.3-flash",
+          "result": "Checksum, preview route and activity bookkeeping changes accepted. Unified provider warning text is intentional; no tests depend on previous Argos-specific text."
+        }
+      ],
+      "executor_fallback": "DeepSeek hub_code failed HTTP401 without editing. User previously authorized self implementation on executor failure.",
+      "changes": [
+        "One reader input implementation bound to PDF viewport, outer document and EPUB sandbox chapter documents, with cleanup and configuration thresholds.",
+        "One reader preference POST/echo check; engine-specific apply/rollback preserved.",
+        "One textContent-based nested TOC renderer; safe href validation stays in EPUB adapter.",
+        "EPUB search results appended inside existing dialog-content scroll region.",
+        "Manual SHA256 loops replaced by standard streaming file_digest; original-path hashing uses settings.file_sha256, model GGUF magic/hash stay on same open stream.",
+        "One model inference activity context for remote and Argos calls, preserving language-pair keys, counters, timing and failure propagation.",
+        "PDF original/output preview share render path; output-ready and PDF guards preserved.",
+        "Kernel source ownership remains tested; 1000 lines is advisory per latest user instruction."
+      ],
+      "tests": {
+        "python": {
+          "total": 236,
+          "passed": 235,
+          "skipped": 1,
+          "failed": 0
+        },
+        "dom": {
+          "passed": 88,
+          "failed": 0
+        },
+        "new_cases": [
+          "empty and multi-buffer file SHA and unchanged bytes",
+          "model GGUF magic, full digest and verification marker",
+          "concurrent inference counter and empty response error release without prompt logging",
+          "offline language pair status and incomplete translation rejection",
+          "input typing/modifiers/boundaries and unbind",
+          "runtime gesture thresholds and pending pointer cleanup",
+          "inert TOC labels, disabled destinations and error visibility",
+          "preference POST body/echo, empty and failed responses"
+        ],
+        "sandbox_note": "Initial library target test could not bind a temporary server inside sandbox; full suite rerun with approved local networking succeeded."
+      },
+      "live": {
+        "service": "running",
+        "fonts": [
+          "system",
+          "humanist",
+          "serif"
+        ],
+        "font_labels_match": true,
+        "library_count": 13,
+        "local_models": {
+          "listed": 5,
+          "installed": 2
+        },
+        "provider": {
+          "id": "offline",
+          "type": "argos",
+          "model": "",
+          "local": true,
+          "managed": null
+        },
+        "reader": {
+          "mode": "pages",
+          "spread": "auto"
+        },
+        "assets": {
+          "/app.js": 200,
+          "/components.css": 200,
+          "/style.css": 200,
+          "/workspace.js": 200,
+          "/reader/ui.mjs": 200,
+          "/reader/selection.mjs": 200,
+          "/sheets.mjs": 200
+        },
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "reader_preparation": [
+          {
+            "source_format": "fb2",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 572387,
+            "zip_magic": true
+          },
+          {
+            "source_format": "txt",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 2118,
+            "zip_magic": true
+          }
+        ]
+      },
+      "real_translations": [
+        {
+          "source": "en",
+          "target": "ru",
+          "text": "The book is on the table.",
+          "result": {
+            "translation": "Книга находится на столе.",
+            "seconds": 0.96,
+            "characters_per_second": 26.17,
+            "provider": "offline",
+            "model": "",
+            "warnings": [],
+            "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+          },
+          "elapsed_seconds": 1.0
+        },
+        {
+          "source": "ru",
+          "target": "en",
+          "text": "Книга лежит на столе.",
+          "result": {
+            "translation": "The book is on the table.",
+            "seconds": 1.94,
+            "characters_per_second": 10.81,
+            "provider": "offline",
+            "model": "",
+            "warnings": [],
+            "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+          },
+          "elapsed_seconds": 1.99
+        }
+      ],
+      "metrics": {
+        "before": {
+          "application_lines": 6253,
+          "application_bytes": 452949,
+          "core_lines": 999,
+          "plugin_lines": 5254,
+          "ui_lines": 2375,
+          "config_lines": 1473,
+          "tests_lines": 6394,
+          "ui_bytes": 199631
+        },
+        "after": {
+          "application_lines": 6197,
+          "application_bytes": 450417,
+          "core_lines": 1003,
+          "plugin_lines": 5194,
+          "ui_lines": 2344,
+          "ui_bytes": 198113,
+          "config_lines": 1473,
+          "tests_lines": 6523
+        },
+        "delta": {
+          "application_lines": -56,
+          "application_bytes": -2532,
+          "core_lines": 4,
+          "plugin_lines": -60,
+          "ui_lines": -31,
+          "config_lines": 0,
+          "tests_lines": 129,
+          "ui_bytes": -1518
+        },
+        "javascript_structure": {
+          "method": "Acorn ECMAScript parser: lexical tokens, statements excluding blocks/empty statements, and function nodes; no minification. Functions include callbacks.",
+          "before": {
+            "lines": 1920,
+            "bytes": 137377,
+            "tokens": 36473,
+            "statements": 3119,
+            "functions": 484
+          },
+          "after": {
+            "lines": 1889,
+            "bytes": 135859,
+            "tokens": 36062,
+            "statements": 3048,
+            "functions": 493
+          },
+          "delta": {
+            "lines": -31,
+            "bytes": -1518,
+            "tokens": -411,
+            "statements": -71,
+            "functions": 9
+          }
+        },
+        "visual_component_families": 26,
+        "shared_helper_code_counted": true
+      },
+      "feasibility": {
+        "tenfold_reduction": "No demonstrated design preserving current scope and guards. Both audits reject an evidence-free promise. Existing native dialogs, shared tokens and PDF.js/EPUB.js already provide external reuse.",
+        "further_reduction": "Prototype settings generation from existing schema, one section first, with all39 fields preserved and net bytes/statements measured. Added to the single open queue.",
+        "not_applied": [
+          "Generic CRUD framework: different schemas, validation and options gating; net savings unproven.",
+          "Common EPUB parser: existing readers/extractors/covers have different security and failure policies; no forced unification.",
+          "Whitespace compression or reclassifying code as config/vendor to lower reported lines."
+        ]
+      },
+      "visual_browser_check": false,
+      "visual_limitation": "Previous localhost browser-tool denial remains. No bypass, Safari/mobile rendering or gesture acceptance claimed. DOM tests use actual source and fixtures, not browser visual verification.",
+      "real_paid_provider_check": false,
+      "remaining": "Safari/mobile visual acceptance and next schema-form prototype; ChatGPT/Gemini real subscription/API generation remains in PLAN, not verified by mock tests."
+    },
+    "compact_reader_and_repaint": {
+      "date": "2026-10-27",
+      "scope": "Compact reader chrome and annotation editor; startup/reopen/poll repaint fixes; immediate highlights with queued persistence.",
+      "visual_reference": "User-provided screenshots at17:16,17:17,17:19; no actual browser rendering access.",
+      "changes": [
+        "Mobile reader uses one nonwrapping strip with square shared icons and compact centered page input, replacing forced four-column/two-row grid. Scroll fallback retained for large controls/narrow viewport.",
+        "Preview title and original/translation metadata share one row; long title ellipsized and full text available via title.",
+        "Read view removes empty page heading and mobile side gutters to preserve book width.",
+        "Mobile sheets move the existing h2 into close/title/size bar, restoring same node on desktop, disable and disposal; removed sheets release records.",
+        "One swatch component for selection and notes editor, single checked mark, no forced swatch focus or concentric selection borders. Touch target still configured control_height (44px default).",
+        "Annotation editor:3row textarea, compact footer with accessible Back/Delete icons and labelled Save.",
+        "Selection palette paints optimistically and clears native selection/menu immediately. FIFO persistence retains rapid changes; failed operations roll back and later pending changes replay over confirmed state.",
+        "Initial configured screen/input/title rendered before state request. First state response no longer refetches already-current styles; actual theme changes still propagate.",
+        "Stale state responses ignored. Unchanged history and library retain DOM/focus. Reopening same live source book preserves reader unless reader config changed or visible error requires retry.",
+        "Initial reader icon dimensions reserved and shared icons installed before preferences fetch.",
+        "Removed redundant reader icon padding overrides, so configured larger icon spacing still fits shared44px controls."
+      ],
+      "shared_sources": {
+        "styles": [
+          "static/components.css",
+          "static/reader/reader.css",
+          "static/style.css"
+        ],
+        "icon_catalog": "static/app.js",
+        "theme": "config.json ui.theme",
+        "panels": "static/sheets.mjs",
+        "annotations": "static/reader/annotations.mjs",
+        "initial_view": "config.json ui.default_view/default_input and ui.navigation"
+      },
+      "independent_reviews": [
+        {
+          "served_model": "glm/glm-5.3-flash",
+          "scope": "Compact CSS, startup styles, SSR escaping, stale refresh guard, unchanged DOM and live book reuse",
+          "result": "No confirmed regression; visual layout not claimed. Reviewer corrected earlier overbroad iframe/page-turn claim."
+        },
+        {
+          "served_model": "qwen/qwen3.8-max",
+          "scope": "FIFO annotations, reload/destroy; mobile title ownership and transport flag",
+          "result": "PASS after reviewer retracted claimed revision-wrap race. Session added a deferred stale reload regression test, which passed."
+        }
+      ],
+      "worker_limitations": "Large Qwen UI audit and later GLM queue review stalled and were cancelled. Short focused Qwen reviews completed. DeepSeek executors failed401 without edits; user-authorized self implementation used. DeepSeek availability probe failed502 and served GLM fallback, which is not counted as a DeepSeek review.",
+      "tests": {
+        "python_full": {
+          "total": 237,
+          "passed": 236,
+          "skipped": 1,
+          "failed": 0
+        },
+        "after_final_metadata_change": {
+          "design": 10,
+          "ssot": 17
+        },
+        "transport_targeted": {
+          "server": 20,
+          "preview": 7
+        },
+        "dom_full_before_last_added_reload_case": 92,
+        "additional_deferred_reload_case": "passed; previous reload cannot overwrite a subsequently confirmed mark",
+        "key_assertions": [
+          "before-network highlight paint and failure rollback",
+          "latest rapid color preserved across earlier error",
+          "remove rollback and disposal releases pending promises",
+          "single h2 identity across mobile/desktop/disable/remove/reinsert",
+          "no redundant first CSS reload",
+          "live iframe identity retained",
+          "unchanged cards/history retain focus",
+          "stale refresh cannot restore previous config",
+          "initial screen/input/heading follow configured navigation"
+        ],
+        "dom_final": {
+          "passed": 93,
+          "failed": 0
+        }
+      },
+      "live": {
+        "service": "running",
+        "fonts": [
+          "system",
+          "humanist",
+          "serif"
+        ],
+        "font_labels_match": true,
+        "library_count": 13,
+        "local_models": {
+          "listed": 5,
+          "installed": 2
+        },
+        "provider": {
+          "id": "offline",
+          "type": "argos",
+          "model": "",
+          "local": true,
+          "managed": null
+        },
+        "reader": {
+          "mode": "pages",
+          "spread": "auto"
+        },
+        "assets": {
+          "/app.js": 200,
+          "/components.css": 200,
+          "/style.css": 200,
+          "/workspace.js": 200,
+          "/reader/ui.mjs": 200,
+          "/reader/selection.mjs": 200,
+          "/sheets.mjs": 200
+        },
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "reader_preparation": [
+          {
+            "source_format": "fb2",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 572387,
+            "zip_magic": true
+          },
+          {
+            "source_format": "txt",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 2118,
+            "zip_magic": true
+          }
+        ]
+      },
+      "performance": {
+        "before_transport": {
+          "scope": "Warm local HTTP JSON API latency; not browser paint/frame timing",
+          "latency_ms": {
+            "/api/state": {
+              "samples": [
+                212.74,
+                201.09,
+                207.3,
+                199.56,
+                284.06
+              ],
+              "median": 207.3
+            },
+            "/api/library": {
+              "samples": [
+                48.43,
+                48.47,
+                46.61,
+                45.53,
+                44.59
+              ],
+              "median": 46.61
+            },
+            "/api/reader/preferences": {
+              "samples": [
+                56.47,
+                49.08,
+                53.86,
+                42.25,
+                44.21
+              ],
+              "median": 49.08
+            }
+          },
+          "translations": [
+            {
+              "source": "en",
+              "target": "ru",
+              "text": "The book is on the table.",
+              "translation": "Книга находится на столе.",
+              "seconds": 1.03,
+              "warnings": []
+            },
+            {
+              "source": "ru",
+              "target": "en",
+              "text": "Книга лежит на столе.",
+              "translation": "The book is on the table.",
+              "seconds": 0.57,
+              "warnings": []
+            }
+          ]
+        },
+        "transport_experiment": {
+          "scope": "Warm local HTTP JSON API latency; not browser paint/frame timing",
+          "latency_ms": {
+            "/api/state": {
+              "samples": [
+                206.76,
+                204.27,
+                196.65,
+                320.12,
+                216.67
+              ],
+              "median": 206.76
+            },
+            "/api/library": {
+              "samples": [
+                46.48,
+                43.74,
+                49.15,
+                47.35,
+                48.33
+              ],
+              "median": 47.35
+            },
+            "/api/reader/preferences": {
+              "samples": [
+                42.46,
+                45.02,
+                46.58,
+                49.96,
+                45.23
+              ],
+              "median": 45.23
+            }
+          },
+          "translations": [
+            {
+              "source": "en",
+              "target": "ru",
+              "text": "The book is on the table.",
+              "translation": "Книга находится на столе.",
+              "seconds": 0.92,
+              "warnings": []
+            },
+            {
+              "source": "ru",
+              "target": "en",
+              "text": "Книга лежит на столе.",
+              "translation": "The book is on the table.",
+              "seconds": 0.57,
+              "warnings": []
+            }
+          ]
+        },
+        "decision": "TCP_NODELAY showed no material improvement (state207.3→206.76ms median), so the flag was reverted. No browser FPS/paint speedup is claimed from HTTP timings.",
+        "verified_avoided_work": {
+          "first_state_extra_style_reloads": {
+            "before": 3,
+            "after": 0
+          },
+          "unchanged_library_or_history_rebuilds": "zero after signature check",
+          "live_book_reopen_iframe_replacement": "zero on cache hit"
+        }
+      },
+      "metrics": {
+        "before": {
+          "application_lines": 6197,
+          "application_bytes": 450417,
+          "core_lines": 1003,
+          "plugin_lines": 5194,
+          "ui_lines": 2344,
+          "ui_bytes": 198113,
+          "tests_lines": 6523,
+          "config_lines": 1473
+        },
+        "after": {
+          "application_lines": 6221,
+          "application_bytes": 454347,
+          "core_lines": 1015,
+          "plugin_lines": 5206,
+          "ui_lines": 2364,
+          "ui_bytes": 201511,
+          "tests_lines": 6603,
+          "config_lines": 1473
+        },
+        "delta": {
+          "application_lines": 24,
+          "application_bytes": 3930,
+          "core_lines": 12,
+          "plugin_lines": 12,
+          "ui_lines": 20,
+          "ui_bytes": 3398,
+          "tests_lines": 80,
+          "config_lines": 0
+        },
+        "component_families": 26,
+        "icon_catalog_entries": 20,
+        "new_runtime_dependencies": 0,
+        "configuration_unchanged": true
+      },
+      "visual_browser_check": false,
+      "limitations": [
+        "Previous browser-tool denial remains; no bypass. Safari/mobile visual acceptance, actual paint/frame timings and real engine mode-change profiling remain open in PLAN.",
+        "Paid ChatGPT/Gemini generation not retested here; local Argos translation verified."
+      ]
+    },
+    "selection_position_and_direct_colors": {
+      "date": "2026-10-27",
+      "request": "Avoid covering selected text when possible and expose one-click highlight colors.",
+      "changes": [
+        "Menu placement uses ALL visible projected line rectangles; tries above, below and sides, then bounded least-overlap fallback among eight candidates.",
+        "Menu respects book viewport, visual viewport and visible portion of the hosting app iframe. Measured size and spacing from theme tokens replace fixed fallback dimensions.",
+        "Configured color palette is immediately visible for a valid source anchor. Removed intermediate highlight toggle; existing optimistic FIFO persistence unchanged.",
+        "Chapter/host scrolling and visual viewport changes reposition the menu; hide/discard releases chapter/host handlers, bfcache keeps handlers.",
+        "Shared CSS constrains oversized menu to viewport with scrolling and preserves configured touch targets."
+      ],
+      "independent_review": {
+        "served_model": "qwen/qwen3.8-max",
+        "result": "PASS after session verified and reviewer retracted unsupported coordinate/bfcache claims. Added explicit bfcache lifecycle test.",
+        "executor": "DeepSeek hub_code failed401 without edits; previously authorized self implementation used."
+      },
+      "tests": {
+        "dom_full": {
+          "passed": 97,
+          "failed": 0
+        },
+        "design": 10,
+        "ssot": 17,
+        "focused_position_after_bfcache_assertion": 4,
+        "coverage": [
+          "multiline screenshot regression",
+          "top/bottom/side/edge placement",
+          "offscreen lines and no geometry",
+          "full-screen selection fallback",
+          "EPUB chapter offsets",
+          "visual and host viewport clipping",
+          "scroll updates and listener cleanup",
+          "bfcache retention",
+          "palette immediately visible and one-click save",
+          "current color pressed state",
+          "selection/menu clear before awaited persistence",
+          "existing optimistic queue and rollback regressions"
+        ]
+      },
+      "live": {
+        "service": "running",
+        "library_count": 13,
+        "assets": {
+          "/reader/selection.mjs": 200,
+          "/reader/anchors.mjs": 200,
+          "/reader/reader.css": 200,
+          "/components.css": 200
+        },
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        }
+      },
+      "metrics": {
+        "before": {
+          "application_lines": 6221,
+          "application_bytes": 454347,
+          "core_lines": 1015,
+          "plugin_lines": 5206,
+          "ui_lines": 2364,
+          "ui_bytes": 201511,
+          "config_lines": 1473,
+          "tests_lines": 6603
+        },
+        "after": {
+          "application_lines": 6248,
+          "application_bytes": 457440,
+          "core_lines": 1015,
+          "plugin_lines": 5233,
+          "ui_lines": 2391,
+          "ui_bytes": 204604,
+          "config_lines": 1473,
+          "tests_lines": 6653
+        },
+        "delta": {
+          "application_lines": 27,
+          "application_bytes": 3093,
+          "core_lines": 0,
+          "plugin_lines": 27,
+          "ui_lines": 27,
+          "ui_bytes": 3093,
+          "config_lines": 0,
+          "tests_lines": 50
+        },
+        "runtime_source_files": 47,
+        "new_runtime_dependencies": 0,
+        "configuration_unchanged": true
+      },
+      "visual_browser_check": false,
+      "limitations": [
+        "Prior localhost browser tool denial remains; actual Safari/mobile visual acceptance is open in PLAN. Screenshot is user-supplied reference, not after-change browser proof.",
+        "Coordinate contract matches current borderless, untransformed reader/chapter iframes; arbitrary CSS scale/rotation of embedded readers is not supported/tested.",
+        "When selected text fills available space, overlap cannot always be avoided; fallback minimizes area among tested candidates."
+      ]
+    },
+    "ui_load_performance": {
+      "date": "2026-10-27",
+      "scope": "Actual local HTTP JSON and static revalidation; no browser rendering/paint measurement",
+      "before": {
+        "/api/state": {
+          "samples": [
+            223.22,
+            300.97,
+            209.18,
+            372.12,
+            484.79,
+            206.63,
+            173.78
+          ],
+          "median": 223.22,
+          "bytes": 64569
+        },
+        "/api/library": {
+          "samples": [
+            38.91,
+            50.36,
+            49.57,
+            47.85,
+            50.22,
+            51.3,
+            46.35
+          ],
+          "median": 49.57,
+          "bytes": 4995
+        },
+        "/api/reader/preferences": {
+          "samples": [
+            41.08,
+            41.51,
+            40.15,
+            40.96,
+            41.01,
+            51.66,
+            53.12
+          ],
+          "median": 41.08,
+          "bytes": 6189
+        },
+        "/api/local": {
+          "samples": [
+            57.11,
+            53.96,
+            53.55,
+            45.95,
+            104.77,
+            106.17,
+            142.1
+          ],
+          "median": 57.11,
+          "bytes": 1849
+        }
+      },
+      "after": {
+        "/api/state": {
+          "samples": [
+            36.63,
+            44.41,
+            36.16,
+            35.6,
+            35.87,
+            38.06,
+            35.9
+          ],
+          "median": 36.16,
+          "bytes": 64569
+        },
+        "/api/library": {
+          "samples": [
+            21.01,
+            21.33,
+            20.19,
+            20.54,
+            20.96,
+            20.26,
+            20.35
+          ],
+          "median": 20.54,
+          "bytes": 5050
+        },
+        "/api/reader/preferences": {
+          "samples": [
+            22.39,
+            22.22,
+            20.92,
+            20.71,
+            21.04,
+            20.7,
+            20.69
+          ],
+          "median": 20.92,
+          "bytes": 6189
+        },
+        "/api/local": {
+          "samples": [
+            25.9,
+            27.66,
+            26.66,
+            25.64,
+            26.33,
+            26.15,
+            27.89
+          ],
+          "median": 26.33,
+          "bytes": 1849
+        }
+      },
+      "registry_validations_per_request": {
+        "before": 8,
+        "after": 1
+      },
+      "implementation": [
+        "request-scoped validated plugin context; no persistent permission/config/auth cache",
+        "static content ETag private,no-cache; HTML/API/books/auth remain no-store",
+        "ordered deferred startup scripts",
+        "unchanged accounts/languages/model DOM retained; shared pending model reads with mutation/stale-response guards"
+      ],
+      "static_revalidation": {
+        "/ui-data.js": {
+          "bytes": 17392,
+          "etag": "\"63a468bb72431bda2a76f0b8c83566c132a46cd50b79dec02f7c4fe846cfc3bf\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 20.97,
+          "revalidate_ms": 21.1,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/workspace.js": {
+          "bytes": 53323,
+          "etag": "\"e0b1cb11b5c2029b642e5a148f9c960e0eb0cc1746d679787b76b2efdcf5111b\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 21.2,
+          "revalidate_ms": 20.74,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/app.js": {
+          "bytes": 4555,
+          "etag": "\"b744f14009306a4d8fa0f7096972607b732ea98eacd6b2405e27ffe84bdfa2fb\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 20.06,
+          "revalidate_ms": 20.3,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/library.mjs": {
+          "bytes": 11029,
+          "etag": "\"e49fbb7a0b8978577eb37214e5e6db95d47f848f58681603b35f70d608444604\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 19.77,
+          "revalidate_ms": 19.94,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/reader/epub-reader.mjs": {
+          "bytes": 18991,
+          "etag": "\"f5f6ee9edc5082c877fa76bbf9eee9ab109da830b14777c96038ca0e89fffa6d\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 35.9,
+          "revalidate_ms": 56.37,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/reader/pdfjs/legacy/build/pdf.mjs": {
+          "bytes": 1069549,
+          "etag": "\"bc51f4874a66e3853189cb5d50aba4b3096afa83ed433b885d293a3d94583cdc\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 56.84,
+          "revalidate_ms": 49.31,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/reader/pdfjs/legacy/build/pdf.worker.mjs": {
+          "bytes": 2418244,
+          "etag": "\"bb422f60804477de4a0b09091d8347a916a387755ed1cbad24ccaec1d09c78bf\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 49.89,
+          "revalidate_ms": 36.17,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/theme.css": {
+          "bytes": 1383,
+          "etag": "\"6590291474694edcd3ccf59e4ee27c3a22a89d4efa506f2e625d7f7eb0576a79\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 30.6,
+          "revalidate_ms": 58.25,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/components.css": {
+          "bytes": 8765,
+          "etag": "\"5d0809f01a6e4ce5a3c6ee5cbd1927628eef22dd94ff29840dea052505ef3e66\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 77.17,
+          "revalidate_ms": 31.84,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        },
+        "/style.css": {
+          "bytes": 26437,
+          "etag": "\"7c4e738dcbac0b691bf766a057b5b62f65bd5d2ceb411aead09383647e8154f7\"",
+          "cache_control": "private, no-cache",
+          "first_response_ms": 29.15,
+          "revalidate_ms": 22.79,
+          "repeat_status": 304,
+          "repeat_body_bytes": 0
+        }
+      },
+      "translations": [
+        {
+          "source": "en",
+          "target": "ru",
+          "translation": "Книга находится на столе.",
+          "seconds": 0.9,
+          "warnings": []
+        },
+        {
+          "source": "ru",
+          "target": "en",
+          "translation": "The book is on the table.",
+          "seconds": 0.76,
+          "warnings": []
+        }
+      ],
+      "live": {
+        "service": "running",
+        "fonts": [
+          "system",
+          "humanist",
+          "serif"
+        ],
+        "font_labels_match": true,
+        "library_count": 13,
+        "local_models": {
+          "listed": 5,
+          "installed": 2
+        },
+        "provider": {
+          "id": "offline",
+          "type": "argos",
+          "model": "",
+          "local": true,
+          "managed": null
+        },
+        "reader": {
+          "mode": "pages",
+          "spread": "auto"
+        },
+        "assets": {
+          "/app.js": 200,
+          "/components.css": 200,
+          "/style.css": 200,
+          "/workspace.js": 200,
+          "/reader/ui.mjs": 200,
+          "/reader/selection.mjs": 200,
+          "/sheets.mjs": 200
+        },
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "reader_preparation": [
+          {
+            "source_format": "fb2",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 572387,
+            "zip_magic": true
+          },
+          {
+            "source_format": "txt",
+            "http": 200,
+            "content_type": "application/epub+zip",
+            "bytes": 2118,
+            "zip_magic": true
+          }
+        ]
+      },
+      "tests": {
+        "python_total": 242,
+        "python_passed": 241,
+        "python_skipped": 1,
+        "dom_passed": 97,
+        "settings_scenarios": 31
+      },
+      "reviews": {
+        "frontend_final": "Qwen qwen/qwen3.8-max PASS (ask-1027-cac976 turn2); preceding partial DS-Pro answer not used as complete review",
+        "backend": "Qwen qwen/qwen3.8-max PASS (ask-1027-2cda35); GLM broad review timed out, not counted.",
+        "executor": "DeepSeek hub_code401, no edits; self implementation explicitly authorized by user on executor failure"
+      },
+      "metrics": {
+        "application_lines": 6264,
+        "core_lines": 1029,
+        "plugin_lines": 5235,
+        "ui_lines": 2393,
+        "config_lines": 1473,
+        "tests_lines": 6706,
+        "ui_load_performance_delta": {
+          "application_lines": 16,
+          "application_bytes": 1947,
+          "core_lines": 14,
+          "plugin_lines": 2,
+          "ui_lines": 2,
+          "ui_bytes": 1242,
+          "tests_lines": 53,
+          "config_lines": 0
+        }
+      },
+      "unverified": [
+        "Safari/iPhone/Android visual/paint latency (browser access previously denied; not bypassed)",
+        "large-book rendering / engine mode-switch timing on real devices"
+      ],
+      "artifacts": "/private/tmp/bookbridge-speed-20261027"
+    },
+    "reader_navigation_and_export_20261028": {
+      "scope": "Shared reader controls, deferred previews, fast bookmarks, original export integrity; no browser rendering claim",
+      "implemented": [
+        "Shared progress/scrub component for PDF and EPUB; preview on input, one navigation on change; bounded six-item cache, abort/stale-response guard",
+        "PDF original document page count, lazy 160px thumbnail, Aa fit/width/numeric scale; existing three reading modes and taps/swipes retained",
+        "EPUB section count plus actual current-section viewport page detail; native text-CFI index after first display; text preview and percent jumps; font menu changes existing rendition",
+        "Distinct quick bookmark toggle; only confirmed API state, one initial read; pending clicks, retry, changing location and Unicode limits tested; existing list remains available",
+        "TOC and annotation list moved into shared Aa dialog; all mobile dialogs retain common sheets component",
+        "Shared original/source-directory resolver across library, original download and book preparation; DjVu raw original exported, inline prepared PDF retained"
+      ],
+      "ssot": {
+        "reader_behavior": "config.json: ui.reader.navigation",
+        "labels": "config.json: ui.reader.labels / addon labels",
+        "shared_components": [
+          "static/reader/ui.mjs",
+          "static/components.css",
+          "static/reader/reader.css",
+          "static/app.js icon catalog"
+        ],
+        "original_resolver": "bookbridge/jobs.py: original / source_directory",
+        "configuration_validated": true,
+        "new_runtime_dependencies": 0,
+        "size_metrics": "docs/code-metrics-current.json",
+        "metrics_delta_key": "reader_navigation_and_export_delta"
+      },
+      "tests": {
+        "python_total": 245,
+        "python_passed": 244,
+        "python_skipped": 1,
+        "dom_passed": 107,
+        "native_real_epub_passed": 2,
+        "native_real_epub_sections": 1,
+        "native_real_epub_text_locations": 23,
+        "all_own_javascript_syntax_checks_passed": true
+      },
+      "live": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "latency_ms": {
+          "/api/state": {
+            "median": 66.68,
+            "samples": [
+              70.05,
+              64.74,
+              69.91,
+              72.62,
+              66.68,
+              66.34,
+              66.01
+            ]
+          },
+          "/api/library": {
+            "median": 39.59,
+            "samples": [
+              40.24,
+              35.1,
+              40.15,
+              39.59,
+              42.79,
+              35.49,
+              37.02
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 39.17,
+            "samples": [
+              40.2,
+              40.47,
+              36.91,
+              34.98,
+              40.07,
+              39.17,
+              36.62
+            ]
+          }
+        },
+        "assets": {
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/bookmarks.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/app.js": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.71,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.94,
+            "warnings": []
+          }
+        ],
+        "navigation": {
+          "preview_delay_ms": 80,
+          "preview_width": 160,
+          "preview_cache": 6,
+          "preview_chars": 240,
+          "progress_steps": 1000,
+          "location_chars": 1200,
+          "pdf_scales": [
+            0.5,
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2,
+            3
+          ],
+          "index_delay_ms": 150,
+          "enabled": true
+        },
+        "bookmark_addon_enabled": true,
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "original_exports": {
+          "checked": 13,
+          "sha256_matches": 13,
+          "bytes": 33307911
+        },
+        "pdfs": [
+          {
+            "pages": 180,
+            "ready": true
+          },
+          {
+            "pages": 79,
+            "ready": true
+          }
+        ]
+      },
+      "independent_reviews": {
+        "reader_design": "Qwen qwen/qwen3.8-max: actual initial design audit; no timing/visual acceptance claimed",
+        "bookmark_and_epub": "GLM glm/glm-5.3-flash: focused reviews PASS; false pre-install event-race claim explicitly retracted after loader verification",
+        "scrubber_pdf": "GLM glm/glm-5.3-flash served after Qwen fallback: PASS; not counted as Qwen review",
+        "original_export": "GLM glm/glm-5.3-flash (ask-1028-02173c turn2) and explicitly requested DeepSeek ds/deepseek-v4-pro (ask-1028-56511c turn2): PASS; load-bearing code and full tests checked by main session"
+      },
+      "remaining": [
+        "Visual Safari/iPhone/Android acceptance and actual paint/gesture/thumbnail appearance; access denied earlier and not bypassed",
+        "Whole-book exact viewport page total for multi-section EPUB, without delaying first display; current footer explicitly shows section and viewport-page count within that section",
+        "Persist reader font/PDF zoom and reuse text index across reopen/reload",
+        "Archive export/import for whole library/notes, undo/delete notes, cloud provider real authentication and third-party plugin isolation remain in PLAN.md"
+      ],
+      "original_export_bug_fixed": "DjVu /api/source without inline previously returned prepared PDF; now 13/13 original downloads match stored SHA-256, including native DjVu. Originals on disk unchanged.",
+      "artifacts": "/private/tmp/bookbridge-reader-navigation-20261028"
+    },
+    "reader_sessions_notes_20261028": {
+      "implemented": [
+        "Per-document PDF scale / EPUB font overrides and reset; one backend validator and client queue",
+        "Native EPUB text-index cache after first display, bound to prepared content/vendor/stride",
+        "Soft-delete annotation migration + stable-ID undo + active-only notes JSON export",
+        "Shared annotation editor and cross-host refresh, deferred behind pending writes",
+        "Single frozen event catalog for all 11 reader/workspace/mobile-sheet event identifiers, unchanged payload/source/origin guards"
+      ],
+      "tests": {
+        "python_total": 259,
+        "python_passed": 259,
+        "python_skipped": 0,
+        "dom_passed": 116,
+        "browser_visual_verified": false,
+        "illustrated_epub_sample": "Actual Alice EPUB copy, 38 illustrations; optional test enabled"
+      },
+      "real_copy": {
+        "visual_verified": false,
+        "temporary_copy": true,
+        "original_count": 13,
+        "format": "fb2",
+        "font_restore_reset": true,
+        "native_epub": {
+          "sections": 1,
+          "locations": 23,
+          "index_seconds": 0.338,
+          "resolved_percentages": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        },
+        "index_api_roundtrip": true,
+        "native_location_api_roundtrip": true,
+        "annotation_delete_restore_export": true,
+        "copy_sha256_unchanged": true,
+        "all_originals_unchanged": true
+      },
+      "live_service": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "latency_ms": {
+          "/api/state": {
+            "median": 43.34,
+            "samples": [
+              50.4,
+              44.1,
+              43.34,
+              43.24,
+              42.57,
+              46.47,
+              43.13
+            ]
+          },
+          "/api/library": {
+            "median": 25.04,
+            "samples": [
+              25.06,
+              25.04,
+              24.25,
+              28.49,
+              24.52,
+              25.68,
+              24.32
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 27.37,
+            "samples": [
+              29.24,
+              25.74,
+              24.55,
+              26.25,
+              27.59,
+              27.37,
+              32.5
+            ]
+          }
+        },
+        "assets": {
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/annotation-manager.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/bookmarks.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/app.js": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.15,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.78,
+            "warnings": []
+          }
+        ],
+        "navigation": {
+          "preview_delay_ms": 80,
+          "preview_width": 160,
+          "preview_cache": 6,
+          "preview_chars": 240,
+          "progress_steps": 1000,
+          "location_chars": 1200,
+          "pdf_scales": [
+            0.5,
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2,
+            3
+          ],
+          "index_delay_ms": 150,
+          "enabled": true,
+          "pdf_zoom_min": 0.1,
+          "pdf_zoom_max": 10,
+          "index_cache_max_bytes": 4194304,
+          "state_timeout_ms": 2000
+        },
+        "bookmark_addon_enabled": true,
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "original_exports": {
+          "checked": 13,
+          "sha256_matches": 13,
+          "bytes": 33307911
+        },
+        "reader_state_formats": {
+          "fb2": 2,
+          "txt": 2,
+          "epub": 5,
+          "pdf": 2,
+          "docx": 1,
+          "djvu": 1
+        },
+        "notes_export": {
+          "marks": 2,
+          "books": 2,
+          "no_config_exported": true
+        },
+        "pdfs": [
+          {
+            "pages": 180,
+            "ready": true
+          },
+          {
+            "pages": 79,
+            "ready": true
+          }
+        ]
+      },
+      "review": {
+        "appearance_backend": "GLM ask-1028-761497 review; GLM ask-1028-7a58bb turn2 PASS with erroneous forever-lock claim retracted and checked by test",
+        "appearance_client": "GLM ask-1028-f16fa0 turn2 PASS; unsupported earlier contract claims retracted",
+        "notes": "GLM glm/glm-5.3-flash ask-1028-8f16cc PASS; main ran full checks and actual temporary-copy HTTP tests",
+        "unavailable": "DeepSeek and Qwen repeated timeouts; probes/reviews falling back to GLM do not count as another vendor. A second distinct safety-review vendor is not verified. hub_code 401 made zero edits; main fallback explicitly authorized by user.",
+        "protocol": "Main diff audit + all DOM/regression checks; GLM review job-1028-1c2ae9 timed out, no independent protocol verdict claimed; hub_code401/zeroedits before authorized fallback."
+      },
+      "metrics_before": {
+        "application_lines": 6389,
+        "application_bytes": 471884,
+        "core_lines": 1029,
+        "plugin_lines": 5360,
+        "ui_lines": 2506,
+        "ui_bytes": 216971,
+        "config_lines": 1502,
+        "tests_lines": 6825
+      },
+      "metrics_after": {
+        "application_lines": 6631,
+        "application_bytes": 491594,
+        "core_lines": 1034,
+        "plugin_lines": 5597,
+        "ui_lines": 2584,
+        "ui_bytes": 226362,
+        "config_lines": 1516,
+        "tests_lines": 7041
+      },
+      "delta": {
+        "application_lines": 242,
+        "application_bytes": 19710,
+        "core_lines": 5,
+        "plugin_lines": 237,
+        "ui_lines": 78,
+        "ui_bytes": 9391,
+        "config_lines": 14,
+        "tests_lines": 216
+      },
+      "limits": [
+        "No Safari/iPhone/Android visual or paint-performance acceptance; localhost tool restriction respected",
+        "EPUB locations are text positions, not whole-book viewport page count",
+        "EPUB last-CFI pending save during pagehide remains open",
+        "Library bundle import/export and embedded annotated copies remain backlog; current export is notes-only JSON"
+      ],
+      "post_protocol_live": {
+        "assets": {
+          "/app.js": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/workspace.js": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/sheets.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/sheets-loader.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/selection.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/navigation.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/bookmarks.mjs": {
+            "head": 200,
+            "unchanged": 304
+          },
+          "/reader/annotations.mjs": {
+            "head": 200,
+            "unchanged": 304
+          }
+        },
+        "all_original_sha256_unchanged": 13,
+        "visual_verified": false
+      }
+    },
+    "paper_pdf_20261028": {
+      "implemented": [
+        "Shared A4/A5/Screen paper geometry with actual CSS pixels, one Aa selector, per-book persistence/reset and double spreads",
+        "Full snapshot appearance revisions prevent multi-key loss on reordered writes",
+        "PDF overflow continues locally without reconstructing every original page, native page references preserved",
+        "Config font family/face matching prevents Arial/Times silently becoming Courier"
+      ],
+      "tests": {
+        "python": 265,
+        "python_passed": 265,
+        "python_skipped": 0,
+        "dom_passed": 121,
+        "source_ownership_ssot": 18,
+        "design": 10,
+        "browser_visual_verified": false
+      },
+      "real_copy": {
+        "visual_verified": false,
+        "temporary_copy": true,
+        "original_count": 13,
+        "paper_epub_api_restore_reset": true,
+        "paper_pdf_api_original_unchanged": true,
+        "format": "fb2",
+        "font_restore_reset": true,
+        "native_epub": {
+          "sections": 1,
+          "locations": 23,
+          "index_seconds": 0.251,
+          "resolved_percentages": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        },
+        "index_api_roundtrip": true,
+        "native_location_api_roundtrip": true,
+        "annotation_delete_restore_export": true,
+        "copy_sha256_unchanged": true,
+        "all_originals_unchanged": true
+      },
+      "live_before_exporter_update": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "latency_ms": {
+          "/api/state": {
+            "median": 68.04,
+            "samples": [
+              68.44,
+              68.04,
+              74.22,
+              63.84,
+              74.53,
+              60.41,
+              59.54
+            ]
+          },
+          "/api/library": {
+            "median": 38.38,
+            "samples": [
+              42.25,
+              45.78,
+              40.99,
+              35.31,
+              38.38,
+              34.79,
+              37.88
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 40.06,
+            "samples": [
+              40.06,
+              40.88,
+              33.53,
+              37.95,
+              42.73,
+              52.83,
+              36.01
+            ]
+          }
+        },
+        "assets": {
+          "/reader/paper.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/annotation-manager.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/bookmarks.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/app.js": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 8.42,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 1.59,
+            "warnings": []
+          }
+        ],
+        "paper": {
+          "default": "screen",
+          "inset": 12,
+          "formats": [
+            {
+              "id": "screen",
+              "label": "Экран"
+            },
+            {
+              "id": "a5",
+              "label": "A5",
+              "width_mm": 148,
+              "height_mm": 210
+            },
+            {
+              "id": "a4",
+              "label": "A4",
+              "width_mm": 210,
+              "height_mm": 297
+            }
+          ]
+        },
+        "navigation": {
+          "preview_delay_ms": 80,
+          "preview_width": 160,
+          "preview_cache": 6,
+          "preview_chars": 240,
+          "progress_steps": 1000,
+          "location_chars": 1200,
+          "pdf_scales": [
+            0.5,
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2,
+            3
+          ],
+          "index_delay_ms": 150,
+          "enabled": true,
+          "pdf_zoom_min": 0.1,
+          "pdf_zoom_max": 10,
+          "index_cache_max_bytes": 4194304,
+          "state_timeout_ms": 2000
+        },
+        "bookmark_addon_enabled": true,
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "original_exports": {
+          "checked": 13,
+          "sha256_matches": 13,
+          "bytes": 33307911
+        },
+        "reader_state_formats": {
+          "fb2": 2,
+          "txt": 2,
+          "epub": 5,
+          "pdf": 2,
+          "docx": 1,
+          "djvu": 1
+        },
+        "notes_export": {
+          "marks": 0,
+          "books": 0,
+          "no_config_exported": true
+        },
+        "pdfs": [
+          {
+            "pages": 180,
+            "ready": true
+          },
+          {
+            "pages": 79,
+            "ready": true
+          }
+        ]
+      },
+      "pdf_candidate": {
+        "output": "Готовые документы/user-document-layout-restored.pdf",
+        "original_pages": 180,
+        "pages": 188,
+        "continuation_pages": 8,
+        "original_geometry_preserved": true,
+        "original_and_old_result_sha256_unchanged": true,
+        "seconds": 63.66,
+        "samples": [
+          {
+            "original_page": 1,
+            "output_page": 1,
+            "png": "/private/tmp/bookbridge-paper-20261028/page-1-after.png"
+          },
+          {
+            "original_page": 2,
+            "output_page": 2,
+            "png": "/private/tmp/bookbridge-paper-20261028/page-2-after.png"
+          },
+          {
+            "original_page": 91,
+            "output_page": 95,
+            "png": "/private/tmp/bookbridge-paper-20261028/page-91-after.png"
+          },
+          {
+            "original_page": 180,
+            "output_page": 188,
+            "png": "/private/tmp/bookbridge-paper-20261028/page-180-after.png"
+          }
+        ],
+        "report": {
+          "format": "pdf",
+          "mode": "full",
+          "warnings": [
+            "Исходные листы сохранены. Непоместившийся текст и следующие за ним абзацы перенесены на дополнительные страницы: 8."
+          ],
+          "pages": 188,
+          "reflowed": false,
+          "continuation_pages": 8,
+          "original_page_map": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            78,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            108,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188
+          ]
+        },
+        "visual_acceptance": "pending: original source page samples retain positions/styles; continuation still carries header/footer blocks from raw source ordering, needs refinement before final delivery",
+        "character_inventory": {
+          "expected_nonspace": 136089,
+          "actual_nonspace": 136089,
+          "missing_count": 680,
+          "extra_count": 680,
+          "match": false,
+          "matches_after_visual_font_alias_normalization": true,
+          "normalization_note": "679 hyphens extracted as soft-hyphen and one semicolon as canonically equivalent Greek question mark. Letter/punctuation inventory matches with these known font aliases normalized; byte/codepoint-exact translated text is not claimed."
+        }
+      },
+      "independent_review": "Unavailable: hub_code job-1028-eb29df 401 with zero edits; GLM503 and DS Flash/Pro timeout on paper/export reviews, including job-1028-a543d0. Main fallback authorized; no independent PASS claimed.",
+      "metrics_before": {
+        "application_lines": 6631,
+        "application_bytes": 491594,
+        "core_lines": 1034,
+        "plugin_lines": 5597,
+        "ui_lines": 2584,
+        "ui_bytes": 226362,
+        "config_lines": 1516,
+        "tests_lines": 7041
+      },
+      "metrics_after": {
+        "application_lines": 6742,
+        "application_bytes": 502273,
+        "core_lines": 1034,
+        "plugin_lines": 5708,
+        "ui_lines": 2630,
+        "ui_bytes": 230716,
+        "config_lines": 1569,
+        "tests_lines": 7176
+      },
+      "delta": {
+        "application_lines": 111,
+        "application_bytes": 10679,
+        "core_lines": 0,
+        "plugin_lines": 111,
+        "ui_lines": 46,
+        "ui_bytes": 4354,
+        "config_lines": 53,
+        "tests_lines": 135
+      },
+      "remaining": [
+        "Final PDF continuation chrome/indentation and exact Unicode ToUnicode maps",
+        "Automatic translated result library plugin, spec /private/tmp/bookbridge-paper-20261028/library-results-spec.md",
+        "Native original-size/complete page view, full screen single/double + horizontal all-pages carousel + lazy all-page mosaic, actual-layout EPUB page map",
+        "All remaining PLAN items including real cloud credentials and prohibited browser visual acceptance"
+      ],
+      "goal": "active; full backlog not complete",
+      "live_after_exporter_update": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "latency_ms": {
+          "/api/state": {
+            "median": 36.3,
+            "samples": [
+              42.69,
+              38.65,
+              36.3,
+              35.96,
+              46.39,
+              35.99,
+              35.88
+            ]
+          },
+          "/api/library": {
+            "median": 20.44,
+            "samples": [
+              20.34,
+              20.4,
+              20.44,
+              20.24,
+              21.73,
+              30.77,
+              27.98
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 21.0,
+            "samples": [
+              38.76,
+              29.13,
+              20.78,
+              20.64,
+              20.91,
+              21.28,
+              21.0
+            ]
+          }
+        },
+        "assets": {
+          "/reader/paper.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/annotation-manager.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/bookmarks.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/app.js": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.0,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.6,
+            "warnings": []
+          }
+        ],
+        "paper": {
+          "default": "screen",
+          "inset": 12,
+          "formats": [
+            {
+              "id": "screen",
+              "label": "Экран"
+            },
+            {
+              "id": "a5",
+              "label": "A5",
+              "width_mm": 148,
+              "height_mm": 210
+            },
+            {
+              "id": "a4",
+              "label": "A4",
+              "width_mm": 210,
+              "height_mm": 297
+            }
+          ]
+        },
+        "navigation": {
+          "preview_delay_ms": 80,
+          "preview_width": 160,
+          "preview_cache": 6,
+          "preview_chars": 240,
+          "progress_steps": 1000,
+          "location_chars": 1200,
+          "pdf_scales": [
+            0.5,
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2,
+            3
+          ],
+          "index_delay_ms": 150,
+          "enabled": true,
+          "pdf_zoom_min": 0.1,
+          "pdf_zoom_max": 10,
+          "index_cache_max_bytes": 4194304,
+          "state_timeout_ms": 2000
+        },
+        "bookmark_addon_enabled": true,
+        "originals": {
+          "registered": 13,
+          "sha256_matches": 13
+        },
+        "original_exports": {
+          "checked": 13,
+          "sha256_matches": 13,
+          "bytes": 33307911
+        },
+        "reader_state_formats": {
+          "fb2": 2,
+          "txt": 2,
+          "epub": 5,
+          "pdf": 2,
+          "docx": 1,
+          "djvu": 1
+        },
+        "notes_export": {
+          "marks": 0,
+          "books": 0,
+          "no_config_exported": true
+        },
+        "pdfs": [
+          {
+            "pages": 180,
+            "ready": true
+          },
+          {
+            "pages": 79,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "library_results_chrome_20261028": {
+      "scope": "Optional immutable result-library importer and fullscreen chrome with quick view/fullscreen controls; no browser visual acceptance.",
+      "tests": {
+        "python_passed": 278,
+        "python_skipped": 0,
+        "dom_passed": 128,
+        "dom_failed": 0,
+        "dom_chrome_tests": 5,
+        "logs": [
+          "/private/tmp/bookbridge-chrome-20261028/python-all.log",
+          "/private/tmp/bookbridge-chrome-20261028/dom-all.log",
+          "/private/tmp/bookbridge-chrome-20261028/chrome-final.log"
+        ],
+        "after_full_suite": "Final chapter unload/BFCache cleanup change: targeted chrome DOM5 passed and module syntax passed; Python unchanged."
+      },
+      "real_six_formats": {
+        "real_local_inference": true,
+        "browser_visual_verified": false,
+        "formats": [
+          {
+            "format": "pdf",
+            "download_copy_sha256_match": true,
+            "native_reader_data_valid": true,
+            "cover_status": 200,
+            "idempotent_retry": true,
+            "pages": 1
+          },
+          {
+            "format": "docx",
+            "download_copy_sha256_match": true,
+            "native_reader_data_valid": true,
+            "cover_status": 204,
+            "idempotent_retry": true,
+            "pages": 0
+          },
+          {
+            "format": "epub",
+            "download_copy_sha256_match": true,
+            "native_reader_data_valid": true,
+            "cover_status": 204,
+            "idempotent_retry": true,
+            "pages": 0
+          },
+          {
+            "format": "fb2",
+            "download_copy_sha256_match": true,
+            "native_reader_data_valid": true,
+            "cover_status": 204,
+            "idempotent_retry": true,
+            "pages": 0
+          },
+          {
+            "format": "txt",
+            "download_copy_sha256_match": true,
+            "native_reader_data_valid": true,
+            "cover_status": 204,
+            "idempotent_retry": true,
+            "pages": 0
+          },
+          {
+            "format": "djvu",
+            "download_copy_sha256_match": true,
+            "native_reader_data_valid": true,
+            "cover_status": 200,
+            "idempotent_retry": true,
+            "pages": 1
+          }
+        ],
+        "source_unchanged": true,
+        "seconds": 16.43,
+        "library_books": 7,
+        "quality": {
+          "enabled": true,
+          "method": "back_translation_and_heuristics",
+          "status": "complete",
+          "semantic_guarantee": false,
+          "checked_segments": 1,
+          "back_translated_segments": 1,
+          "unavailable_reason": null,
+          "reviewer": "offline",
+          "reviewer_model": "",
+          "issue_count": 0,
+          "note": "Автоматические признаки ошибок и обратный перевод помогают найти подозрительные места, но не доказывают сохранность смысла. Повторная проверка той же моделью может повторить её ошибки."
+        },
+        "translation": [
+          "Книга находится на столе. Откройте книгу и прочитайте первую страницу."
+        ]
+      },
+      "live": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "before_books": 13,
+        "originals_sha256_unchanged": 13,
+        "library_books": 17,
+        "result_sync": {
+          "done": 4,
+          "total": 4,
+          "failed": 0,
+          "error": null,
+          "running": false
+        },
+        "results": [
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "bilingual",
+            "format": "pdf",
+            "pages": 309,
+            "warnings": 1
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 295,
+            "warnings": 3
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "convert",
+            "format": "pdf",
+            "pages": 79,
+            "warnings": 2
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 343,
+            "warnings": 4
+          }
+        ],
+        "assets": {
+          "/reader/chrome.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/library.mjs": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "latency_ms": {
+          "/api/state": {
+            "median": 40.95,
+            "samples": [
+              51.46,
+              39.52,
+              41.8,
+              40.56,
+              40.95,
+              40.94,
+              41.41
+            ]
+          },
+          "/api/library": {
+            "median": 27.98,
+            "samples": [
+              25.94,
+              29.07,
+              24.53,
+              27.98,
+              24.46,
+              28.33,
+              29.52
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 25.89,
+            "samples": [
+              26.51,
+              23.82,
+              26.1,
+              24.07,
+              26.5,
+              23.78,
+              25.89
+            ]
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.07,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.66,
+            "warnings": []
+          }
+        ],
+        "chrome": {
+          "id": "chrome",
+          "label": "Панели полного экрана",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2200,
+          "reveal_zone_px": 40,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Меню появляется у верхнего края, по тапу в центре листа или клавише Tab. Тапы по краям листают страницы. Escape выходит из полного экрана."
+          }
+        }
+      },
+      "metrics": {
+        "application_lines": 7078,
+        "application_bytes": 529267,
+        "core_lines": 1059,
+        "plugin_lines": 6019,
+        "ui_lines": 2723,
+        "ui_bytes": 240219,
+        "config_lines": 1609,
+        "tests_lines": 7355
+      },
+      "delta": {
+        "application_lines": 336,
+        "application_bytes": 26994,
+        "core_lines": 25,
+        "plugin_lines": 311,
+        "ui_lines": 93,
+        "ui_bytes": 9503,
+        "config_lines": 40,
+        "tests_lines": 179
+      },
+      "ui_component_families": 27,
+      "new_ui_primitives": 0,
+      "new_optional_plugins": [
+        "library_results",
+        "chrome"
+      ],
+      "independent_review": {
+        "passed": false,
+        "executor_job": "job-1028-f26f76",
+        "executor": "401; zero edits",
+        "chrome_review_job": "job-1028-3a3083",
+        "library_review_job": "job-1028-53d65e",
+        "reviews": "No usable answers: GLM503, DeepSeek empty/timeouts, Qwen503. Main fallback explicitly authorized by user; no independent PASS claimed."
+      },
+      "limits": [
+        "Browser localhost access denied earlier; not bypassed. Safari/iPhone/Android paint, native fullscreen viewport, selection alignment and first-render speed not visually accepted.",
+        "Horizontal all-page overview and mosaic still pending.",
+        "Existing 4 outputs were indexed unchanged, including old reflow warnings; not regenerated or silently layout-repaired.",
+        "PDF continuation headers/footers and exact Unicode extraction still pending.",
+        "configured_model is not served-model proof; external account generation not verified."
+      ]
+    },
+    "overview_20261029": {
+      "scope": "Optional virtual overview, PDF fit policy and serialized EPUB rebuild/close lifecycle. No visual browser acceptance.",
+      "changes": [
+        "one optional overview addon: grid/strip, lazy previews, bounded LRU/concurrency, cancellation/retry, keyboard/number navigation, common mobile sheet",
+        "one documentReady capability contract; PDF uses shared scrubber raster function; EPUB previews independent section XML, not screen pages",
+        "PDF fit-by-mode is configuration; explicit book zoom wins",
+        "one Promise drains queued EPUB rebuilds and rollback; no post-close UI/location announcements"
+      ],
+      "current_checks": {
+        "dom_passed": 142,
+        "dom_failed": 0,
+        "dom_cancelled": 0,
+        "python_current_catalog_bounds_tests": 4,
+        "python_source_ownership_ssot_tests": 18,
+        "last_full_python_passed": 278,
+        "full_python_scope": "Passed before final PDF fit validation. Current reader catalog validation rerun without sockets; full network test/restart after last changes not performed.",
+        "syntax": "Modified reader modules Node --check and reader_settings.py py_compile passed.",
+        "logs": [
+          "/private/tmp/bookbridge-overview-20261028/dom-accepted.log",
+          "/private/tmp/bookbridge-overview-20261028/python-all.log",
+          "/private/tmp/bookbridge-overview-20261028/ssot-final.log",
+          "/private/tmp/bookbridge-overview-20261028/lifecycle-verified.log"
+        ]
+      },
+      "native_reader_data": {
+        "browser_visual_verified": false,
+        "native_pdf_raster_verified": true,
+        "formats": [
+          {
+            "format": "pdf",
+            "pages": 180,
+            "all_page_dimensions_checked": 180,
+            "initial_previews": 8,
+            "png_samples": 3,
+            "last_destination_opened": true,
+            "original_sha256_unchanged": true
+          },
+          {
+            "format": "djvu",
+            "pages": 79,
+            "all_page_dimensions_checked": 79,
+            "initial_previews": 8,
+            "png_samples": 3,
+            "last_destination_opened": true,
+            "original_sha256_unchanged": true
+          },
+          {
+            "format": "epub",
+            "sections": 368,
+            "unit_is_section": true,
+            "all_section_previews_checked": 368,
+            "initial_previews": 8,
+            "png_samples": 0,
+            "last_destination_opened": true,
+            "original_sha256_unchanged": true
+          },
+          {
+            "format": "fb2",
+            "sections": 1,
+            "unit_is_section": true,
+            "all_section_previews_checked": 1,
+            "initial_previews": 1,
+            "png_samples": 0,
+            "last_destination_opened": true,
+            "original_sha256_unchanged": true
+          },
+          {
+            "format": "docx",
+            "sections": 1,
+            "unit_is_section": true,
+            "all_section_previews_checked": 1,
+            "initial_previews": 1,
+            "png_samples": 0,
+            "last_destination_opened": true,
+            "original_sha256_unchanged": true
+          },
+          {
+            "format": "txt",
+            "sections": 1,
+            "unit_is_section": true,
+            "all_section_previews_checked": 1,
+            "initial_previews": 1,
+            "png_samples": 0,
+            "last_destination_opened": true,
+            "original_sha256_unchanged": true
+          }
+        ]
+      },
+      "live_before_final_fit_lifecycle_changes": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "before_books": 17,
+        "originals_sha256_unchanged": 17,
+        "library_books": 17,
+        "result_sync": {
+          "done": 4,
+          "total": 4,
+          "failed": 0,
+          "error": null,
+          "running": false
+        },
+        "results": [
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "bilingual",
+            "format": "pdf",
+            "pages": 309,
+            "warnings": 1
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 295,
+            "warnings": 3
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "convert",
+            "format": "pdf",
+            "pages": 79,
+            "warnings": 2
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 343,
+            "warnings": 4
+          }
+        ],
+        "assets": {
+          "/reader/overview.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/chrome.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/library.mjs": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "latency_ms": {
+          "/api/state": {
+            "median": 42.27,
+            "samples": [
+              58.49,
+              42.26,
+              41.4,
+              44.63,
+              41.71,
+              47.8,
+              42.27
+            ]
+          },
+          "/api/library": {
+            "median": 24.83,
+            "samples": [
+              25.25,
+              24.83,
+              24.09,
+              25.55,
+              24.27,
+              25.15,
+              24.31
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 23.97,
+            "samples": [
+              23.25,
+              23.03,
+              24.78,
+              25.97,
+              23.71,
+              25.38,
+              23.97
+            ]
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.07,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.67,
+            "warnings": []
+          }
+        ],
+        "chrome": {
+          "id": "chrome",
+          "label": "Панели полного экрана",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2200,
+          "reveal_zone_px": 40,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Меню появляется у верхнего края, по тапу в центре листа или клавише Tab. Тапы по краям листают страницы. Escape выходит из полного экрана."
+          }
+        },
+        "overview": {
+          "id": "overview",
+          "label": "Обзор страниц",
+          "enabled": true,
+          "module": "overview.mjs",
+          "preview_size": 144,
+          "cache_size": 24,
+          "concurrency": 2,
+          "overscan": 1,
+          "scroll_span_px": 1000000,
+          "default_view": "grid",
+          "views": [
+            {
+              "id": "grid",
+              "label": "Мозаика",
+              "icon": "grid"
+            },
+            {
+              "id": "strip",
+              "label": "Лента",
+              "icon": "toc"
+            }
+          ],
+          "labels": {
+            "open": "Обзор книги",
+            "pages": "Страницы",
+            "sections": "Разделы",
+            "view": "Вид обзора",
+            "jump": "Перейти к номеру",
+            "error": "Не удалось загрузить предпросмотр. Открытие по номеру доступно.",
+            "retry": "Повторить",
+            "help": "Миниатюры загружаются по мере прокрутки. PDF и DjVu показывают страницы оригинала, EPUB и другие текстовые форматы — разделы. Нажмите на карточку, чтобы продолжить чтение."
+          }
+        },
+        "overview_catalog_available": true
+      },
+      "filesystem_sha256_after_final_changes": {
+        "books_checked": 17,
+        "matches": 17,
+        "existing_user_books_removed": 0
+      },
+      "metrics": {
+        "application_lines": 7208,
+        "application_bytes": 546333,
+        "core_lines": 1059,
+        "plugin_lines": 6149,
+        "ui_lines": 2846,
+        "ui_bytes": 256140,
+        "config_lines": 1649,
+        "tests_lines": 7465
+      },
+      "delta": {
+        "application_lines": 130,
+        "application_bytes": 17066,
+        "core_lines": 0,
+        "plugin_lines": 130,
+        "ui_lines": 123,
+        "ui_bytes": 15921,
+        "config_lines": 40,
+        "tests_lines": 110
+      },
+      "addon_count": 5,
+      "new_addon_source_lines": 100,
+      "independent_review": {
+        "passed": false,
+        "code_executor": "job-1028-1a3ad7:401, zero edits",
+        "review_jobs": [
+          "job-1028-39e120",
+          "job-1028-e0240c"
+        ],
+        "result": "No usable answer: GLM/Qwen503, DeepSeek empty/timeouts. Main fallback authorized by user; no independent PASS."
+      },
+      "permission_gate": {
+        "action": "Escalated test_reader_settings.py with temporary HTTP server",
+        "executed": false,
+        "reason": "Automatic approval review could not complete due account usage limit; not an unsafe-action verdict. No alternative execution path used.",
+        "pending": [],
+        "resolved": true,
+        "resolution": "Original gated HTTP test passed after recovery; service restarted and protocol1 verified in ordered_positions_20261029."
+      },
+      "remaining": [
+        "Safari/iPhone/Android visual acceptance and native fullscreen/scroll layout",
+        "Exact current-layout screen page map for EPUB/FB2/DOCX/TXT; section overview is not that map",
+        "Last EPUB location while an older write remains in flight; ordered compatible server/client writes needed",
+        "PDF continuation headers/footers and exact ToUnicode fidelity",
+        "Remaining fonts/library archive/study/cloud/provider backlog in PLAN.md"
+      ]
+    },
+    "ordered_positions_20261029": {
+      "scope": "Optional EPUB position writer, ordered replay-safe server storage, protocol negotiation, late first relocated event and common fit defaults.",
+      "tests": {
+        "python_passed": 287,
+        "dom_passed": 150,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "logs": [
+          "/private/tmp/bookbridge-position-20261029/python-all.log",
+          "/private/tmp/bookbridge-position-20261029/dom-all.log",
+          "/private/tmp/bookbridge-position-20261029/http-target.log",
+          "/private/tmp/bookbridge-position-20261029/backend-final.log"
+        ]
+      },
+      "native_epub_and_http": {
+        "native_epubjs": true,
+        "native_sections": 368,
+        "native_cfis_resolved": 5,
+        "real_authenticated_http": true,
+        "addon_toggle_restored_without_data_loss": true,
+        "reversed_requests_latest_wins": true,
+        "cross_window_stale_rejected": true,
+        "reopened_sqlite_position_persisted": true,
+        "temporary_original_sha256_match": true,
+        "production_original_sha256_match": true,
+        "browser_visual_verified": false
+      },
+      "live_after_restart": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "before_books": 17,
+        "originals_sha256_unchanged": 17,
+        "library_books": 17,
+        "result_sync": {
+          "done": 4,
+          "total": 4,
+          "failed": 0,
+          "error": null,
+          "running": false
+        },
+        "results": [
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "bilingual",
+            "format": "pdf",
+            "pages": 309,
+            "warnings": 1
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 295,
+            "warnings": 3
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "convert",
+            "format": "pdf",
+            "pages": 79,
+            "warnings": 2
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 343,
+            "warnings": 4
+          }
+        ],
+        "assets": {
+          "/reader/positions.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/loader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/overview.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/chrome.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/library.mjs": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "latency_ms": {
+          "/api/state": {
+            "median": 38.19,
+            "samples": [
+              41.62,
+              38.19,
+              38.11,
+              39.59,
+              37.76,
+              38.36,
+              37.95
+            ]
+          },
+          "/api/library": {
+            "median": 24.39,
+            "samples": [
+              26.05,
+              25.18,
+              24.39,
+              24.0,
+              24.26,
+              24.36,
+              24.57
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 41.51,
+            "samples": [
+              22.88,
+              23.15,
+              64.68,
+              41.51,
+              41.23,
+              51.03,
+              68.07
+            ]
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.03,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.66,
+            "warnings": []
+          }
+        ],
+        "chrome": {
+          "id": "chrome",
+          "label": "Панели полного экрана",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2200,
+          "reveal_zone_px": 40,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Меню появляется у верхнего края, по тапу в центре листа или клавише Tab. Тапы по краям листают страницы. Escape выходит из полного экрана."
+          }
+        },
+        "overview": {
+          "id": "overview",
+          "label": "Обзор страниц",
+          "enabled": true,
+          "module": "overview.mjs",
+          "preview_size": 144,
+          "cache_size": 24,
+          "concurrency": 2,
+          "overscan": 1,
+          "scroll_span_px": 1000000,
+          "default_view": "grid",
+          "views": [
+            {
+              "id": "grid",
+              "label": "Мозаика",
+              "icon": "grid"
+            },
+            {
+              "id": "strip",
+              "label": "Лента",
+              "icon": "toc"
+            }
+          ],
+          "labels": {
+            "open": "Обзор книги",
+            "pages": "Страницы",
+            "sections": "Разделы",
+            "view": "Вид обзора",
+            "jump": "Перейти к номеру",
+            "error": "Не удалось загрузить предпросмотр. Открытие по номеру доступно.",
+            "retry": "Повторить",
+            "help": "Миниатюры загружаются по мере прокрутки. PDF и DjVu показывают страницы оригинала, EPUB и другие текстовые форматы — разделы. Нажмите на карточку, чтобы продолжить чтение."
+          }
+        },
+        "overview_catalog_available": true,
+        "location_protocol": 1,
+        "positions_catalog_available": true,
+        "location_writer_schema_ready": true
+      },
+      "real_native_plugins": {
+        "native_plugins": [
+          {
+            "id": "language",
+            "real_run_passed": true,
+            "installed": true,
+            "enabled": true,
+            "seconds": 0.789
+          },
+          {
+            "id": "hyphenation",
+            "real_run_passed": true,
+            "installed": true,
+            "enabled": true,
+            "seconds": 0.288
+          }
+        ],
+        "addon_count": 6
+      },
+      "metrics": {
+        "application_lines": 7229,
+        "application_bytes": 550917,
+        "core_lines": 1059,
+        "plugin_lines": 6170,
+        "ui_lines": 2843,
+        "ui_bytes": 258552,
+        "config_lines": 1662,
+        "tests_lines": 7584
+      },
+      "delta": {
+        "application_lines": 21,
+        "application_bytes": 4584,
+        "core_lines": 0,
+        "plugin_lines": 21,
+        "ui_lines": -3,
+        "ui_bytes": 2412,
+        "config_lines": 13,
+        "tests_lines": 119
+      },
+      "plugin_counts": {
+        "builtins": 13,
+        "reader_addons": 6,
+        "engines": 2,
+        "native_catalog": 2
+      },
+      "new_addon": {
+        "id": "positions",
+        "source_lines": 45,
+        "optional": true,
+        "os_isolated": false
+      },
+      "independent_reviews": {
+        "passed_scoped": true,
+        "scope": "Position client lifecycle and SQL writer watermark only; not a whole-service or OS/WASM isolation audit.",
+        "vendors": [
+          {
+            "model": "glm/glm-5.3-flash",
+            "jobs": [
+              "job-1029-9f93c6",
+              "job-1029-8f0ee8",
+              "job-1029-b7e4d3"
+            ],
+            "adjudication": "API baseline documented; initial concurrency objection refuted against intentional final exception and tests. Plausible late CFI race confirmed by vendored display/reportLocation ordering, then fixed and regression tested. Final review: no remaining confirmed defects."
+          },
+          {
+            "model": "qwen/qwen3.8-max",
+            "job": "job-1029-2ae86a",
+            "scope": "SQL transactions, independent writer watermarks, stale/duplicate/conflicting writes, validation; no defects found."
+          }
+        ],
+        "not_counted": [
+          "job-1029-8bd380: requested DeepSeek, fallback Qwen returned daily-limit text; not a review.",
+          "job-1029-d7d08e: requested DeepSeek Pro probe served Qwen; not a matching-model probe."
+        ]
+      },
+      "permission_gate_recovered": {
+        "original_path_retried_after_usage_recovery": true,
+        "reader_settings_http_tests_passed": 8,
+        "live_restart_verified": true,
+        "browser_localhost_denial_not_bypassed": true
+      },
+      "limits": [
+        "Actual Safari/iPhone/Android unload delivery and visual acceptance remain unverified.",
+        "Ordered writes protect arrival order, not offline delivery durability; persistent outbox/conflict policy remains open.",
+        "Old server fallback is serialized and advertises upgrade hint; do not promise final delivery on old versions.",
+        "Remaining backlog is grouped in PLAN.md; not cleared by deleting unfinished requirements."
+      ]
+    },
+    "pdf_unicode_20261029": {
+      "scope": "LTR exact ASCII punctuation and same-font encoding; attach only used faces; preserve color in bilingual original fallback spans. Existing cached PDF results not replaced. No complete layout or browser acceptance claim.",
+      "tests": {
+        "python_passed": 291,
+        "failed": 0,
+        "skipped": 0,
+        "log": "/private/tmp/bookbridge-pdf-unicode-20261029/python-release.log",
+        "new_regressions": 4,
+        "configured_faces_exact_raw_text": 13,
+        "dom_current_stage": 0,
+        "dom_preceding_positions_stage_passed": 150
+      },
+      "real_cached_export": {
+        "original_pages": 180,
+        "result_pages": 188,
+        "continuation_pages": 8,
+        "seconds": 64.75,
+        "previous_baseline_seconds": 63.66,
+        "rejected_slow_prototype_seconds": 205.71,
+        "previous_candidate_bytes": 20226435,
+        "candidate_bytes": 2319570,
+        "cached_translation_no_new_model_quality_claim": true,
+        "original_and_old_result_sha256_unchanged": true,
+        "all_mapped_page_rectangles_rotations_preserved": true,
+        "vector_paths_preserved": 223,
+        "real_book_images": 0,
+        "real_book_links": 0,
+        "images_links_outline_regression_fixture_tested": true,
+        "nonwhitespace_codepoints": 136089,
+        "missing": {},
+        "extra": {},
+        "character_inventory_only_not_reading_order": true,
+        "ascii_hyphens_before": 29,
+        "incorrect_soft_hyphens_before": 679,
+        "ascii_hyphens_after": 708,
+        "ascii_semicolon_after": 1,
+        "unexpected_soft_hyphens_or_greek_question_after": 0,
+        "native_pdfjs_all_188_pages_parsed": true,
+        "native_png_reviewed_pages": [
+          1,
+          2,
+          9,
+          95,
+          188
+        ],
+        "colored_cjk_bilingual_native_png_verified": true,
+        "evidence": [
+          "/private/tmp/bookbridge-pdf-unicode-20261029/lazy-reexport-result.json",
+          "/private/tmp/bookbridge-pdf-unicode-20261029/semantic.json",
+          "/private/tmp/bookbridge-pdf-unicode-20261029/pdfjs-result.json",
+          "/private/tmp/bookbridge-pdf-unicode-20261029/native-geometry.json",
+          "/private/tmp/bookbridge-pdf-unicode-20261029/pixel-comparison.json",
+          "/private/tmp/bookbridge-pdf-unicode-20261029/color-result.json"
+        ]
+      },
+      "independent_review": {
+        "author": "qwen/qwen3.8-max",
+        "reviewer": "kmc/k3",
+        "jobs": [
+          "job-1029-313897",
+          "job-1029-e9c6ab"
+        ],
+        "found_color_loss_fixed": true,
+        "final_scoped_no_remaining_defects": true,
+        "fallback_or_cancelled_GLM_DeepSeek_not_counted": true
+      },
+      "live_after_restart": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "before_books": 17,
+        "originals_sha256_unchanged": 17,
+        "library_books": 17,
+        "result_sync": {
+          "done": 4,
+          "total": 4,
+          "failed": 0,
+          "error": null,
+          "running": false
+        },
+        "results": [
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "bilingual",
+            "format": "pdf",
+            "pages": 309,
+            "warnings": 1
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 295,
+            "warnings": 3
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "convert",
+            "format": "pdf",
+            "pages": 79,
+            "warnings": 2
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 343,
+            "warnings": 4
+          }
+        ],
+        "assets": {
+          "/reader/positions.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/loader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/overview.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/chrome.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/library.mjs": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "latency_ms": {
+          "/api/state": {
+            "median": 60.85,
+            "samples": [
+              60.85,
+              76.17,
+              92.31,
+              75.34,
+              48.41,
+              45.12,
+              46.15
+            ]
+          },
+          "/api/library": {
+            "median": 31.23,
+            "samples": [
+              31.5,
+              31.23,
+              31.13,
+              33.68,
+              28.11,
+              28.58,
+              32.2
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 27.11,
+            "samples": [
+              27.11,
+              28.25,
+              31.32,
+              27.02,
+              32.87,
+              26.23,
+              23.43
+            ]
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.06,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.67,
+            "warnings": []
+          }
+        ],
+        "chrome": {
+          "id": "chrome",
+          "label": "Панели полного экрана",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2200,
+          "reveal_zone_px": 40,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Меню появляется у верхнего края, по тапу в центре листа или клавише Tab. Тапы по краям листают страницы. Escape выходит из полного экрана."
+          }
+        },
+        "overview": {
+          "id": "overview",
+          "label": "Обзор страниц",
+          "enabled": true,
+          "module": "overview.mjs",
+          "preview_size": 144,
+          "cache_size": 24,
+          "concurrency": 2,
+          "overscan": 1,
+          "scroll_span_px": 1000000,
+          "default_view": "grid",
+          "views": [
+            {
+              "id": "grid",
+              "label": "Мозаика",
+              "icon": "grid"
+            },
+            {
+              "id": "strip",
+              "label": "Лента",
+              "icon": "toc"
+            }
+          ],
+          "labels": {
+            "open": "Обзор книги",
+            "pages": "Страницы",
+            "sections": "Разделы",
+            "view": "Вид обзора",
+            "jump": "Перейти к номеру",
+            "error": "Не удалось загрузить предпросмотр. Открытие по номеру доступно.",
+            "retry": "Повторить",
+            "help": "Миниатюры загружаются по мере прокрутки. PDF и DjVu показывают страницы оригинала, EPUB и другие текстовые форматы — разделы. Нажмите на карточку, чтобы продолжить чтение."
+          }
+        },
+        "overview_catalog_available": true,
+        "location_protocol": 1,
+        "positions_catalog_available": true,
+        "location_writer_schema_ready": true
+      },
+      "metrics": {
+        "application_lines": 7237,
+        "application_bytes": 551397,
+        "core_lines": 1059,
+        "plugin_lines": 6178,
+        "ui_lines": 2843,
+        "ui_bytes": 258552,
+        "config_lines": 1662,
+        "tests_lines": 7635
+      },
+      "delta": {
+        "application_lines": 8,
+        "application_bytes": 480,
+        "core_lines": 0,
+        "plugin_lines": 8,
+        "ui_lines": 0,
+        "ui_bytes": 0,
+        "config_lines": 0,
+        "tests_lines": 51
+      },
+      "remaining": [
+        "Continuation headers/footers enter body stream; see PLAN.",
+        "Full/bilingual/convert complex layouts and broad Unicode/RTL acceptance still open.",
+        "Browser tool denied localhost; no browser bypass, Safari/iPhone/Android acceptance remains open."
+      ]
+    },
+    "pdf_edges_20261029": {
+      "scope": "Config-owned repeated page-edge detection and continuation column indents; shared validation at save and export. Quantized repeated-edge heuristic, not universal PDF template recognition.",
+      "tests": {
+        "python_passed": 295,
+        "failed": 0,
+        "skipped": 0,
+        "log": "/private/tmp/bookbridge-pdf-edges-20261029/python-all.log",
+        "new_regression_tests": 4,
+        "source_sha_temp_preserved": true,
+        "unique_edge_paragraph_and_repeating_body_not_anchored": true,
+        "policy_disabled_legacy_layout_verified": true,
+        "malformed_config_never_overwrites_saved_file": true
+      },
+      "native_cached_full_pdf": {
+        "original_pages": 180,
+        "output_pages": 188,
+        "continuation_pages": [
+          9,
+          20,
+          77,
+          79,
+          107,
+          109,
+          110,
+          174
+        ],
+        "all_180_original_rectangles_rotations_preserved": true,
+        "all_223_vector_visual_properties_preserved": true,
+        "original_metadata_preserved": true,
+        "expected_nonwhitespace_codepoints": 136089,
+        "actual_nonwhitespace_codepoints": 136089,
+        "missing": {},
+        "extra": {},
+        "none_of_8_continuations_has_recurring_footer_or_date_header": true,
+        "character_inventory_not_reading_order_proof": true,
+        "ascii_hyphens": 708,
+        "ascii_semicolon": 1,
+        "bytes": 2313249
+      },
+      "timing": {
+        "candidate_export_seconds": 64.1,
+        "real_service_export_and_basic_checks_seconds": 67,
+        "translation_reused_no_new_inference": true
+      },
+      "independent_review": {
+        "draft_author": "qwen/qwen3.8-max",
+        "main_corrected_before_apply": [
+          "Draft per-page anchor counting never reached minimum.",
+          "Draft used translated strings and never gated overflow.",
+          "Draft changed plan tuple shape inconsistently."
+        ],
+        "rejected_drafts_not_applied": true,
+        "reviewer": "kmc/k3",
+        "job": "job-1029-6042de",
+        "no_confirmed_remaining_runtime_defects_in_scoped_source": true,
+        "spec_tolerance_minimum_clarified_to_point_one": true,
+        "config_defaults_and_live_result_verified_by_main": true
+      },
+      "live_after_restart": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "before_books": 17,
+        "originals_sha256_unchanged": 17,
+        "library_books": 17,
+        "result_sync": {
+          "done": 4,
+          "total": 4,
+          "failed": 0,
+          "error": null,
+          "running": false
+        },
+        "results": [
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "bilingual",
+            "format": "pdf",
+            "pages": 309,
+            "warnings": 1
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 295,
+            "warnings": 3
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "convert",
+            "format": "pdf",
+            "pages": 79,
+            "warnings": 2
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 343,
+            "warnings": 4
+          }
+        ],
+        "assets": {
+          "/reader/positions.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/loader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/overview.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/chrome.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/library.mjs": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "latency_ms": {
+          "/api/state": {
+            "median": 39.12,
+            "samples": [
+              41.06,
+              39.14,
+              39.12,
+              38.86,
+              38.87,
+              38.77,
+              40.06
+            ]
+          },
+          "/api/library": {
+            "median": 27.67,
+            "samples": [
+              38.02,
+              25.13,
+              24.52,
+              27.67,
+              31.66,
+              99.36,
+              25.06
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 23.97,
+            "samples": [
+              24.11,
+              24.71,
+              23.37,
+              23.97,
+              24.32,
+              23.78,
+              23.41
+            ]
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.0,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.75,
+            "warnings": []
+          }
+        ],
+        "chrome": {
+          "id": "chrome",
+          "label": "Панели полного экрана",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2200,
+          "reveal_zone_px": 40,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Меню появляется у верхнего края, по тапу в центре листа или клавише Tab. Тапы по краям листают страницы. Escape выходит из полного экрана."
+          }
+        },
+        "overview": {
+          "id": "overview",
+          "label": "Обзор страниц",
+          "enabled": true,
+          "module": "overview.mjs",
+          "preview_size": 144,
+          "cache_size": 24,
+          "concurrency": 2,
+          "overscan": 1,
+          "scroll_span_px": 1000000,
+          "default_view": "grid",
+          "views": [
+            {
+              "id": "grid",
+              "label": "Мозаика",
+              "icon": "grid"
+            },
+            {
+              "id": "strip",
+              "label": "Лента",
+              "icon": "toc"
+            }
+          ],
+          "labels": {
+            "open": "Обзор книги",
+            "pages": "Страницы",
+            "sections": "Разделы",
+            "view": "Вид обзора",
+            "jump": "Перейти к номеру",
+            "error": "Не удалось загрузить предпросмотр. Открытие по номеру доступно.",
+            "retry": "Повторить",
+            "help": "Миниатюры загружаются по мере прокрутки. PDF и DjVu показывают страницы оригинала, EPUB и другие текстовые форматы — разделы. Нажмите на карточку, чтобы продолжить чтение."
+          }
+        },
+        "overview_catalog_available": true,
+        "location_protocol": 1,
+        "positions_catalog_available": true,
+        "location_writer_schema_ready": true
+      },
+      "real_service_generation_download_library": {
+        "id": "5c595c90e42b4520aed4dac2eddcd71e",
+        "library_book_id": "6a496d70fabc8287f8abce6241cc282e",
+        "download_url": "http://127.0.0.1:8765/api/download?id=5c595c90e42b4520aed4dac2eddcd71e",
+        "reader_url": "http://127.0.0.1:8765/reader/index.html?kind=source&id=6a496d70fabc8287f8abce6241cc282e",
+        "title": "user-document — исправленное оформление",
+        "pages": 188,
+        "original_pages": 180,
+        "seconds": 67,
+        "bytes": 2313249,
+        "originals_sha256_unchanged": 17,
+        "old_output_sha256_unchanged": true,
+        "real_http_download_sha256_match": true,
+        "automatically_added_to_library": true,
+        "all_5101_blocks_reused_no_model_tasks": true,
+        "quality_heuristics_only": true,
+        "back_translated_segments": 0,
+        "translation_semantic_quality_not_rechecked": true,
+        "all_136089_nonwhitespace_codepoints_present": true,
+        "all_180_original_page_dimensions_rotations_preserved": true,
+        "cover_png_verified": true,
+        "reader_asset_head": 200,
+        "browser_visual_verified": false,
+        "before_library_books": 17,
+        "after_library_books": 18
+      },
+      "native_actual_output_png_reviewed": true,
+      "metrics": {
+        "application_lines": 7265,
+        "application_bytes": 553478,
+        "core_lines": 1061,
+        "plugin_lines": 6204,
+        "ui_lines": 2843,
+        "ui_bytes": 258552,
+        "config_lines": 1672,
+        "tests_lines": 7690
+      },
+      "delta": {
+        "application_lines": 28,
+        "application_bytes": 2081,
+        "core_lines": 2,
+        "plugin_lines": 26,
+        "ui_lines": 0,
+        "ui_bytes": 0,
+        "config_lines": 10,
+        "tests_lines": 55
+      },
+      "remaining": [
+        "Clear source-page continuation labels.",
+        "Acceptance on more source books, full/bilingual/convert complex tables/illustrations/links and Unicode/RTL.",
+        "Native PDF PNG inspection does not replace denied browser visual acceptance."
+      ]
+    },
+    "archive_in_progress_20261029": {
+      "status": "in_progress_not_released",
+      "baseline_originals_sha256_match": 18,
+      "stage": "/private/tmp/bookbridge-archive-20261029",
+      "annotation_validator": {
+        "author": "glm/glm-5.3-flash",
+        "matched_author_confirmation": "job-1029-3249c7",
+        "reviewer": "kmc/k3",
+        "review_job": "job-1029-3856be",
+        "target_tests_passed": 10,
+        "source_changed": true,
+        "service_restart_for_this_change": true
+      },
+      "archive_format_prototypes": "Private drafts only, not applied; reject versionTrue/final-newlineID/max_items bugs before any use",
+      "next": "Reading chrome source and automated/native checks released; visual and independent-source acceptance remain open. Next implementation: safe versioned library archive, starting from pure format validation and real temporary-book round trips.",
+      "internet_research": "User explicitly authorized official-source built-in search this turn; global models manifest unchanged.",
+      "approval_review_failure": "Worker call failed dueusage; read-only usage tool ordinaryUsageAllowed=true, originalgatedsamecall retriedsuccessfully job-1029-4fee08; no resetcredits/accounts used."
+    },
+    "reading_chrome_20261029": {
+      "scope": "Ordinary and native-fullscreen reading share one chrome controller; persistent transparent progress, compact truthful counters and library-derived document captions. No browser visual acceptance.",
+      "released": true,
+      "auto_hide_reading": true,
+      "keep_progress_visible": true,
+      "server_tests": {
+        "passed": 299,
+        "skipped": 0,
+        "failed": 0
+      },
+      "dom_tests": {
+        "passed": 161,
+        "skipped": 0,
+        "failed": 0
+      },
+      "behavior_tests": [
+        "ordinary standalone and explicitly opted-in same-origin host",
+        "top mouse zone, center tap, Tab, accessible reveal, focused editing",
+        "selection and dialogs preserve current chrome visibility",
+        "no surface geometry changes from chrome visibility",
+        "host and native fullscreen offsets, view changes, current iframe ownership and cleanup",
+        "persistent counts with navigation disabled or empty EPUB index",
+        "PDF physical pages, EPUB screens in current section and accessible full scope",
+        "precise scrub percent, cancellation, stale preview, cache bound and retry",
+        "healthy reader reuse refreshes title and output mode without recreation, stale book requests ignored"
+      ],
+      "single_sources": {
+        "visibility": "ui.reader.addons.chrome",
+        "count_labels": "ui.reader.labels.position_*",
+        "appearance": "shared ui.theme via theme.css/components.css",
+        "caption": "library book origin and linked output mode, not filename",
+        "domain_annotation_validation": "annotations.validate_content reused by save_mark; pure no-IO extraction"
+      },
+      "reviews": {
+        "progress": {
+          "author": "kmc/k3",
+          "reviewer": "glm/glm-5.3-flash",
+          "job": "job-1029-e607d4",
+          "scope": "source only; runtime claims rechecked by local tests"
+        },
+        "chrome": {
+          "author": "glm/glm-5.3-flash",
+          "integration_verified_by_main": true,
+          "independent_other_vendor_review_complete": false,
+          "attempts": [
+            {
+              "job": "job-1029-d15837",
+              "requested": "kmc-k3",
+              "outcome": "502 and fallback network failure; Qwen quota message rejected, not a review"
+            },
+            {
+              "job": "job-1029-cc57ab",
+              "requested": "ds-deepseek-v4-flash",
+              "outcome": "network failure; Qwen quota message rejected, not a review"
+            },
+            {
+              "job": "job-1029-efbd4f",
+              "requested": "amkimi",
+              "outcome": "404 provider retired model; no answer"
+            }
+          ]
+        },
+        "empty_epub_index": {
+          "author": "glm/glm-5.3-flash",
+          "job": "job-1029-fb2a88",
+          "main_verified": true,
+          "independent_other_vendor_review_complete": false
+        }
+      },
+      "live": {
+        "server": "running",
+        "browser_visual_verified": false,
+        "before_books": 18,
+        "originals_sha256_unchanged": 18,
+        "library_books": 18,
+        "result_sync": {
+          "done": 5,
+          "total": 5,
+          "failed": 0,
+          "error": null,
+          "running": false
+        },
+        "results": [
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "bilingual",
+            "format": "pdf",
+            "pages": 309,
+            "warnings": 1
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 295,
+            "warnings": 3
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "convert",
+            "format": "pdf",
+            "pages": 79,
+            "warnings": 2
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 343,
+            "warnings": 4
+          },
+          {
+            "ready": true,
+            "sha256_match": true,
+            "idempotent": true,
+            "cover": 200,
+            "mode": "full",
+            "format": "pdf",
+            "pages": 188,
+            "warnings": 2
+          }
+        ],
+        "assets": {
+          "/reader/positions.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/loader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/session.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/epub-reader.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/overview.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/chrome.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/ui.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/reader/reader.css": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/library.mjs": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/workspace.js": {
+            "status": 200,
+            "unchanged": 304
+          },
+          "/style.css": {
+            "status": 200,
+            "unchanged": 304
+          }
+        },
+        "latency_ms": {
+          "/api/state": {
+            "median": 40.08,
+            "samples": [
+              40.24,
+              39.37,
+              40.15,
+              39.65,
+              40.08,
+              39.91,
+              40.24
+            ]
+          },
+          "/api/library": {
+            "median": 24.73,
+            "samples": [
+              24.48,
+              24.36,
+              24.73,
+              24.34,
+              27.12,
+              25.04,
+              24.86
+            ]
+          },
+          "/api/reader/preferences": {
+            "median": 23.28,
+            "samples": [
+              23.19,
+              23.31,
+              22.92,
+              23.17,
+              23.28,
+              23.34,
+              23.43
+            ]
+          }
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "translation": "Книга находится на столе.",
+            "seconds": 1.21,
+            "warnings": []
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "translation": "The book is on the table.",
+            "seconds": 0.72,
+            "warnings": []
+          }
+        ],
+        "chrome": {
+          "id": "chrome",
+          "label": "Панели чтения",
+          "enabled": true,
+          "module": "chrome.mjs",
+          "hide_delay_ms": 2200,
+          "reveal_zone_px": 40,
+          "labels": {
+            "reveal": "Показать меню",
+            "help": "Верхние панели скрыты при чтении. Наведите мышь к верхнему краю, коснитесь центра листа или нажмите Tab, чтобы открыть меню. Тапы по краям листают страницы. Счётчик страниц остаётся внизу. Escape выходит из полного экрана."
+          },
+          "auto_hide_reading": true,
+          "keep_progress_visible": true
+        },
+        "overview": {
+          "id": "overview",
+          "label": "Обзор страниц",
+          "enabled": true,
+          "module": "overview.mjs",
+          "preview_size": 144,
+          "cache_size": 24,
+          "concurrency": 2,
+          "overscan": 1,
+          "scroll_span_px": 1000000,
+          "default_view": "grid",
+          "views": [
+            {
+              "id": "grid",
+              "label": "Мозаика",
+              "icon": "grid"
+            },
+            {
+              "id": "strip",
+              "label": "Лента",
+              "icon": "toc"
+            }
+          ],
+          "labels": {
+            "open": "Обзор книги",
+            "pages": "Страницы",
+            "sections": "Разделы",
+            "view": "Вид обзора",
+            "jump": "Перейти к номеру",
+            "error": "Не удалось загрузить предпросмотр. Открытие по номеру доступно.",
+            "retry": "Повторить",
+            "help": "Миниатюры загружаются по мере прокрутки. PDF и DjVu показывают страницы оригинала, EPUB и другие текстовые форматы — разделы. Нажмите на карточку, чтобы продолжить чтение."
+          }
+        },
+        "overview_catalog_available": true,
+        "location_protocol": 1,
+        "positions_catalog_available": true,
+        "location_writer_schema_ready": true
+      },
+      "deployment": {
+        "backup_before_restart": true,
+        "originals_before": 18,
+        "originals_sha256_unchanged": 18,
+        "loaded_local_llm_before_restart": false,
+        "service_restart_count": 1,
+        "followup_without_restart": true,
+        "verification_probe_error": "Initial asset probe used nonexistent /plugins/workspace.js; corrected observer verified actual /workspace.js, no application error hidden."
+      },
+      "metrics": {
+        "application_lines": 7391,
+        "application_bytes": 563707,
+        "core_lines": 1061,
+        "plugin_lines": 6330,
+        "ui_lines": 2963,
+        "ui_bytes": 268368,
+        "config_lines": 1677,
+        "tests_lines": 7807
+      },
+      "delta": {
+        "application_lines": 126,
+        "application_bytes": 10229,
+        "core_lines": 0,
+        "plugin_lines": 126,
+        "ui_lines": 120,
+        "ui_bytes": 9816,
+        "tests_lines": 117,
+        "config_lines": 5
+      },
+      "limitations": [
+        "Browser localhost denial respected; no CUA/CDP/alternate browser bypass. Safari/iPhone/Android painting, pointer hit areas, actual native fullscreen and first-paint speed remain unverified.",
+        "Independent other-vendor source review of chrome and last EPUB edge correction remains unconfirmed because allowed model routes failed. Progress source review completed.",
+        "EPUB screen count is for the current section, not a global book pagination map.",
+        "Archive format drafts remain private and unapplied; no archive import/export feature is claimed."
+      ],
+      "evidence_directory": "/private/tmp/bookbridge-reading-chrome-20261029"
+    },
+    "compact_host_20261029": {
+      "trigger": "User screenshot: full-height left navigation occluded first book-title and reader controls; three stacked host/reader bars consumed too much space.",
+      "implementation": [
+        "Single existing caption renderer supplies the compact brand title only in opted-in reading; app name restored on other views and disabled chrome. Source/translation remains in tooltip.",
+        "Separate title band hidden only in opted-in reading; shared 44px control targets retained, decorative vertical padding reduced.",
+        "Existing navigation becomes bounded floating menu below measured host appbar plus child controls; bottom:auto prevents full-height clipping/overlap.",
+        "One chrome measurement function and ResizeObserver own height reflection; current-host guard and disposal remove both CSS variables without clearing replacement frame state."
+      ],
+      "server_tests": {
+        "passed": 299,
+        "failed": 0,
+        "skipped": 0
+      },
+      "dom_tests": {
+        "passed": 165,
+        "failed": 0,
+        "skipped": 0
+      },
+      "target_checks": {
+        "caption_and_chrome_before_final": 17,
+        "layout_caption_host": 12,
+        "contracts_theme": 28
+      },
+      "live": {
+        "library_books": 18,
+        "sha256_unchanged": 18,
+        "ready_results_verified": 5,
+        "assets": {
+          "/workspace.js": [
+            200,
+            304
+          ],
+          "/style.css": [
+            200,
+            304
+          ],
+          "/reader/chrome.mjs": [
+            200,
+            304
+          ],
+          "/reader/reader.css": [
+            200,
+            304
+          ]
+        },
+        "translations": [
+          {
+            "source": "en",
+            "target": "ru",
+            "seconds": 1.42,
+            "translation": "Книга находится на столе."
+          },
+          {
+            "source": "ru",
+            "target": "en",
+            "seconds": 0.69,
+            "translation": "The book is on the table."
+          }
+        ],
+        "browser_visual_verified": false
+      },
+      "browser_visual_verified": false,
+      "independent_other_vendor_review_complete": false,
+      "worker_evidence": [
+        {
+          "job": "job-1029-6c6fbf",
+          "served": "glm/glm-5.3-flash",
+          "result": "Live READY"
+        },
+        {
+          "job": "job-1029-894fbd",
+          "result": "GLM503; Pro network; Qwen503, no code"
+        },
+        {
+          "job": "job-1029-70624f",
+          "result": "GLM503; Pro network; Qwen503, no code"
+        },
+        {
+          "job": "job-1029-a9c082",
+          "result": "DeepSeek network timeout, no independent review"
+        }
+      ],
+      "implementation_fallback": "Main implemented after executor failure using standing explicit user grant; no failed model answer counted as code or review.",
+      "metrics": {
+        "application_lines": 7403,
+        "core_lines": 1061,
+        "plugin_lines": 6342,
+        "ui_lines": 2975,
+        "config_lines": 1677,
+        "tests_lines": 7839
+      },
+      "delta": {
+        "application_lines": 12,
+        "application_bytes": 1659,
+        "core_lines": 0,
+        "plugin_lines": 12,
+        "ui_lines": 12,
+        "ui_bytes": 1659,
+        "tests_lines": 32,
+        "config_lines": 0
+      },
+      "limitations": [
+        "CSS-cascade/DOM input/ownership checks do not measure browser paint, actual bounds or Safari/Windows hit testing. Browser access denial not bypassed.",
+        "Windows launchers, dependency installation and native tools have not been executed on Windows. Transfer archive is source handoff, not a certified Windows port."
+      ],
+      "evidence_directory": "/private/tmp/bookbridge-compact-host-20261029"
+    },
+    "project_transfer_windows_20261029": {
+      "artifact": "BookBridge-Windows-2026-10-29.zip",
+      "kind": "Source project handoff for further Windows development, not a verified native Windows release",
+      "archive_integrity": "CRC and each manifest SHA256 checked; full own-source and static/vendor-reader-asset coverage asserted",
+      "smoke": {
+        "unpacked_copy_booted": true,
+        "new_library_empty": true,
+        "api_state_and_preferences": true,
+        "reader_assets": true,
+        "environment": "Mac Python 3.12 with existing dependencies, not Windows execution",
+        "windows_config_fonts_preserved": true
+      },
+      "included": [
+        "own source",
+        "single config derived for Windows font paths",
+        "reader vendor JS with licenses",
+        "tests and portable JSDOM runner",
+        "classics fixtures",
+        "Windows install/start CMD and transfer guide",
+        "entrypoint metadata for optional Google CLI",
+        "project instructions and current backlog"
+      ],
+      "excluded": [
+        "data, personal library, API/OAuth credentials",
+        "model weights",
+        "Mac native binaries",
+        "virtual environment, node_modules and work files"
+      ],
+      "config_preservation": "Mac config hash verified unchanged; archive changes only Windows font paths and Google CLI node placeholder",
+      "known_platform_work": [
+        "Windows CMD and dependency installation not executed on Windows",
+        "Managed local runtime still Mac-specific: tar.gz, llama-server basename and architecture guard; Windows adapter required",
+        "DjVuLibre tools need target install/PATH",
+        "External subscriptions and API accounts require new login/test on target"
+      ],
+      "packaging_findings_resolved": [
+        "Generic build-directory filter initially omitted compiled PDF.js; fixed to preserve all static reader assets and assert complete coverage before ZIP publication",
+        "Initial EPUB smoke URL was guessed incorrectly; final smoke derives engine scripts/modules and addons from config"
+      ]
+    }
+  },
+  "production_originals_unchanged": true
+}

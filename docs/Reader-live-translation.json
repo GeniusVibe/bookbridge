@@ -1,0 +1,160 @@
+{
+  "date": "2026-10-23",
+  "test": {
+    "provider": "offline",
+    "source": "en",
+    "target": "ru",
+    "text": "The library stores books on this computer. The train leaves at 18:30."
+  },
+  "result": {
+    "translation": "Библиотека хранит книги на этом компьютере. Поезд отправляется в 18:30.",
+    "seconds": 6.2,
+    "characters_per_second": 11.12,
+    "provider": "offline",
+    "model": "",
+    "warnings": [],
+    "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+  },
+  "pagination": {
+    "date": "2026-10-23",
+    "real_uploaded_txt": true,
+    "blocks": 105,
+    "page_sizes": [
+      40,
+      40,
+      25
+    ],
+    "last_paragraph_accessible": true,
+    "unique_blocks": 105
+  },
+  "authentication": {
+    "date": "2026-10-23",
+    "tests_total": 91,
+    "signed_jwt_and_auth_tests": 18,
+    "discovery_reachable": true,
+    "jwks_rs256_keys": 4,
+    "chatgpt_accounts_at_check": 0,
+    "google_api_key_present_at_check": false,
+    "real_subscription_generation_verified": false,
+    "browser_visual_qa": "blocked_by_browser_policy",
+    "google_cli_version": "0.65.0",
+    "google_cli_interactive_start_verified": true,
+    "google_cli_translation_adapter_implemented": false
+  },
+  "latest_service_smoke": {
+    "auth_accounts": 0,
+    "clock_skew_seconds": 120,
+    "language_plugin": {
+      "id": "language",
+      "result": {
+        "language": "ru",
+        "note": "Статистическая подсказка; короткий или смешанный текст может определяться неверно."
+      },
+      "seconds": 0.807
+    },
+    "hyphenation_plugin": {
+      "id": "hyphenation",
+      "result": {
+        "language": "ru",
+        "words": [
+          {
+            "original": "переводчик",
+            "hyphenated": "пе-ре-вод-чик"
+          },
+          {
+            "original": "библиотека",
+            "hyphenated": "биб-лио-те-ка"
+          },
+          {
+            "original": "синхронизация",
+            "hyphenated": "син-хро-ни-за-ция"
+          }
+        ],
+        "note": "Предпросмотр словарных переносов. Документы не изменены."
+      },
+      "seconds": 0.257
+    },
+    "translation": {
+      "translation": "Библиотека хранит книги на этом компьютере. Поезд отправляется в 18:30.",
+      "seconds": 1.41,
+      "characters_per_second": 49.08,
+      "provider": "offline",
+      "model": "",
+      "warnings": [],
+      "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+    },
+    "visual_safari_verified": false,
+    "live_chatgpt_generation_verified": false
+  },
+  "library_ui_live_check": {
+    "settings_groups": 5,
+    "books": 4,
+    "pdf_pages": 180,
+    "source_range": true,
+    "position_saved_and_restored": true,
+    "original_sha_unchanged": true,
+    "translation": {
+      "translation": "Библиотека хранит книги на этом компьютере. Поезд отправляется в 18:30.",
+      "seconds": 1.45,
+      "characters_per_second": 47.65,
+      "provider": "offline",
+      "model": "",
+      "warnings": [],
+      "note": "Это реальный перевод короткого текста. Проверка признаков ошибок не гарантирует точность смысла всей книги."
+    },
+    "actual_chatgpt_accounts": 0,
+    "visual_safari_verified": false
+  },
+  "library_views_live_check": {
+    "books": 4,
+    "covers": [
+      {
+        "format": "pdf",
+        "status": 200,
+        "bytes": 16725,
+        "seconds": 0.005,
+        "size": [
+          240,
+          311
+        ]
+      },
+      {
+        "format": "epub",
+        "status": 200,
+        "bytes": 124817,
+        "seconds": 0.004,
+        "size": [
+          200,
+          316
+        ]
+      },
+      {
+        "format": "fb2",
+        "status": 200,
+        "bytes": 70877,
+        "seconds": 0.004,
+        "size": [
+          240,
+          319
+        ]
+      },
+      {
+        "format": "txt",
+        "status": 204,
+        "bytes": 0,
+        "seconds": 0.004
+      }
+    ],
+    "browser_visual_verified": false,
+    "mode_saved": true,
+    "mode_restored": true,
+    "originals_unchanged": true,
+    "python_tests": 133,
+    "library_dom_scenarios": 15,
+    "settings_dom_scenarios": 13,
+    "independent_vendor_review_verified": false,
+    "live_book_data_dom_integration": true,
+    "independent_review_note": "Requested DeepSeek/Qwen/Kimi; served GLM fallback matched code author, excluded from independent acceptance.",
+    "latest_targeted_tests": 20
+  }
+}

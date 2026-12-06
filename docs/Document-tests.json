@@ -1,0 +1,13 @@
+{
+  "600_pages": {
+    "source_pages": 600,
+    "output_pages": 600,
+    "content_checked_on_every_page": true
+  },
+  "djvu": {
+    "input_pages": 1,
+    "output_pages": 2,
+    "translation_present": true,
+    "images_present": true
+  }
+}

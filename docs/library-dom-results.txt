@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: library DOM controller
+    # Subtest: renders count and resume/open buttons
+    ok 1 - renders count and resume/open buttons
+      ---
+      duration_ms: 212.739506
+      ...
+    # Subtest: malicious title stays plain text (no img HTML)
+    ok 2 - malicious title stays plain text (no img HTML)
+      ---
+      duration_ms: 81.940228
+      ...
+    # Subtest: renamed config label reflected after load
+    ok 3 - renamed config label reflected after load
+      ---
+      duration_ms: 59.808511
+      ...
+    # Subtest: search query is URL-encoded
+    ok 4 - search query is URL-encoded
+      ---
+      duration_ms: 70.462312
+      ...
+    # Subtest: stale loads ignored: older success/error dropped, latest retained
+    ok 5 - stale loads ignored: older success/error dropped, latest retained
+      ---
+      duration_ms: 43.776851
+      ...
+    # Subtest: empty array shows empty state
+    ok 6 - empty array shows empty state
+      ---
+      duration_ms: 49.27911
+      ...
+    # Subtest: malformed/non-array response -> onError non-blank string
+    ok 7 - malformed/non-array response -> onError non-blank string
+      ---
+      duration_ms: 131.503832
+      ...
+    # Subtest: failed open re-enables button + onError; successful open passes id
+    ok 8 - failed open re-enables button + onError; successful open passes id
+      ---
+      duration_ms: 80.750092
+      ...
+    # Subtest: debounced input sends actual typed query (1ms fixture delay)
+    ok 9 - debounced input sends actual typed query (1ms fixture delay)
+      ---
+      duration_ms: 54.922744
+      ...
+    # Subtest: view click switches to list without refetch or card rerender
+    ok 10 - view click switches to list without refetch or card rerender
+      ---
+      duration_ms: 58.534994
+      ...
+    # Subtest: failing saveView keeps tiles view, re-enables buttons, keeps cards
+    ok 11 - failing saveView keeps tiles view, re-enables buttons, keeps cards
+      ---
+      duration_ms: 36.978764
+      ...
+    # Subtest: pending saveView disables both buttons; resolve applies view
+    ok 12 - pending saveView disables both buttons; resolve applies view
+      ---
+      duration_ms: 75.550581
+      ...
+library_dom: PASS 15/15
+    # Subtest: cover image from valid 32-hex id; load/error toggles placeholder in both modes
+    ok 13 - cover image from valid 32-hex id; load/error toggles placeholder in both modes
+      ---
+      duration_ms: 47.08849
+      ...
+    # Subtest: invalid id renders no img even with malicious cover_url; text stays literal
+    ok 14 - invalid id renders no img even with malicious cover_url; text stays literal
+      ---
+      duration_ms: 39.418932
+      ...
+    # Subtest: view label rename reflected on load, same buttons retained
+    ok 15 - view label rename reflected on load, same buttons retained
+      ---
+      duration_ms: 24.872199
+      ...
+    1..15
+ok 1 - library DOM controller
+  ---
+  duration_ms: 1079.945342
+  ...
+1..1
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1088.17255

@@ -1,0 +1,6 @@
+{
+  "name": "bookbridge-ui-tests",
+  "private": true,
+  "scripts": { "test": "node run-dom-tests.cjs" },
+  "devDependencies": { "jsdom": "26.1.0" }
+}

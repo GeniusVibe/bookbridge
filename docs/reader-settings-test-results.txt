@@ -1,0 +1,13 @@
+test_preferences_returns_full_catalog (test_reader_settings.TestCatalog.test_preferences_returns_full_catalog) ... ok
+test_reader_preferences_http (test_reader_settings.TestHTTP.test_reader_preferences_http) ... WARNING:root:POST failed (ValueError)
+ok
+test_parallel_read_modify_write_no_lost_fields (test_reader_settings.TestParallel.test_parallel_read_modify_write_no_lost_fields) ... ok
+test_invalid_bodies_raise_and_config_unchanged (test_reader_settings.TestSavePreferences.test_invalid_bodies_raise_and_config_unchanged) ... ok
+test_save_changes_defaults_and_persists_without_cache (test_reader_settings.TestSavePreferences.test_save_changes_defaults_and_persists_without_cache) ... ok
+test_save_config_rejects_invalid_reader (test_reader_settings.TestValidate.test_save_config_rejects_invalid_reader) ... ok
+test_validate_reader_bounds (test_reader_settings.TestValidate.test_validate_reader_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.818s
+
+OK

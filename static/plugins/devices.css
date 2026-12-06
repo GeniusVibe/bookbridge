@@ -1,0 +1,8 @@
+/* Phone access dialog. */
+.devices-dialog .dialog-content { display: grid; gap: var(--space-3); }
+.devices-dialog h3 { margin: var(--space-2) 0 0; font-size: var(--font-size-small); }
+.devices-dialog p { margin: 0; }
+.devices-url { overflow-wrap: anywhere; font-weight: 600; }
+.devices-code { font-size: var(--font-size-title); font-weight: 700; letter-spacing: .12em; }
+.devices-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.devices-row span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--font-size-small); }
