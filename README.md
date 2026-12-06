@@ -1,6 +1,6 @@
 # BookBridge
 
-[![tests](https://github.com/ogmio113/bookbridge/actions/workflows/tests.yml/badge.svg)](https://github.com/ogmio113/bookbridge/actions/workflows/tests.yml) [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE) ![Windows | macOS](https://img.shields.io/badge/Windows%20%7C%20macOS-local-555)
+[![tests](https://github.com/getvibemoney/bookbridge/actions/workflows/tests.yml/badge.svg)](https://github.com/getvibemoney/bookbridge/actions/workflows/tests.yml) [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE) ![Windows | macOS](https://img.shields.io/badge/Windows%20%7C%20macOS-local-555)
 
 Читалка и переводчик книг и документов в браузере. Сервер работает на вашем компьютере, книги хранятся у вас, телефон и планшет подключаются к нему как приложение.
 
