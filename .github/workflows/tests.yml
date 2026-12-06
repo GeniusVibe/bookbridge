@@ -26,3 +26,11 @@ jobs:
       - run: npm ci --prefix tests && npm test --prefix tests
         env:
           BOOKBRIDGE_TEST_MODULES: ${{ github.workspace }}/tests/node_modules/jsdom
+  publish-check:
+    # No personal mail, home paths, keys or private files may reach this public repository.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python .github/scripts/publish_check.py
