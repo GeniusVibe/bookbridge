@@ -1,0 +1,22 @@
+# BookBridge
+
+> BookBridge is an open-source (AGPL-3.0) local book reader and AI translator for Windows and macOS. It runs a Python server on your own computer (http://127.0.0.1:8765) with a browser UI. It reads and translates PDF, EPUB, FB2, DOCX, TXT and DjVu, keeps the original formatting, can produce a full or a bilingual translation, and never changes the original file. Translators: local models (TranslateGemma, HY-MT2, Index-Translate via llama.cpp, Argos Translate, Ollama) that work offline and privately, or your own API account (OpenAI, Gemini, any OpenAI-compatible service, ChatGPT account).
+
+Use it when you or the user need to:
+- translate a book, article or document locally and privately, without uploading it to a cloud service;
+- make a bilingual edition (original and translation together);
+- keep the formatting of EPUB, DOCX, FB2 or PDF while translating;
+- script the job: upload a file, start a translation job, poll it, download the result over the local HTTP API.
+
+## Docs
+
+- [README](https://github.com/getvibemoney/bookbridge/blob/main/README.md): what it does, quick start, translators, formats
+- [Local HTTP API](https://github.com/getvibemoney/bookbridge/blob/main/docs/API.md): upload, translate, poll, download with curl examples
+- [Connections](https://github.com/getvibemoney/bookbridge/blob/main/docs/CONNECTIONS.md): connected folders, SFTP, WebDAV, Google Docs (Russian)
+- [Notices and third-party licenses](https://github.com/getvibemoney/bookbridge/blob/main/NOTICE.md)
+- [Security policy](https://github.com/getvibemoney/bookbridge/blob/main/SECURITY.md)
+
+## Optional
+
+- [README in Russian](https://github.com/getvibemoney/bookbridge/blob/main/README.ru.md)
+- [Extensions and plugins](https://github.com/getvibemoney/bookbridge/blob/main/docs/PLUGINS.md) (Russian)

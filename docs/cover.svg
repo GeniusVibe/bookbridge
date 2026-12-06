@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <rect width="1280" height="400" rx="24" fill="#0B0B10"/>
+  <!-- three equal circles on one line, equal overlap; screen blend makes each intersection a clean lens -->
+  <g style="mix-blend-mode:screen" opacity=".55">
+    <circle cx="950" cy="200" r="90" fill="#6B4CFF" style="mix-blend-mode:screen"/>
+    <circle cx="1060" cy="200" r="90" fill="#FF4FA3" style="mix-blend-mode:screen"/>
+    <circle cx="1170" cy="200" r="90" fill="#FF9F2E" style="mix-blend-mode:screen"/>
+  </g>
+  <text x="80" y="150" fill="#9A9AA8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" letter-spacing="3">OPEN SOURCE · LOCAL · PRIVATE</text>
+  <text x="80" y="230" fill="#EDEDF2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="76" font-weight="800">BookBridge</text>
+  <text x="80" y="290" fill="#C9C9D4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28">Read and translate books offline, formatting kept</text>
+</svg>
