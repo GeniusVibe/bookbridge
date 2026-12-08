@@ -29,6 +29,19 @@ class UIContracts(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertFalse(doc.xpath('//*[@data-help]'));self.assertNotIn('help', c['ui'])
 
+    def test_user_cabinet_rows_point_to_existing_sections(self):
+        c = config()
+        cabinet = c['ui']['cabinet']
+        sections = c['ui']['settings_sections']
+        self.assertEqual(sections[0]['id'], 'cabinet')
+        targets = {g['id'] for g in sections} | {p['id'] for g in sections for p in g.get('panels', [g])}
+        ids = [row['id'] for row in cabinet['rows']]
+        self.assertTrue(ids)
+        self.assertEqual(len(ids), len(set(ids)))
+        for row in cabinet['rows']:
+            self.assertIn(row['section'], targets)
+            self.assertTrue(row['label'].strip())
+
     def test_returning_chatgpt_login_reuses_exact_account_registration(self):
         c = config()
         saved = {'host_id': 'test-host', 'chatgpt_accounts': {'account': {'client_id': 'registered-client', 'id_token': 'fake-id-token', 'email': 'user@example.invalid'}}}

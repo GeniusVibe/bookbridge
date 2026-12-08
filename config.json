@@ -1,5 +1,5 @@
 {
-  "config_version": 3,
+  "config_version": 4,
   "app": {
     "name": "BookBridge",
     "host": "127.0.0.1",
@@ -652,7 +652,41 @@
       }
     ],
     "default_input": "document",
+    "cabinet": {
+      "hint": "Здесь только сводка: выберите строку, чтобы изменить настройку в её разделе.",
+      "rows": [
+        {
+          "id": "account",
+          "label": "Аккаунт ChatGPT",
+          "section": "connections"
+        },
+        {
+          "id": "translator",
+          "label": "Переводчик",
+          "section": "connections"
+        },
+        {
+          "id": "languages",
+          "label": "Языки перевода",
+          "section": "offline"
+        },
+        {
+          "id": "appearance",
+          "label": "Оформление",
+          "section": "appearance"
+        }
+      ]
+    },
     "settings_sections": [
+      {
+        "id": "cabinet",
+        "label": "Кабинет",
+        "panels": [
+          {
+            "id": "cabinet"
+          }
+        ]
+      },
       {
         "id": "connections",
         "label": "Подключения",

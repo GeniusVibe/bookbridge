@@ -470,6 +470,47 @@ async function main() {
     await t.refresh();assert.equal(d.querySelector('#accounts .account'),account);assert.equal(d.querySelector('#installedLanguages p'),language);assert.equal(d.querySelector('#modelStatus strong'),status);assert.equal(d.activeElement,account.querySelector('button'));
     stateExtra.accounts[0].email='Updated reader';stateExtra.offline[0].name='Russian → English';await t.refresh();assert.ok(d.querySelector('#accounts').textContent.includes('Updated reader'));assert.equal(d.querySelector('#installedLanguages p').textContent,'Russian → English');
     const oldSelect=persisted.config.ui.copy.action_select;persisted.config.ui.copy.action_select='Select fixture';await t.refresh();assert.equal(d.querySelector('#accounts .account button').textContent,'Select fixture');persisted.config.ui.copy.action_select=oldSelect;stateExtra={};await t.refresh();pass();
+    // User cabinet: config-driven summary rows from existing state, one row per configured setting, no second editors.
+    {
+      persisted.config.translation.provider=persisted.config.providers[0].id;await t.refresh();await flush();
+      const cabinet=t.getState().config.ui.cabinet;
+      assert.ok(cabinet && cabinet.rows.length>=4);
+      t.selectSettingsSection('cabinet');
+      const rows=[...d.querySelectorAll('#cabinetList .cabinet-row')];
+      assert.equal(rows.length,cabinet.rows.length);
+      for(const row of cabinet.rows){
+        const button=rows.find(b=>b.dataset.cabinet===row.id);
+        assert.ok(button,row.id);assert.ok(button.textContent.includes(row.label),row.id);
+        assert.equal(button.getAttribute('aria-label'),row.label+': '+button.title);
+        assert.ok(button.title.length>0,row.id);
+      }
+      const account=d.querySelector('#cabinetList [data-cabinet="account"]');
+      assert.equal(account.querySelector('.value').textContent,persisted.config.ui.copy.status_needs_login);
+      const lockedProvider=t.getState().config.providers.find(p=>p.id===t.getState().config.translation.provider);
+      const translator=d.querySelector('#cabinetList [data-cabinet="translator"]');
+      assert.ok(translator.title.startsWith(lockedProvider.model||lockedProvider.label),translator.title);
+      assert.ok(translator.title.includes(','),translator.title);
+      const languages=d.querySelector('#cabinetList [data-cabinet="languages"]');
+      assert.ok(languages.title.includes('→'),languages.title);
+      const appearance=d.querySelector('#cabinetList [data-cabinet="appearance"]');
+      assert.ok(appearance.title.includes(','),appearance.title);
+      assert.equal(d.getElementById('cabinetHint').textContent,cabinet.hint);
+      // Unchanged poll preserves cabinet nodes and focus; a changed account email re-renders only the value.
+      account.focus();await t.refresh();assert.equal(d.querySelector('#cabinetList [data-cabinet="account"]'),account);assert.equal(d.activeElement,account);
+      stateExtra={accounts:[{id:'cabinet-active',email:'cabinet@example.invalid',enabled:true}],active_account:'cabinet-active'};
+      await t.refresh();
+      assert.equal(d.querySelector('#cabinetList [data-cabinet="account"] .value').textContent,'cabinet@example.invalid');
+      stateExtra={};await t.refresh();
+      // A row opens the owning section (single editor), including member panels inside closed disclosures.
+      appearance.click();assert.equal(d.querySelector('[data-panel="appearance"]').closest('[data-settings-group]').classList.contains('hidden'),false);
+      t.selectSettingsSection('cabinet');
+      d.querySelector('#cabinetList [data-cabinet="languages"]').click();
+      assert.equal(d.querySelector('[data-panel="offline"]').closest('details').open,true);
+      t.selectSettingsSection('cabinet');
+      d.querySelector('#cabinetList [data-cabinet="translator"]').click();
+      assert.equal(d.querySelector('[data-panel="connections"]').closest('[data-settings-group]').classList.contains('hidden'),false);
+      pass();
+    }
     // Hidden settings do not fetch a plugin catalog; opening that section still does.
     d.getElementById('settings').close();const pluginsBefore=requestCounts['/api/plugins'];t.selectSettingsSection('plugins');await flush();assert.equal(requestCounts['/api/plugins'],pluginsBefore);
     d.getElementById('settingsButton').click();for(let i=0;i<10;i++)await flush();assert.ok(requestCounts['/api/plugins']>pluginsBefore);pass();

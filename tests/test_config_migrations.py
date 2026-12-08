@@ -39,4 +39,14 @@ class ConfigMigrations(unittest.TestCase):
   self.assertTrue(margins);self.assertEqual({row['id']:row['measure_em'] for row in margins},{row['id']:row['measure_em'] for a in self.current['ui']['reader']['addons'] for row in a.get('margins',[])})
   self.assertFalse(any('measure_rem' in row for row in margins))
 
+ def test_v3_gains_user_cabinet_and_keeps_other_values(self):
+  c=json.loads(json.dumps(self.current));c['config_version']=3
+  c['ui'].pop('cabinet');c['ui'].pop('settings_sections',None)
+  c['ui']['settings_sections']=[g for g in self.current['ui']['settings_sections'] if g['id']!='cabinet']
+  self.write(c);before=json.loads(json.dumps(c));m=settings.config()
+  self.assertEqual(m['config_version'],settings.CONFIG_VERSION)
+  self.assertEqual(m['ui']['cabinet'],self.current['ui']['cabinet'])
+  self.assertEqual(m['ui']['settings_sections'][0],{'id':'cabinet','label':'Кабинет','panels':[{'id':'cabinet'}]})
+  self.assertEqual(m['providers'],before['providers']);self.assertEqual(m['translation'],before['translation'])
+
 if __name__=='__main__':unittest.main()

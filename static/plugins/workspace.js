@@ -5,7 +5,7 @@ const topBar=document.querySelector('.top');if(topBar&&window.ResizeObserver)new
 const labels=new Proxy({},{get:(_,key)=>{const name=state?.config.ui.job_status_labels[key];return name?copy(name):undefined;}});
 const downloadName=job=>job.name.replace(/\.[^.]+$/,'')+'-'+job.target+'.'+job.format;
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
-let localRequest=null,localModelsSequence=0,localModelsVersion='',accountsVersion='',offlineVersion='',statusVersion='';
+let localRequest=null,localModelsSequence=0,localModelsVersion='',accountsVersion='',offlineVersion='',statusVersion='',cabinetVersion='';
 const api=async(path,body)=>{try{return await BookBridge.request(path,body,()=>copy('error_request_failed'),{revision:path==='/api/config'?state?.config_revision:undefined});}finally{if(body!==undefined&&path.startsWith('/api/local/')){localRequest=null;localModelsSequence++;}}};
 function localSnapshot(){if(!localRequest){const pending=api('/api/local').finally(()=>{if(localRequest===pending)localRequest=null;});localRequest=pending;}return localRequest;}
 function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),state?.config.ui.toast_ms);}
@@ -13,7 +13,7 @@ function settingsMessage(text,bad=false){$('settingsMessage').textContent=text;$
 function options(select,rows,value){select.replaceChildren();for(const [val,label]of rows){const el=node('option',label);el.value=val;select.append(el);}if(value!==undefined)select.value=value;}
 function timeText(seconds){if(!Number.isFinite(seconds))return '';return seconds<60?copy("template_seconds_short",{v0:seconds}):copy("template_minutes_seconds",{v0:Math.floor(seconds/60),v1:seconds%60});}
 async function refresh(initial=false){const sequence=++refreshSequence;initial=initial||!state;try{const next=await api('/api/state'+(state?'?source='+encodeURIComponent($('source').value)+'&target='+encodeURIComponent($('target').value):''));if(sequence!==refreshSequence)return;state=next;$('connectionAlert').classList.add('hidden');applyTheme(state.config);syncUiConfig();if(initial){const c=state.config;providerOptions(c.translation.provider);options($('outputFormat'),c.formats.output.map(x=>[x,x.toUpperCase()]),c.ui.default_output);$('source').value=c.translation.source;$('target').value=c.translation.target;fillLanguageOptions(c);providerHint();}
-renderHistory();if(document.body.dataset.view==='documents')loadLibrary().catch(e=>toast(e.message));renderOffline();renderAccounts();renderModelStatus();if(currentJob){const latest=state.jobs.find(j=>j.id===currentJob.id);if(latest)showJob(latest,false);}if(file?.state==='reading')await checkFile();if(initial)maybeAutoOpenAuth();}catch(error){if(sequence!==refreshSequence)return;$('connectionError').textContent=copy("error_connection_lost_prefix")+error.message;$('connectionAlert').classList.remove('hidden');if(initial)toast(error.message);}}
+renderHistory();if(document.body.dataset.view==='documents')loadLibrary().catch(e=>toast(e.message));renderOffline();renderAccounts();renderCabinet();renderModelStatus();if(currentJob){const latest=state.jobs.find(j=>j.id===currentJob.id);if(latest)showJob(latest,false);}if(file?.state==='reading')await checkFile();if(initial)maybeAutoOpenAuth();}catch(error){if(sequence!==refreshSequence)return;$('connectionError').textContent=copy("error_connection_lost_prefix")+error.message;$('connectionAlert').classList.remove('hidden');if(initial)toast(error.message);}}
 function providerHint(){
  if(!state)return;renderModelStatus();const p=state.config.providers.find(x=>x.id===$('provider').value);if(!p)return;
  $('providerHint').textContent=p.help||state.config.ui.provider_help[p.managed?'managed':p.type]||'';
@@ -106,6 +106,47 @@ async function saveConnection(){
 let lastHandledAuthTime=null;
 function maybeAutoOpenAuth(){const s=state.auth_status;if(!s||!['connected','missing_grant','error'].includes(s.state))return;if(lastHandledAuthTime===s.time)return;if($('settings').open)return;lastHandledAuthTime=s.time;$('settingsButton').click();selectSettingsSection('connections');}
 function renderAccounts(){const version=JSON.stringify([state.accounts,state.active_account,state.auth_status,state.config.ui.copy,state.config.ui.auth]);if(version===accountsVersion)return;accountsVersion=version;$('addAccount').classList.toggle('hidden',!state.accounts.length);const box=$('accounts');box.replaceChildren();for(const account of state.accounts){const row=node('div',undefined,'row account');const span=node('span',account.email);span.append(node('small',account.needs_login?state.config.ui.auth.reauth_label:(account.enabled?copy("label_plan_usage_allowed"):copy("label_plan_usage_not_allowed"))));row.append(span);if(account.id!==state.active_account){const select=node('button',copy("action_select"),'quiet');select.onclick=async()=>{try{await api('/api/auth/select',{id:account.id});await refresh();await loadMainModels();}catch(e){settingsMessage(e.message,true);}};row.append(select);}else row.append(node('small',copy("status_selected")));const logout=node('button',copy("action_disable"),'quiet');logout.onclick=async()=>{try{const result=await api('/api/auth/signout',{id:account.id});settingsMessage(result.message,!result.revoked);await refresh();await loadMainModels();}catch(e){settingsMessage(e.message,true);}};row.append(logout);box.append(row);}const status=state.auth_status;if(status?.message){const hint=node('p',undefined,'hint');hint.role='status';let text=status.message;if(status.stage)text+=' · '+status.stage;if(status.http>0)text+=' (HTTP '+status.http+')';hint.textContent=text;box.append(hint);}if(status?.state==='error'&&!state.accounts.length){const label=copy("action_start_new_login");const btn=node('button',label,'quiet');btn.title=state.config.ui.auth?.fresh_help||'';btn.onclick=()=>signIn(null,true);box.append(btn);}}
+function cabinetValue(id){
+ if(id==='account'){
+  const active=state.accounts.find(a=>a.id===state.active_account);
+  if(!active)return copy('status_needs_login');
+  if(active.needs_login)return state.config.ui.auth?.reauth_label||copy('status_needs_login');
+  return active.enabled?active.email||copy('status_needs_login'):copy('label_plan_usage_not_allowed');
+ }
+ if(id==='translator'){
+  const p=state.config.providers.find(x=>x.id===state.config.translation.provider),status=state.provider_status?.find(x=>x.id===p?.id);
+  if(!p)return state.config.translation.provider||'';
+  return status?`${status.model_name}, ${providerStatusText(status.state)}`:p.label;
+ }
+ if(id==='languages'){
+  const names=state.config.languages||{};
+  return `${names[state.config.translation.source]||state.config.translation.source} → ${names[state.config.translation.target]||state.config.translation.target}`;
+ }
+ if(id==='appearance'){
+  const theme=state.config.ui.theme;
+  return `${theme.font_labels?.[theme.font]||theme.font}, ${BookBridge.number(theme.font_size)}`;
+ }
+ return undefined;
+}
+// Cabinet: a config-driven summary only. Each row opens the section that owns the setting; no second editor lives here.
+function renderCabinet(){
+ if(!state)return;
+ const cabinet=state.config.ui.cabinet,list=$('cabinetList');
+ if(!cabinet||!list)return;
+ const version=JSON.stringify([cabinet,state.accounts,state.active_account,state.provider_status,state.config.translation,state.config.providers,state.config.languages,state.config.ui.theme,state.config.ui.copy,state.config.ui.auth]);
+ if(version===cabinetVersion)return;cabinetVersion=version;
+ $('cabinetHint').textContent=cabinet.hint||'';
+ list.replaceChildren();
+ for(const row of cabinet.rows||[]){
+  const value=cabinetValue(row.id);
+  if(value===undefined){console.warn('Unknown cabinet row: '+row.id);continue;}
+  const button=node('button',undefined,'nav-row cabinet-row');button.type='button';button.dataset.cabinet=row.id;
+  button.setAttribute('aria-label',`${row.label}: ${value}`);button.title=value;
+  button.append(node('span',row.label),node('span',value,'value'));
+  button.onclick=()=>selectSettingsSection(row.section);
+  list.append(button);
+ }
+}
 function renderOffline(){if(!state)return;providerHint();const version=JSON.stringify([state.offline,state.installation,state.capabilities.djvu,state.config.ui.copy]);if(version===offlineVersion)return;offlineVersion=version;const list=$('installedLanguages');list.replaceChildren();for(const row of state.offline)list.append(node('p',row.name||`${row.source} → ${row.target}`));if(!state.offline.length)list.append(node('p',copy("notice_packages_not_installed"),'state'));$('installationMessage').textContent=state.installation.message;$('installLanguage').disabled=state.installation.state==='running';$('djvuStatus').textContent=state.capabilities.djvu?copy("notice_djvulibre_installed"):copy("error_djvulibre_not_found");}
 $('installLanguage').onclick=async()=>{try{await api('/api/offline/install',{source:$('offlineSource').value.trim(),target:$('offlineTarget').value.trim()});await refresh();}catch(e){settingsMessage(e.message,true);}};
 $('saveLayout').onclick=async()=>{try{const c=structuredClone(state.config);numericFields(c,document.querySelector('[data-panel=layout]'),true);c.translation.instruction=$('instruction').value;const glossary={};for(const line of $('glossary').value.split('\n')){if(!line.trim())continue;const i=line.indexOf('=');if(i<1)throw Error(copy("hint_dictionary_format"));glossary[line.slice(0,i).trim()]=line.slice(i+1).trim();}c.translation.glossary=glossary;await api('/api/config',c);await refresh();settingsMessage(copy("notice_style_and_dictionary_saved"));}catch(e){settingsMessage(e.message,true);}};
@@ -148,10 +189,13 @@ $('saveReview').onclick=async()=>{try{const c=structuredClone(state.config);c.qu
 async function saveLocal(id){try{const r=await api('/api/save-local',{id});$('savedPath').textContent=copy("notice_file_saved_prefix")+r.path;toast(copy("notice_saved_to_finished_documents_folder"));}catch(e){toast(e.message);}}
 $('saveLocalButton').onclick=()=>saveLocal(currentJob.id);
 
+function providerStatusText(code){
+ const labels={unverified:copy("status_not_checked"),not_configured:copy("status_needs_connection"),not_signed_in:copy("status_needs_login"),not_installed:copy("status_needs_installation"),external_only:copy("label_external_api"),insufficient_memory:copy("status_insufficient_memory"),stopped:copy("status_stopped_feminine"),starting:copy("status_loading_feminine"),ready:copy("status_ready_feminine"),working:copy("status_working"),error:copy("status_error")};
+ return labels[code]||code;
+}
 function renderModelStatus(){
  if(!state)return;const p=state.provider_status?.find(x=>x.id===state.config.translation.provider);if(!p)return;updateMainModelButton(p);const version=JSON.stringify([p,state.config.ui.copy]);if(version===statusVersion)return;statusVersion=version;
- const labels={unverified:copy("status_not_checked"),not_configured:copy("status_needs_connection"),not_signed_in:copy("status_needs_login"),not_installed:copy("status_needs_installation"),external_only:copy("label_external_api"),insufficient_memory:copy("status_insufficient_memory"),stopped:copy("status_stopped_feminine"),starting:copy("status_loading_feminine"),ready:copy("status_ready_feminine"),working:copy("status_working"),error:copy("status_error")};
- $('selectedTranslator').textContent=p.model_name+' · '+(labels[p.state]||p.state);$('translatorOptions').dataset.state=p.state;const box=$('modelStatus'),word=node('span',undefined,'value'),head=node('div',undefined,'row');box.dataset.state=p.state;word.append(node('i',undefined,'status-dot'),labels[p.state]||p.state);head.append(node('strong',p.model_name),word);
+ $('selectedTranslator').textContent=p.model_name+' · '+providerStatusText(p.state);$('translatorOptions').dataset.state=p.state;const box=$('modelStatus'),word=node('span',undefined,'value'),head=node('div',undefined,'row');box.dataset.state=p.state;word.append(node('i',undefined,'status-dot'),providerStatusText(p.state));head.append(node('strong',p.model_name),word);
  box.replaceChildren(head,node('p',p.message,'hint'));
  if(p.last_request)box.append(node('p',copy("template_last_request_time",{v0:BookBridge.date(p.last_request,{timeStyle:'medium'}),v1:p.last_seconds!==undefined?' · '+p.last_seconds+copy("label_seconds_suffix"):''}),'hint'));
 }
