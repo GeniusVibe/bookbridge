@@ -49,4 +49,14 @@ class ConfigMigrations(unittest.TestCase):
   self.assertEqual(m['ui']['settings_sections'][0],{'id':'cabinet','label':'Кабинет','panels':[{'id':'cabinet'}]})
   self.assertEqual(m['providers'],before['providers']);self.assertEqual(m['translation'],before['translation'])
 
+ def test_v4_gains_bookbridge_account_link_and_keeps_other_values(self):
+  c=json.loads(json.dumps(self.current));c['config_version']=4
+  c['ui']['cabinet'].pop('auth_url')
+  c['ui']['cabinet']['rows']=[r for r in c['ui']['cabinet']['rows'] if r['id']!='bookbridge']
+  c['ui']['cabinet']['hint']='Здесь только сводка: выберите строку, чтобы изменить настройку в её разделе.'
+  self.write(c);before=json.loads(json.dumps(c));m=settings.config()
+  self.assertEqual(m['config_version'],settings.CONFIG_VERSION)
+  self.assertEqual(m['ui']['cabinet'],self.current['ui']['cabinet'])
+  self.assertEqual(m['providers'],before['providers']);self.assertEqual(m['translation'],before['translation'])
+
 if __name__=='__main__':unittest.main()

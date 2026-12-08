@@ -38,8 +38,14 @@ class UIContracts(unittest.TestCase):
         ids = [row['id'] for row in cabinet['rows']]
         self.assertTrue(ids)
         self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids[0], 'bookbridge')
+        self.assertTrue(cabinet['auth_url'].startswith('https://'))
+        self.assertTrue(cabinet['auth_url'].endswith('/cabinet'))
         for row in cabinet['rows']:
-            self.assertIn(row['section'], targets)
+            if row['id'] == 'bookbridge':
+                self.assertNotIn('section', row)
+            else:
+                self.assertIn(row['section'], targets)
             self.assertTrue(row['label'].strip())
 
     def test_returning_chatgpt_login_reuses_exact_account_registration(self):

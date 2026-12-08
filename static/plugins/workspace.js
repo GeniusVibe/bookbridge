@@ -128,7 +128,7 @@ function cabinetValue(id){
  }
  return undefined;
 }
-// Cabinet: a config-driven summary only. Each row opens the section that owns the setting; no second editor lives here.
+// Cabinet: a config-driven summary only. Each row opens the section that owns the setting; the BookBridge account row links to the full cabinet on the sync server (ui.cabinet.auth_url). No second editor lives here.
 function renderCabinet(){
  if(!state)return;
  const cabinet=state.config.ui.cabinet,list=$('cabinetList');
@@ -138,6 +138,16 @@ function renderCabinet(){
  $('cabinetHint').textContent=cabinet.hint||'';
  list.replaceChildren();
  for(const row of cabinet.rows||[]){
+  if(row.id==='bookbridge'){
+   if(!cabinet.auth_url)continue;
+   const link=node('a',undefined,'nav-row cabinet-row');link.dataset.cabinet=row.id;link.href=cabinet.auth_url;link.target='_blank';link.rel='noopener noreferrer';
+   let host=cabinet.auth_url;
+   try{host=new URL(cabinet.auth_url).host;}catch(e){/* keep the configured value as the visible text */}
+   link.setAttribute('aria-label',`${row.label}: ${host}`);link.title=cabinet.auth_url;
+   link.append(node('span',row.label),node('span',host,'value'));
+   list.append(link);
+   continue;
+  }
   const value=cabinetValue(row.id);
   if(value===undefined){console.warn('Unknown cabinet row: '+row.id);continue;}
   const button=node('button',undefined,'nav-row cabinet-row');button.type='button';button.dataset.cabinet=row.id;

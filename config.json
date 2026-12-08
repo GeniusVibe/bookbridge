@@ -1,5 +1,5 @@
 {
-  "config_version": 4,
+  "config_version": 5,
   "app": {
     "name": "BookBridge",
     "host": "127.0.0.1",
@@ -653,8 +653,13 @@
     ],
     "default_input": "document",
     "cabinet": {
-      "hint": "Здесь только сводка: выберите строку, чтобы изменить настройку в её разделе.",
+      "hint": "Здесь только сводка: выберите строку, чтобы изменить настройку в её разделе. Полный аккаунт BookBridge открывается на сервере синхронизации.",
+      "auth_url": "https://bookbridge.example.com/cabinet",
       "rows": [
+        {
+          "id": "bookbridge",
+          "label": "Аккаунт BookBridge"
+        },
         {
           "id": "account",
           "label": "Аккаунт ChatGPT",

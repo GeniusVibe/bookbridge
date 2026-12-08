@@ -481,8 +481,16 @@ async function main() {
       for(const row of cabinet.rows){
         const button=rows.find(b=>b.dataset.cabinet===row.id);
         assert.ok(button,row.id);assert.ok(button.textContent.includes(row.label),row.id);
-        assert.equal(button.getAttribute('aria-label'),row.label+': '+button.title);
-        assert.ok(button.title.length>0,row.id);
+        if(row.id==='bookbridge'){
+          // External row: a plain link to the Worker cabinet from config, never a section switch.
+          assert.equal(button.tagName,'A');assert.equal(button.href,cabinet.auth_url);assert.equal(button.target,'_blank');assert.ok(button.rel.includes('noopener'));
+          assert.equal(button.onclick,null);
+          assert.ok(button.getAttribute('aria-label').startsWith(row.label+': '));
+          assert.equal(button.title,cabinet.auth_url);
+        } else {
+          assert.equal(button.getAttribute('aria-label'),row.label+': '+button.title);
+          assert.ok(button.title.length>0,row.id);
+        }
       }
       const account=d.querySelector('#cabinetList [data-cabinet="account"]');
       assert.equal(account.querySelector('.value').textContent,persisted.config.ui.copy.status_needs_login);
