@@ -1,10 +1,14 @@
 import { getAuth, type Env } from "./auth";
+import { cabinetConfig, cabinetPage } from "./cabinet";
 
 /**
  * BookBridge native Cloudflare API.
  *
+ *   GET    /                             redirect to the cabinet page
+ *   GET    /cabinet                       user cabinet page (public shell, session-aware)
  *   GET    /api/health                    liveness probe (public)
  *   ANY    /api/auth/*                    Better Auth handlers (public)
+ *   GET    /api/cabinet/config            public feature flags for the cabinet (no secrets)
  *   GET    /api/me                        current user (session required)
  *
  *   POST   /api/books                     register book metadata (dedup by sha256 per user)
@@ -30,8 +34,9 @@ import { getAuth, type Env } from "./auth";
  *   GET    /api/settings/:key             settings document + revision
  *   PUT    /api/settings/:key             save settings {valueJson, baseRevision} (409 on conflict)
  *
- * Every route except /api/health and /api/auth/* requires a Better Auth
- * session; the user id always comes from the session, never from the client.
+ * Every route except /api/health, /api/auth/*, the cabinet page and
+ * /api/cabinet/config requires a Better Auth session; the user id always
+ * comes from the session, never from the client.
  * Deletes are tombstones (deleted_at) so other devices learn about them.
  */
 
@@ -88,6 +93,19 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
   if (path === "/api/health" && method === "GET") {
     return json({ ok: true, service: "bookbridge-cloudflare" });
+  }
+  // The cabinet page is public HTML (it renders sign-in or the account
+  // from the session itself) and lives on the auth origin so cookies and
+  // OAuth callbacks never cross sites. /reset-password serves the same
+  // page for reset links that carry ?token=.
+  if ((path === "/" || path === "/cabinet" || path === "/reset-password") && method === "GET") {
+    if (path === "/") return Response.redirect(new URL("/cabinet", request.url).toString(), 302);
+    return new Response(cabinetPage(), {
+      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
+    });
+  }
+  if (path === "/api/cabinet/config" && method === "GET") {
+    return json(cabinetConfig(env));
   }
   if (path === "/api/auth" || path.startsWith("/api/auth/")) {
     return getAuth(env).handler(request);

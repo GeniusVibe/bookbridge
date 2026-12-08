@@ -22,7 +22,26 @@
       "bucket_name": "bookbridge-books"
     }
   ],
+  // Transactional mail (verification, OTP codes, password reset, account
+  // deletion confirmation) via the Cloudflare Email Service. Before the
+  // first deploy, onboard the sending domain in the dashboard (Email
+  // Service → Email Sending) and put its address in BOTH places below —
+  // wrangler rejects sends from addresses not listed here.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["noreply@example.com"]
+    }
+  ],
   "vars": {
-    "BETTER_AUTH_URL": "https://bookbridge.example.com"
+    "BETTER_AUTH_URL": "https://bookbridge.example.com",
+    // Exact sender; must match allowed_sender_addresses above.
+    "EMAIL_FROM": "noreply@example.com",
+    // Open self-registration (email/password, OTP code, Google). Set to
+    // "false" for a closed, owner-provisioned deployment.
+    "ALLOW_SIGNUP": "true",
+    // Block password sign-in until the email is verified. Turn on once
+    // mail delivery from EMAIL_FROM is confirmed end to end.
+    "REQUIRE_EMAIL_VERIFICATION": "false"
   }
 }

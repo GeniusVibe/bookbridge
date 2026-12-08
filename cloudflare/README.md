@@ -18,12 +18,25 @@ this directory is the path to removing the always-on Mac from the loop.
 iPhone / Android / desktop browser (PWA, no store install)
         │  HTTPS, Better Auth session cookie
         ▼
-Cloudflare Worker  ── /api/auth/* ── Better Auth ── D1 (user, session, account)
-        │
+Cloudflare Worker  ── /cabinet ── user cabinet page (same origin as auth)
+        │            ── /api/auth/* ── Better Auth ── D1 (user, session, account)
+        │            ── send_email binding ── Cloudflare Email Service
         ├── D1: books, reading_state, annotations, bookmarks,
         │       trainer_cards, trainer_reviews, user_settings
         └── R2: original book files (keyed by user + sha256)
 ```
+
+Sign-in methods: email + password, a one-time code sent to the inbox
+(`emailOTP` plugin — also used for email verification, password reset
+and email change), and Google OAuth when the `GOOGLE_CLIENT_ID` /
+`GOOGLE_CLIENT_SECRET` secrets are set. All transactional mail
+(verification codes, reset links, deletion confirmation) goes through
+the Cloudflare Email Service `send_email` binding; there is no other
+mail provider and no mail API key. The cabinet at `/cabinet` (profile,
+verified-email state, linked Google account, password, sessions/devices,
+account deletion) is served by this Worker on the auth origin, so
+cookies and OAuth callbacks never cross sites. The local Python app
+only links to it (`ui.cabinet.auth_url` in its `config.json`).
 
 Sync rules (stage 2 endpoints): every mutable row carries `updated_at`;
 reading positions additionally carry `writer` + monotonic `seq` (the same
@@ -36,8 +49,11 @@ propagate to other devices instead of resurrecting.
 | Path | What |
 |---|---|
 | `wrangler.jsonc` | Worker config: D1 + R2 bindings (replace the placeholder `database_id`) |
-| `src/index.ts` | Worker entry: `/api/health`, `/api/auth/*` (stage 1) |
-| `src/auth.ts` | Better Auth instance (email/password, 30-day sessions) |
+| `src/index.ts` | Worker entry: `/cabinet`, `/api/health`, `/api/auth/*`, sync API |
+| `src/auth.ts` | Better Auth instance (password + OTP + Google, 30-day sessions) |
+| `src/email.ts` | Transactional mail over the Cloudflare `send_email` binding (log fallback locally) |
+| `src/cabinet.ts` | The `/cabinet` page and its public `/api/cabinet/config` feature flags |
+| `scripts/auth-e2e.py` | End-to-end auth lifecycle check against `wrangler dev` (scratch account, deleted at the end) |
 | `src/db/schema.ts` | Drizzle schema (auth + app tables) |
 | `migrations/0001_init.sql` | The schema (single source of truth; `src/db/schema.ts` holds only the Better Auth tables) |
 | `package.json` | `better-auth`, `drizzle-orm`, `wrangler` |
@@ -57,6 +73,16 @@ npx wrangler d1 migrations apply bookbridge-db --remote
 # secrets (never commit these)
 npx wrangler secret put BETTER_AUTH_SECRET   # openssl rand -hex 32
 # edit BETTER_AUTH_URL in wrangler.jsonc to your workers.dev / custom domain
+
+# mail: onboard the sending domain in the dashboard (Email Service →
+# Email Sending), then set EMAIL_FROM and allowed_sender_addresses in
+# wrangler.jsonc to that exact address before deploying.
+#
+# Google (optional; without the secrets the provider is off and the
+# cabinet hides the button): create a Web OAuth client in Google Cloud
+# Console with redirect URI  <BETTER_AUTH_URL>/api/auth/callback/google
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
 
 npm run deploy
 # smoke test:
@@ -82,6 +108,21 @@ npm run db:migrate:local   # optional: local D1 from migrations/
 npm run dev                # wrangler dev on http://localhost:8787
 ```
 
+Local `.dev.vars` (git-ignored) needs at least `BETTER_AUTH_SECRET` and
+`BETTER_AUTH_URL=http://localhost:8787`. Leave `EMAIL_FROM` empty
+locally: codes and links then go to the `wrangler dev` log instead of
+real mail, which is what `scripts/auth-e2e.py` reads:
+
+```bash
+BOOKBRIDGE_AUTH_LOG=/path/to/wrangler-dev.log python3 scripts/auth-e2e.py
+```
+
+The script runs a throwaway account through sign-up → OTP verification →
+email change → password change → OTP sign-in → password reset →
+(deletion via the emailed confirmation link) and asserts the Google
+redirect shape when Google secrets are present. Run it only against a
+scratch local D1.
+
 ## Roadmap
 
 1. **Stage 1:** auth + schema + health endpoint, deployable.
@@ -104,9 +145,20 @@ npm run dev                # wrangler dev on http://localhost:8787
   locally, git-ignored).
 - Until stage 2, do not expose this Worker as a public service — it is a
   scaffold; the tunnel + Access setup remains the production path.
-- Public sign-up is disabled by default (`ALLOW_SIGNUP` env, unset = off);
-  enable it only behind Cloudflare Access/WAF rate limits, and set
-  `BETTER_AUTH_SECRET` via `wrangler secret put`.
+- `ALLOW_SIGNUP` in `wrangler.jsonc` vars defaults to `"true"` (open
+  self-registration: password, OTP code, Google). Set it to `"false"`
+  for an owner-provisioned deployment; the cabinet then hides
+  registration and the auth endpoints refuse sign-ups.
+- `REQUIRE_EMAIL_VERIFICATION` defaults to `"false"` so a first run is
+  not locked out before the sending domain is onboarded. After mail
+  delivery from `EMAIL_FROM` is confirmed end to end, set it to `"true"`
+  to block unverified password sign-ins (OTP and Google sign-ins verify
+  the address by construction).
+- A Google sign-in links to an existing password account only when
+  Google verified the same email (`accountLinking.trustedProviders`);
+  OTP codes are stored hashed, expire in 10 minutes, and allow 5 guesses.
+- Account deletion never happens from the cabinet request alone: it
+  requires clicking the confirmation link sent to the account email.
 - **Do not tunnel the local Python server by whitelisting its Host.** The
   local server treats loopback clients as trusted (device pairing is only
   enforced for non-loopback peers), and `cloudflared` connects from
