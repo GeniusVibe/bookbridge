@@ -199,6 +199,7 @@ try {
   // Content hook: attach guarded handlers inside each sandboxed chapter document; detach on unload.
   function hookContent(contents) {
     const win = contents.window, doc = contents.document;
+    try{win.frameElement?.removeAttribute('title');}catch{}
     window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentReady,{detail:{...selectionDetail(contents),fixed:fixedLayout}}));
     const unbindInput=bindInput(doc),unbindZoom=zoom.bind(doc,win.frameElement);doc.documentElement.style.touchAction=touch();
     const onSelect = () => {
