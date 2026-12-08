@@ -317,8 +317,7 @@ async function openLibraryPicker(){
  try{await (await libraryPickerPromise).open();}catch(e){toast(e.message);}
 }
 $('openLibraryPicker').onclick=openLibraryPicker;
-let pickForTranslate=false;
-$('pickFromLibrary').onclick=async()=>{pickForTranslate=true;await openLibraryPicker();document.querySelector('dialog.library-picker')?.addEventListener('close',()=>{pickForTranslate=false;},{once:true});};
+$('pickFromLibrary').onclick=async()=>{preview.pickForTranslate=true;await openLibraryPicker();document.querySelector('dialog.library-picker')?.addEventListener('close',()=>{preview.pickForTranslate=false;},{once:true});};
 $('openAllAnnotations').onclick=async()=>{try{const a=selectionAddon();if(!a?.enabled||!a.annotations?.enabled)return;if(!annotationManagerPromise)annotationManagerPromise=import('/reader/annotation-manager.mjs').then(m=>m.createAnnotationManager({document,request:api,labels:a.labels,options:a.annotations,onChange:data=>{const frame=$('previewBody').querySelector('iframe');if(preview.kind==='source'&&(preview.bookId||preview.id)===data.book_id&&frame?.contentWindow)frame.contentWindow.dispatchEvent(new frame.contentWindow.CustomEvent(BookBridge.events.annotations));},openBook:openLibraryBook,getConfig:()=>({labels:selectionAddon().labels,options:selectionAddon().annotations})})).catch(e=>{annotationManagerPromise=null;throw e;});await (await annotationManagerPromise).open();}catch(e){toast(e.message);}};
 let selectionPanel=null,selectionPanelPromise=null,selectionSequence=0;
 function selectionAddon(){return state?.config.ui.reader.addons?.find(x=>x.id==='selection');}
@@ -359,7 +358,7 @@ function loadLibrary(){
  return libraryPromise.then(lib=>lib.load()).catch(error=>{libraryPromise=null;throw error;});
 }
 async function openLibraryBook(book){
- if(pickForTranslate){pickForTranslate=false;const pickSequence=++openSequence;if(libraryPickerPromise)(await libraryPickerPromise).close();$('fileError').classList.add('hidden');$('fileName').textContent=book.title||book.name;$('fileDescription').textContent=copy("status_uploading_checking_document");$('startButton').disabled=true;file={id:book.id,state:'reading'};clearTimeout(bookmarkTimer);await checkFile();if(pickSequence!==openSequence)return;return;}
+ if(preview.pickForTranslate){preview.pickForTranslate=false;const pickSequence=++openSequence;if(libraryPickerPromise)(await libraryPickerPromise).close();$('fileError').classList.add('hidden');$('fileName').textContent=book.title||book.name;$('fileDescription').textContent=copy("status_uploading_checking_document");$('startButton').disabled=true;file={id:book.id,state:'reading'};clearTimeout(bookmarkTimer);await checkFile();if(pickSequence!==openSequence)return;return;}
  const sequence=++openSequence;
  try{
   const [meta,f]=await Promise.all([api('/api/library/book?id='+encodeURIComponent(book.id)),api('/api/file?id='+encodeURIComponent(book.id))]);

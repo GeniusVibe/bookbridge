@@ -31,14 +31,10 @@ export function setupReaderUI({labels:L,modes,spreads,mode,spread,pageLabel=L.pa
     for(const row of rows){const option=document.createElement('option');option.value=row.id;option.textContent=row.label;select.append(option);}
     select.value=value;
   }
-  const fs=$('fullscreen'),updateFullscreen=()=>{window.BookBridge.icon(fs,document.fullscreenElement?'restore':'fullscreen',document.fullscreenElement?L.exit_fullscreen:L.fullscreen);fs.append(document.createTextNode(document.fullscreenElement?L.exit_fullscreen:L.fullscreen));};
+  const fs=$('fullscreen'),updateFullscreen=()=>{window.BookBridge.icon(fs,document.fullscreenElement?'restore':'fullscreen',document.fullscreenElement?L.exit_fullscreen:L.fullscreen);};
   fs.hidden=!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=='function';updateFullscreen();
   fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();updateFullscreen();}catch(e){onError(e);}};
   document.addEventListener('fullscreenchange',updateFullscreen);
-  // Fullscreen lives with the other view actions in the options drawer,
-  // keeping the reading bar to page turns + appearance + contents.
-  document.querySelector('#readerOptions .dialog-content').prepend(fs);
-  fs.classList.remove('icon-button');
   for(const [id,label,target] of [['optionsToggle',L.options,'readerOptions'],['tocToggle',L.toc,'tocPanel']]){
     window.BookBridge.icon($(id),id==='optionsToggle'?'grid':'toc',label);$(id).onclick=()=>{const host=$(id).closest('dialog');if(host?.open)host.close();$(target).showModal();};
   }
