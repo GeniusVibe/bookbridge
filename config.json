@@ -1586,23 +1586,7 @@
         "sheet_padding_block_compact_px": 12,
         "default_fixed": "screen"
       },
-      "host_actions": [
-        {
-          "id": "library",
-          "icon": "library",
-          "label": "Библиотека"
-        },
-        {
-          "id": "notes",
-          "icon": "notes",
-          "label": "Все заметки"
-        },
-        {
-          "id": "settings",
-          "icon": "settings",
-          "label": "Настройки"
-        }
-      ],
+      "host_actions": [],
       "zoom": {
         "min": 0.5,
         "max": 3,

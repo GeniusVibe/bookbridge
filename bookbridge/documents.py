@@ -6,6 +6,7 @@ import pymupdf as f
 from .settings import ROOT,atomic_json,ensure_space,library_metadata_limit
 from .archives import read_member,scan
 XML=E.XMLParser(resolve_entities=False,no_network=True,recover=False,huge_tree=False)
+DOCUMENT_SCHEMA=2  # bump when the document.json block shape changes (jobs.document regenerates stale caches)
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 FB='http://www.gribuser.ru/xml/fictionbook/2.0'
 
@@ -280,7 +281,7 @@ def extract(path,work,name=None):
         if path.stat().st_size>limits['max_total_bytes']:raise ValueError('Архив слишком велик для выбранных настроек.')
         with zipfile.ZipFile(path) as archive:scan(archive,limits)
     def read_zip(archive,name):return read_member(archive,name,limits['max_member_bytes'])
-    doc={'format':kind,'path':str(path),'title':path.stem,'blocks':[],'warnings':[],'pages':0}
+    doc={'schema':DOCUMENT_SCHEMA,'format':kind,'path':str(path),'title':path.stem,'blocks':[],'warnings':[],'pages':0}
     def add(text='',**kw):
         if not text.strip() and kw.get('kind')!='image':return
         row={'id':len(doc['blocks']),'text':text,**kw};doc['blocks'].append(row);return row
