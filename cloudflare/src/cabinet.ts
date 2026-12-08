@@ -19,6 +19,7 @@ const PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кабинет — BookBridge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232600e6'/%3E%3Cpath d='M5 6h4a3 3 0 0 1 3 3v9a2 2 0 0 0-2-2H5zM19 6h-4a3 3 0 0 0-3 3v9a2 2 0 0 1 2-2h5z' fill='white'/%3E%3C/svg%3E">
 <meta name="description" content="Аккаунт BookBridge: вход по почте или через Google, профиль, сессии и безопасность.">
 <style>
 :root{
