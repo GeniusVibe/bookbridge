@@ -112,7 +112,7 @@ export function configureReaderZoom({label,choices,value,change,onError,format=S
 }
 
 // One input policy for PDF, the EPUB viewport and sandboxed chapter documents.
-export function createReaderInput({gestures,canTurn,canSwipe,canWheel=()=>false,hasSelection,step,first,last}){
+export function createReaderInput({gestures,canTurn,canSwipe,canWheel=()=>false,hasSelection,step,first,last,zoomIn,zoomOut,zoomReset}){
   let start=null,wheeled=0;
   const handlers={
     keydown(e){
@@ -120,7 +120,11 @@ export function createReaderInput({gestures,canTurn,canSwipe,canWheel=()=>false,
       if(e.ctrlKey||e.metaKey||e.altKey||t?.matches?.('input,select,textarea')||t?.isContentEditable||t?.ownerDocument?.querySelector('dialog[open]')||t?.closest?.('.selection-menu')||!canTurn())return;
       // Space and Shift+Space turn pages as in Apple Books: a MacBook keyboard has no PageUp/PageDown. A focused button keeps Space for itself.
       if(e.key===' '&&t?.closest?.('button,a,summary,[role="button"]'))return;
-      const direction=['ArrowLeft','PageUp'].includes(e.key)||e.key===' '&&e.shiftKey?-1:['ArrowRight','PageDown',' '].includes(e.key)?1:0;
+      // Layout-independent WASD + arrows: W/↑/+ zooms in, S/↓/− out, 0 resets; A/D turn pages.
+      if(zoomIn&&(e.key==='ArrowUp'||e.code==='KeyW'||e.key==='+'||e.key==='=')){e.preventDefault();zoomIn();return;}
+      if(zoomOut&&(e.key==='ArrowDown'||e.code==='KeyS'||e.key==='-')){e.preventDefault();zoomOut();return;}
+      if(zoomReset&&e.code==='Digit0'){e.preventDefault();zoomReset();return;}
+      const direction=['ArrowLeft','PageUp'].includes(e.key)||e.code==='KeyA'||e.key===' '&&e.shiftKey?-1:['ArrowRight','PageDown',' '].includes(e.key)||e.code==='KeyD'?1:0;
       const action=direction?()=>step(direction):e.key==='Home'?first:e.key==='End'?last:null;
       if(action){e.preventDefault();action();}
     },

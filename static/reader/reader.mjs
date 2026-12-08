@@ -107,7 +107,7 @@ try{
  $('find').onclick=find;$('search').onkeydown=e=>{if(e.key==='Enter')find();};
  window.addEventListener('resize',()=>applyMode());
  const bindInput=createReaderInput({gestures:cfg.gestures,canTurn:()=>true,canSwipe:()=>curMode==='pages'&&!zoom.busy,canWheel:()=>curMode==='horizontal'&&viewer.currentScale<=fitted,hasSelection:()=>String(getSelection()||'').length>0,
-  step:dir=>dir<0?viewer.previousPage():viewer.nextPage(),first:()=>{viewer.currentPageNumber=1;},last:()=>{viewer.currentPageNumber=doc.numPages;}});
+  step:dir=>dir<0?viewer.previousPage():viewer.nextPage(),first:()=>{viewer.currentPageNumber=1;},last:()=>{viewer.currentPageNumber=doc.numPages;},zoomIn:()=>{viewer.increaseScale();rememberScale();},zoomOut:()=>{viewer.decreaseScale();rememberScale();},zoomReset:()=>{session.set('scale',null);applyMode();}});
  bindInput(document,['keydown']);bindInput($('readingSurface'),['pointerdown','pointercancel','pointerup','wheel']);
  const zoom=createReaderZoom({reader:cfg,min:cfg.navigation.pdf_zoom_min,max:cfg.navigation.pdf_zoom_max,current:()=>viewer.currentScale,canWheel:()=>curMode==='pages',
   apply:(value,x,y)=>viewer.updateScale({scaleFactor:value/viewer.currentScale,drawingDelay:cfg.zoom.settle_ms,origin:[x,y]}),settle:rememberScale,reset:()=>{session.set('scale',null);applyMode();}});

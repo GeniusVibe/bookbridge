@@ -1274,6 +1274,28 @@
               "border": "#2e2e33",
               "page_filter": "invert(.93) hue-rotate(180deg)",
               "desk": "#050608"
+            },
+            {
+              "id": "gray",
+              "label": "Серый",
+              "dark": false,
+              "surface": "#e8e8ea",
+              "ink": "#232326",
+              "muted": "#6e6e73",
+              "border": "#cfcfd4",
+              "page_filter": "none",
+              "desk": "#d9d9de"
+            },
+            {
+              "id": "night-red",
+              "label": "Красная ночь",
+              "dark": true,
+              "surface": "#1c0a08",
+              "ink": "#f0c8b8",
+              "muted": "#b98a7a",
+              "border": "#3d1a14",
+              "page_filter": "sepia(.5) hue-rotate(335deg) brightness(.75) saturate(1.2)",
+              "desk": "#120605"
             }
           ],
           "fonts": [

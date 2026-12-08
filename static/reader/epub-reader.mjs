@@ -150,7 +150,8 @@ try {
     settle:()=>session.set('zoom',Math.round(paper.zoom*100)/100),
     reset:()=>{const box=vc.getBoundingClientRect();paper.zoomTo(1,box.left,box.top);session.set('zoom',null);syncTouch();}});
   zoom.bind($('readingSurface'));
-  const syncZoom=configureReaderZoom({label:L.font_size,choices:Array.from({length:Math.floor((EP.font_max-EP.font_min)/EP.font_step)+1},(_,i)=>{const n=EP.font_min+i*EP.font_step;return [String(n),n+' '+L.pixels];}),value:font,format:n=>n+' '+L.pixels,change:value=>setFont(Number(value)),resetLabel:L.reset_view,reset:()=>{setFont(EP.font_default);session.set('font_size',null);session.set('zoom',null);paper?.reset();syncTouch();},onError:showErr});
+  const resetView=()=>{setFont(EP.font_default);session.set('font_size',null);session.set('zoom',null);paper?.reset();syncTouch();};
+  const syncZoom=configureReaderZoom({label:L.font_size,choices:Array.from({length:Math.floor((EP.font_max-EP.font_min)/EP.font_step)+1},(_,i)=>{const n=EP.font_min+i*EP.font_step;return [String(n),n+' '+L.pixels];}),value:font,format:n=>n+' '+L.pixels,change:value=>setFont(Number(value)),resetLabel:L.reset_view,reset:resetView,onError:showErr});
   function setFont(value){const next=clampFont(value);if(next!==font){font=next;if(rendition)rendition.themes.fontSize(font*(paper?.scale||1)+'px');session.set('font_size',font);paper?.refresh(true);}syncFontControls();}
   function syncFontControls(){syncZoom(font);$('smaller').disabled=font<=EP.font_min;$('larger').disabled=font>=EP.font_max;}
   syncFontControls();
@@ -187,7 +188,7 @@ try {
     const p = dir < 0 ? rendition.prev() : rendition.next();
     if (p && typeof p.catch === 'function') p.catch(showErr);
   }
-  const bindInput=createReaderInput({gestures:cfg.gestures,canTurn:()=>!!rendition,canSwipe:()=>curMode!=='vertical'&&!!rendition&&!zoom.busy&&(paper?.zoom||1)<=1,canWheel:()=>curMode==='horizontal'&&!!rendition&&(paper?.zoom||1)<=1,hasSelection:()=>!!selText,step});
+  const bindInput=createReaderInput({gestures:cfg.gestures,canTurn:()=>!!rendition,canSwipe:()=>curMode!=='vertical'&&!!rendition&&!zoom.busy&&(paper?.zoom||1)<=1,canWheel:()=>curMode==='horizontal'&&!!rendition&&(paper?.zoom||1)<=1,hasSelection:()=>!!selText,step,zoomIn:()=>setFont(clampFont(font+EP.font_step)),zoomOut:()=>setFont(clampFont(font-EP.font_step)),zoomReset:resetView});
   bindInput($('readingSurface'),['pointerdown','pointercancel','pointerup','wheel']);
   bindInput(document,['keydown']);
 
