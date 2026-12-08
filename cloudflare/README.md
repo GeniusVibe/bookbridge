@@ -66,6 +66,15 @@ curl -X POST https://<your-worker>/api/auth/sign-up/email \
   -d '{"email":"you@example.com","password":"a-strong-password","name":"You"}'
 ```
 
+Migrate an existing local library (server on :8765, Worker on :8787):
+
+```bash
+BOOKBRIDGE_CLOUDFLARE_EMAIL=you@example.com \
+BOOKBRIDGE_CLOUDFLARE_PASSWORD=... \
+python3 scripts/import-local.py --sign-up   # --sign-up only if ALLOW_SIGNUP=true
+python3 scripts/import-local.py --dry-run   # preview without writing
+```
+
 Local development:
 
 ```bash
@@ -76,13 +85,16 @@ npm run dev                # wrangler dev on http://localhost:8787
 ## Roadmap
 
 1. **Stage 1:** auth + schema + health endpoint, deployable.
-2. **Stage 2 (this PR):** session-guarded sync API — book metadata + R2
+2. **Stage 2:** session-guarded sync API — book metadata + R2
    file upload/download with per-user sha256 dedupe, `reading_state`
    (writer+seq), annotations/bookmarks with tombstones, trainer
-   cards/reviews, revision-checked settings. Still TODO: the importer
-   from the local server's SQLite (`data/library.sqlite3`).
-3. **Stage 3:** serve the existing PWA against this API (custom domain +
-   Cloudflare Access optional), retire the tunnel.
+   cards/reviews, revision-checked settings.
+3. **Stage 3 (this PR):** `scripts/import-local.py` migrates a local
+   library (books+files, annotations, bookmarks, reading positions,
+   trainer cards) into this Worker; Workers Assets now serves the
+   shared `static/` tree (API routes still win). Remaining for full
+   cutover: point the PWA shell at this API (custom domain +
+   Cloudflare Access), then retire the tunnel.
 
 ## Security notes
 

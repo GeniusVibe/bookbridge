@@ -93,6 +93,13 @@ async function handle(request: Request, env: Env): Promise<Response> {
     return getAuth(env).handler(request);
   }
 
+  // Static frontend assets (stage 3b foundation): the shared static/ tree
+  // is served by Workers Assets; API routes above always win.
+  if (method === "GET" && !path.startsWith("/api/") && env.ASSETS) {
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return asset;
+  }
+
   const userId = await sessionUserId(env, request);
   if (!userId) return fail("Authentication required.", 401);
 

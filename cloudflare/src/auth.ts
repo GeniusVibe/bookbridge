@@ -6,6 +6,7 @@ import * as schema from "./db/schema";
 export interface Env {
   DB: D1Database;
   BOOKS: R2Bucket;
+  ASSETS?: Fetcher;
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
   /** Public self-registration is OFF unless this is exactly "true". */

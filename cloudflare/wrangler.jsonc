@@ -12,6 +12,10 @@
       "migrations_dir": "migrations"
     }
   ],
+  "assets": {
+    "directory": "../static",
+    "binding": "ASSETS"
+  },
   "r2_buckets": [
     {
       "binding": "BOOKS",
