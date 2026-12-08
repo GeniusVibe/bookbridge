@@ -46,7 +46,7 @@ export function setupReaderUI({labels:L,modes,spreads,mode,spread,pageLabel=L.pa
     window.BookBridge.icon($(id),'close',window.BookBridge.message('close'));$(id).onclick=()=>$(target).close();
   }
   $('tocTitle').textContent=L.toc;$('readingModeLabel').textContent=L.mode;$('spreadModeLabel').textContent=L.spread;
-  return {mSel,sSel,tocPanel,tocItems,vc};
+  return {mSel,sSel,tocPanel,tocItems,vc,footnoteItems:document.getElementById('footnoteItems'),footnotesSection:document.getElementById('footnotesSection'),footnotesTitle:document.getElementById('footnotesTitle')};
 }
 
 // Engine callbacks supply locations/previews; this component owns scrub state, the preview panel and the bounded cache.

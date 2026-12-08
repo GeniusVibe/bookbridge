@@ -890,6 +890,7 @@
         "fullscreen": "На весь экран",
         "exit_fullscreen": "Выйти из полного экрана",
         "toc": "Оглавление",
+        "footnotes": "Сноски",
         "empty_toc": "В книге нет оглавления",
         "opening": "Открываю книгу…",
         "error": "Не удалось открыть книгу: ",
@@ -1043,6 +1044,20 @@
             "empty": "Закладок пока нет",
             "remove": "Удалить",
             "error": "Не удалось выполнить действие с закладкой"
+          }
+        },
+        {
+          "id": "footnotes",
+          "label": "Сноски",
+          "enabled": true,
+          "module": "footnotes.mjs",
+          "engines": [
+            "epub"
+          ],
+          "labels": {
+            "title": "Сноска",
+            "toggle": "Сноски всплывающей панелью",
+            "error": "Не удалось открыть сноску"
           }
         },
         {
@@ -2219,6 +2234,7 @@
           "static/reader/ui.mjs",
           "static/reader/annotation-manager.mjs",
           "static/reader/bookmarks.mjs",
+        "static/reader/footnotes.mjs",
           "static/reader/navigation.mjs",
           "static/reader/annotations.mjs",
           "static/reader/anchors.mjs",

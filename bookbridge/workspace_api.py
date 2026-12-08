@@ -76,6 +76,9 @@ def get(self,path,q,services):
         limit=services.reader_books.limits()['max_total_bytes']
         if file.stat().st_size>limit:raise ValueError('Файл книги слишком велик.')
         return self.result(file.read_bytes(),content_type='application/epub+zip')
+    if path=='/api/reader/footnotes':
+        file=services.reader_books.prepare(q['id'],q.get('kind','source'))
+        return self.result({'footnotes':services.reader_books.footnotes(file)})
     if path=='/api/reader/annotations':return self.result(services.annotations.list_marks(q.get('id')))
     if path=='/api/reader/annotations/export':
         exported=services.annotations.export_marks(q.get('id'));return self.result(exported['data'],download=exported['filename'])

@@ -115,6 +115,9 @@ dialog.reader-appearance { --dialog-width: 26rem; }
 .reader-appearance .reader-zoom output { font-variant-numeric: tabular-nums; }
 .reader-appearance label.reader-check { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-height); margin: 0; padding: var(--space-1) var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); }
 .reader-appearance label.reader-check span { color: var(--color-ink); font-size: var(--font-size-base); }
+:is(.reader-appearance, #readerOptions) label.reader-check { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-height); margin: 0; padding: var(--space-1) var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); }
+:is(.reader-appearance, #readerOptions) label.reader-check span { color: var(--color-ink); font-size: var(--font-size-base); }
+.reader-footnote .dialog-content { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* The same dialog/sheet component, with a bounded virtual canvas of real buttons. */
 dialog.page-overview-dialog { --dialog-width: var(--layout-max-width); }
 .page-overview-content { display: flex; flex-direction: column; gap: var(--space-2); }

@@ -401,6 +401,9 @@ def epub_sections(parts,images,title,split):
     files=[[title,[]]];toc=[]
     def html_of(p):
         if p[0]=='image':return f'<p><img alt="" src="images/{p[1]}{Path(images[p[1]]).suffix}"/></p>'
+        if p[0]=='footnote':
+            content=p[5] if len(p)>5 and p[5] else esc(p[1])
+            return f'<aside epub:type="footnote" id="{esc(p[6])}"><p>{content}</p></aside>'
         if len(p)>5 and p[5]:content=p[5]
         else:
             content=esc(p[1])
@@ -446,7 +449,7 @@ def write_epub(output,document,parts,images,language,split):
         z.writestr('META-INF/container.xml','<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')
         z.writestr('OEBPS/content.opf',f'<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">{uid}</dc:identifier><dc:title>{title}</dc:title>'+(f'<dc:creator>{esc(author)}</dc:creator>' if author else '')+f'<dc:language>{language}</dc:language><meta property="dcterms:modified">{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}</meta></metadata><manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>{items}</manifest><spine toc="ncx">'+''.join(f'<itemref idref="c{i}"/>' for i in range(len(files)))+'</spine></package>')
         for (label,body),name in zip(files,names):
-            z.writestr('OEBPS/'+name,'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>'+esc(label)+'</title>'+style+'</head><body>'+''.join(body)+'</body></html>')
+            z.writestr('OEBPS/'+name,'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>'+esc(label)+'</title>'+style+'</head><body>'+''.join(body)+'</body></html>')
         z.writestr('OEBPS/nav.xhtml','<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>'+title+'</title></head><body><nav epub:type="toc">'+nav(tree)+'</nav></body></html>')
         z.writestr('OEBPS/toc.ncx',f'<?xml version="1.0" encoding="UTF-8"?><ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="{uid}"/><meta name="dtb:depth" content="{depth(tree)}"/><meta name="dtb:totalPageNumber" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>{title}</text></docTitle><navMap>'+ncx(tree)+'</navMap></ncx>')
         for i,im in enumerate(images):z.write(im,f'OEBPS/images/{i}{Path(im).suffix}')
@@ -495,6 +498,9 @@ def export(document,translations,mode,fmt,output,c):
             if b.get('kind')=='image':images.append(b['image']);parts.append(('image',len(images)-1));continue
             val=translations.get(str(b['id']),b['text']);style=b.get('style',{})
             markup=b.get('html')
+            if b.get('footnote'):
+                fhtml=markup if val==b['text'] else (_distribute_html(markup,val) if markup else None)
+                parts.append(('footnote',val,style,None,None,fhtml,b['footnote']));continue
             if mode=='bilingual' and val!=b['text']:
                 parts.append(('text',b['text'],style,b.get('heading') if split else None,b.get('chapter') if split else None,markup))
                 parts.append(('text',bracket(val),style,None,b.get('chapter') if split else None))
@@ -509,6 +515,13 @@ def export(document,translations,mode,fmt,output,c):
             ns=FB;tree=E.Element('{'+ns+'}FictionBook',nsmap={None:ns,'l':'http://www.w3.org/1999/xlink'});desc=E.SubElement(tree,'{'+ns+'}description');info=E.SubElement(desc,'{'+ns+'}title-info');E.SubElement(info,'{'+ns+'}genre').text='other';E.SubElement(info,'{'+ns+'}book-title').text=document['title'];E.SubElement(info,'{'+ns+'}lang').text=language;body=E.SubElement(tree,'{'+ns+'}body');section=E.SubElement(body,'{'+ns+'}section')
             for part in parts:
                 if part[0]=='image':E.SubElement(section,'{'+ns+'}image',{'{http://www.w3.org/1999/xlink}href':'#im'+str(part[1])})
+                elif part[0]=='footnote':
+                    fn=E.SubElement(section,'{'+ns+'}footnote',{'id':part[6]});p=E.SubElement(fn,'{'+ns+'}p')
+                    if len(part)>5 and part[5]:
+                        fragment=E.fromstring('<root xmlns="'+ns+'" xmlns:l="http://www.w3.org/1999/xlink">'+_fb2_fragment(part[5])+'</root>')
+                        p.text=fragment.text
+                        for child in fragment:p.append(child)
+                    else:p.text=part[1]
                 else:
                     p=E.SubElement(section,'{'+ns+'}p');style=part[2]
                     if len(part)>5 and part[5]:

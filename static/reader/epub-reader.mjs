@@ -46,7 +46,7 @@ try {
   function spreadsOk() {return (Array.isArray(cfg.spreads) ? cfg.spreads : []).some(s => s && s.id === result.spread);}
   let curMode = result.mode, curSpread = result.spread, savedM = curMode, savedS = curSpread;
 
-  const {mSel,sSel,tocPanel,tocItems,vc}=setupReaderUI({labels:L,modes:cfg.modes,spreads:cfg.spreads,mode:curMode,spread:curSpread,pageLabel:L.section,hostActions:cfg.host_actions,onError:showErr});
+  const {mSel,sSel,tocPanel,tocItems,vc,footnoteItems,footnotesSection,footnotesTitle}=setupReaderUI({labels:L,modes:cfg.modes,spreads:cfg.spreads,mode:curMode,spread:curSpread,pageLabel:L.section,hostActions:cfg.host_actions,onError:showErr});
 
   // Single search results container inside the existing options dialog.
   const searchResults = document.createElement('div');
@@ -417,6 +417,23 @@ try {
   } catch (err) {
     tocItems.textContent = L.toc + ': ' + ((err && err.message) || String(err));
   }
+  try {
+    const fr = await fetch(`/api/reader/footnotes?id=${encodeURIComponent(bookId)}&kind=source`);
+    if (fr.ok) {
+      const notes = (await fr.json()).footnotes || [];
+      if (notes.length && footnoteItems) {
+        footnotesSection.hidden = false;
+        footnotesTitle.textContent = L.footnotes;
+        renderReaderToc(notes, footnoteItems, {
+          label: n => n.text || n.id,
+          target: n => n.href,
+          children: () => [],
+          navigate: async href => { lastCfi = null; await rendition.display(book.spine.getCfiFromHref(href)); tocPanel.close(); },
+          onError: showErr
+        });
+      }
+    }
+  } catch { /* footnotes are optional enrichment; the drawer stays TOC-only */ }
 
   vc.dataset.readingMode = curMode;
   paper=configureReaderPaper({reader:cfg,session,getSpread:()=>curSpread,reflow:!fixedLayout,measure:()=>fixedLayout?0:(Number(document.documentElement.dataset.readerMeasure)||0)*font,onChange:()=>rendition&&!tornDown?rebuild():undefined,onError:showErr});

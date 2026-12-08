@@ -119,7 +119,12 @@ def document(identity):
     if (directory/LINK_FILE).is_file():doc['original_path' if 'original_path' in doc else 'path']=str(original(identity))
     if doc.get('schema')!=DOCUMENT_SCHEMA:
         try:
-            fresh=extract(original(identity),directory/'parsed',name=given_name(identity,original(identity)))
+            source=original(identity)
+            fresh=extract(source,directory/'parsed',name=given_name(identity,source))
+            # A hand-made or older title that does not come from the file name
+            # is user data: keep it across regeneration.
+            if doc.get('title') and doc['title'] not in (source.stem,fresh.get('title')):fresh['title']=doc['title']
+            if doc.get('author') and not fresh.get('author'):fresh['author']=doc['author']
             atomic_json(directory/'document.json',fresh);doc=fresh
         except Exception:
             pass  # keep the cached document usable rather than failing the read

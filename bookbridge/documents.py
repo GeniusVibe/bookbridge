@@ -37,7 +37,11 @@ def text_nodes(node,docx=False):
 
 def node_text(node,docx=False):return ''.join(getattr(n,a) or '' for n,a in text_nodes(node,docx)).strip()
 
-def _inline_html(node,kind):
+def _fn_id(value):
+    cleaned=re.sub(r'[^A-Za-z0-9_-]','-',str(value or ''))
+    return cleaned or 'fn'
+
+def _inline_html(node,kind,state=None):
     """Serialize a block's inline markup (allowlist) so cross-format exports
     keep strong/em/code/links instead of flattening to plain text."""
     from html import escape
@@ -47,30 +51,48 @@ def _inline_html(node,kind):
         for child in n:
             element(child)
             if child.tail:parts.append(escape(child.tail))
+    def wrapped(tag,n):
+        parts.append(f'<{tag}>');inner(n);parts.append(f'</{tag}>')
+    def link(n,href):
+        if href and href.startswith(('#','http://','https://')):
+            frag=f'#{_fn_id(href[1:])}' if href.startswith('#') else href
+            parts.append(f'<a href="{escape(frag,quote=True)}">');inner(n);parts.append('</a>')
+        else:inner(n)
     def element(n):
         if not isinstance(n.tag,str):return
         tag=local(n)
+        if kind=='docx':
+            if tag=='footnoteReference':
+                if state is not None:state['n']=state.get('n',0)+1;num=state['n']
+                else:num=1
+                fid=n.get('{'+W+'}id') or str(num)
+                parts.append(f'<sup><a href="#fn{_fn_id(fid)}">{num}</a></sup>');return
+            if tag=='tab':parts.append(' ');return
+            if tag=='br':parts.append('<br/>');return
+            if tag=='t':parts.append(escape(n.text or ''));return
+            if tag=='r':
+                marks=''
+                rpr=n.find('{'+W+'}rPr')
+                if rpr is not None:
+                    if rpr.find('{'+W+'}b') is not None and rpr.find('{'+W+'}b').get('{'+W+'}val') not in ('0','false','off'):marks+='strong'
+                    if rpr.find('{'+W+'}i') is not None and rpr.find('{'+W+'}i').get('{'+W+'}val') not in ('0','false','off'):marks=marks.replace('strong','em') if 'strong' in marks else 'em'
+                inner(n)
+                if marks=='strong':parts[-1:]=['<strong>'+parts[-1]+'</strong>'] if parts else parts
+                elif marks=='em':parts[-1:]=['<em>'+parts[-1]+'</em>'] if parts else parts
+                return
+            inner(n);return
         if tag in ('script','style','binary','image','img'):return
         if kind=='fb2':
             mapped={'emphasis':'em','strong':'strong','strikethrough':'s','code':'code','sup':'sup','sub':'sub'}.get(tag)
-            if tag=='a':
-                href=n.get('{http://www.w3.org/1999/xlink}href') or n.get('href') or ''
-                if href.startswith(('#','http://','https://')):
-                    parts.append(f'<a href="{escape(href,quote=True)}">');inner(n);parts.append('</a>')
-                else:inner(n)
-                return
-            if mapped:parts.append(f'<{mapped}>');inner(n);parts.append(f'</{mapped}>');return
-            inner(n);return
-        mapped={'strong':'strong','b':'strong','em':'em','i':'em','code':'code','sup':'sup','sub':'sub','s':'s','strike':'s'}.get(tag)
-        if tag=='br':parts.append('<br/>');return
-        if tag=='a':
-            href=n.get('href') or ''
-            if href.startswith(('#','http://','https://')):
-                parts.append(f'<a href="{escape(href,quote=True)}">');inner(n);parts.append('</a>')
+            if tag=='a':link(n,n.get('{http://www.w3.org/1999/xlink}href') or n.get('href') or '');return
+            if mapped:wrapped(mapped,n)
             else:inner(n)
             return
-        if mapped:parts.append(f'<{mapped}>');inner(n);parts.append(f'</{mapped}>');return
-        inner(n)
+        mapped={'strong':'strong','b':'strong','em':'em','i':'em','code':'code','sup':'sup','sub':'sub','s':'s','strike':'s'}.get(tag)
+        if tag=='br':parts.append('<br/>');return
+        if tag=='a':link(n,n.get('href') or '');return
+        if mapped:wrapped(mapped,n)
+        else:inner(n)
     inner(node)
     return ''.join(parts).strip()
 
@@ -459,11 +481,20 @@ def extract(path,work,name=None):
                         if child.tail:slots.append((child,'tail'))
                     if tag in regions:flush()
                 bodies=tree.xpath('//*[local-name()="body"]')
-                walk(bodies[0] if bodies else tree);flush();continue
+                walk(bodies[0] if bodies else tree);flush()
+                for aside in tree.xpath('//*[local-name()="aside"]'):
+                    kinds=(aside.get('{http://www.idpf.org/2007/ops}type') or '').split()
+                    if 'footnote' in kinds or 'endnote' in kinds:
+                        fid=_fn_id(aside.get('id') or 'fn')
+                        apath=root.getpath(aside)
+                        for row in doc['blocks']:
+                            if row.get('part')==name and row.get('xpath','').startswith(apath):row['footnote']=fid
+                continue
             if kind=='docx':nodes=tree.findall('.//{'+W+'}p')
             else:
                 candidates={'p','h1','h2','h3','h4','h5','h6','li','td','th','v','subtitle','text-author'}
                 nodes=[n for n in tree.iter() if local(n) in candidates and not any(local(c) in candidates for c in n.iterdescendants())]
+            docx_state={'n':0}
             for node in nodes:
                 text=node_text(node,kind=='docx')
                 if text:
@@ -471,9 +502,16 @@ def extract(path,work,name=None):
                     if kind=='docx':
                         style['bold'],style['italic']=docx_toggle(node,'b'),docx_toggle(node,'i')
                     row=add(text,part=name,xpath=root.getpath(node),style=style)
+                    markup=_inline_html(node,kind,docx_state if kind=='docx' else None)
+                    if '<' in markup:row['html']=markup
                     if kind=='fb2':
-                        markup=_inline_html(node,'fb2')
-                        if '<' in markup:row['html']=markup
+                        anc=node.getparent()
+                        while anc is not None and local(anc)!='footnote':anc=anc.getparent()
+                        if anc is not None:row['footnote']=_fn_id(anc.get('id') or 'fn')
+                    elif kind=='docx' and name=='word/footnotes.xml':
+                        anc=node.getparent()
+                        while anc is not None and local(anc)!='footnote':anc=anc.getparent()
+                        if anc is not None:row['footnote']=_fn_id(anc.get('{'+W+'}id'))
                     level,key=(docx_level(node,levels),row['id']) if kind=='docx' and name=='word/document.xml' else fb2_level(node) if kind=='fb2' else (None,None)
                     if level and rules['enabled']:row.update(heading=level,chapter=titles.setdefault(key,len(titles)))
             if kind=='fb2':
