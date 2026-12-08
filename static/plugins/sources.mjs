@@ -130,7 +130,7 @@ export function install(ctx){
     const box=node('section'),crumbs=node('nav',undefined,'sources-crumbs'),rows=node('div',undefined,'group'),note=node('p','','hint'),here=node('p','','hint sources-here'),other=node('details',undefined,'sources-details');
     crumbs.setAttribute('aria-label',say('open_title'));here.setAttribute('role','status');other.append(node('summary',say('other_ways')),adder());box.append(crumbs,rows,note,other);
     async function open(){
-      const r=await api('/api/sources/add',{type:'folder',fields:{path:picker?.path||''}});dialog.close();apply(r);await choose(r.connections.at(-1).id);
+      const r=await api('/api/sources/add',{type:'folder',fields:{path:picker.path}});dialog.close();apply(r);await choose(r.connections.at(-1).id);
     }
     const pick=act(say('browse_open'),()=>open().catch(e=>{here.textContent=e.message;here.classList.add('sources-error');}),'primary');pick.hidden=true;foot.append(here,pick);
     function drawFolder(v){
@@ -139,7 +139,7 @@ export function install(ctx){
       rows.replaceChildren(...v.folders.map(f=>{const b=act('',()=>go(f.path),'nav-row');b.append(node('span',f.name),node('span',f.books?String(f.books):'','value'));return b;}));
       note.textContent=v.more?say('browse_more',{count:v.folders.length}):v.folders.length?'':say('browse_empty');
     }
-    async function go(path){try{drawFolder(await api('/api/sources/browse',path?{path}:{}));}catch(e){here.textContent=e.message;here.classList.add('sources-error');}}
+    async function go(path){pick.hidden=true;try{drawFolder(await api('/api/sources/browse',path?{path}:{}));}catch(e){here.textContent=e.message;here.classList.add('sources-error');}}
     box.go=go;return box;
   }
 

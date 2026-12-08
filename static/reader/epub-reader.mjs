@@ -115,7 +115,7 @@ try {
   // Until the text index is ready the scrubber walks chapters, so it never waits.
   const scrubTarget=value=>indexed?book.locations.cfiFromPercentage(value/cfg.navigation.progress_steps):book.spine.spineItems[value]?.href;
   const preview=()=>pagePreview??=createPagePreview({book,host:progress.surface,limit:{width:cfg.navigation.preview_width,height:cfg.navigation.preview_height},prepare:view=>{
-    view.hooks.content.register(contents=>{window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentStyle,{detail:{root:contents.document.body,fixed:fixedLayout}}));if(!fixedLayout)return liftBackdrops(contents.document);});applyTheme(view);
+    view.hooks.content.register(contents=>{stripFrameTitle(contents);window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentStyle,{detail:{root:contents.document.body,fixed:fixedLayout}}));if(!fixedLayout)return liftBackdrops(contents.document);});applyTheme(view);
   },layout:()=>{const pane=vc,inner=$('viewer');return {outer:{width:pane.offsetWidth,height:pane.offsetHeight},inner:{left:inner.offsetLeft,top:inner.offsetTop,width:inner.offsetWidth,height:inner.offsetHeight},spread:paper?.columns===2?'always':'none',theme:document.documentElement.dataset.readerTheme,font};}});
   let pagePreview=null;
   const progress=createReaderProgress({reader:cfg,onError:showErr,navigate:value=>{lastCfi=null;return rendition.display(scrubTarget(value));},
@@ -197,9 +197,12 @@ try {
     return {text:String(selection||''),range,root:contents.document?.body,scope:'epub:'+contents.sectionIndex,frame:contents.window.frameElement};
   }
   // Content hook: attach guarded handlers inside each sandboxed chapter document; detach on unload.
+  // EPUB.js titles its chapter iframes "EPUB.js"; browsers show that as a
+  // tooltip over open drawers. The name has no descriptive value, so drop it.
+  function stripFrameTitle(contents){contents.window.frameElement?.removeAttribute('title');}
   function hookContent(contents) {
     const win = contents.window, doc = contents.document;
-    try{win.frameElement?.removeAttribute('title');}catch{}
+    stripFrameTitle(contents);
     window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentReady,{detail:{...selectionDetail(contents),fixed:fixedLayout}}));
     const unbindInput=bindInput(doc),unbindZoom=zoom.bind(doc,win.frameElement);doc.documentElement.style.touchAction=touch();
     const onSelect = () => {

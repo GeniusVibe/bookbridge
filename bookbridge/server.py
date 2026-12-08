@@ -87,7 +87,9 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):pass
         except Exception as e:
             from .settings import RemoteError
-            logging.exception('GET failed');self.result({'error':str(e) if isinstance(e,RemoteError) else 'Не удалось выполнить действие. Проверьте подключение.'},400)
+            if isinstance(e,RemoteError):logging.warning('GET failed (%s)',type(e).__name__)
+            else:logging.exception('GET failed')
+            self.result({'error':str(e) if isinstance(e,RemoteError) else 'Не удалось выполнить действие. Проверьте подключение.'},400)
     def drain(self):
         # Windows resets a socket closed with unread input, which hides the 403 from the client.
         try:self.rfile.read(min(max(int(self.headers.get('Content-Length','0')),0),65536))
@@ -104,7 +106,8 @@ class Handler(BaseHTTPRequestHandler):
         except PermissionError as e:self.drain();self.result({'error':str(e)},403)
         except Exception as e:
             from .settings import RemoteError
-            logging.exception('POST failed')
+            if isinstance(e,(ValueError,RemoteError)):logging.warning('POST failed (%s)',type(e).__name__)
+            else:logging.exception('POST failed')
             self.result({'error':str(e) if isinstance(e,(ValueError,RemoteError)) else 'Не удалось выполнить действие. Проверьте введённые настройки.'},409 if isinstance(e,ConfigConflict) else 400)
 
 def main():
