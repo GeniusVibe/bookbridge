@@ -222,7 +222,7 @@ async function loadPlugins(){
  };
  for(const group of data.groups){
   const section=node(group.collapsed?'details':'section',undefined,group.collapsed?'settings-disclosure':'stack'),list=node('div',undefined,'group');
-  section.append(node(group.collapsed?'summary':'h4',group.label),list);box.append(section);
+  section.append(node(group.collapsed?'summary':'h3',group.label),list);box.append(section);
   for(const row of data.extensions.filter(r=>r.kind===group.id)){
    const card=node('article',undefined,'row'),check=node('input'),name=node('label');
    card.dataset.extensionId=row.kind+':'+row.id;if(row.kind==='addon')card.dataset.addonId=row.id;

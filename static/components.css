@@ -74,7 +74,7 @@ dialog::backdrop { background: var(--color-backdrop); }
 .dialog-head { display: flex; flex-shrink: 0; align-items: center; gap: var(--space-2); min-height: calc(var(--control-height) + var(--space-3)); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5); }
 .dialog-head h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-section); font-weight: 650; letter-spacing: -.025em; }
 .dialog-head :is([data-dialog-close], .icon-button) { color: var(--color-muted); background: var(--color-surface-subtle); border-radius: 50%; }
-.dialog-content { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-4); overscroll-behavior: contain; background: var(--color-background); border-top: 1px solid var(--color-border); }
+.dialog-content { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; padding: var(--space-4); overscroll-behavior: contain; background: var(--color-background); border-top: 1px solid var(--color-border); }
 .sheet-grabber { display: flex; order: -1; flex-shrink: 0; align-items: center; justify-content: center; width: 100%; min-height: 0; height: var(--space-6); padding: 0; border: 0; border-radius: 0; background: transparent; cursor: grab; }
 .sheet-grabber::before { content: ''; width: var(--space-9); height: var(--space-1); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-muted) 40%, var(--color-surface)); }
 .sheet-grabber:hover:not(:disabled), .sheet-grabber:active:not(:disabled) { background: transparent; border-color: transparent; }

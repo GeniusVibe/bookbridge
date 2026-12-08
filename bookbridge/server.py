@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         if download:self.send_header('Content-Disposition','attachment; filename="'+download+'"')
         if cookie:self.send_header('Set-Cookie',f'bb_session={TOKEN}; HttpOnly; SameSite=Strict; Path=/')
         if content_type.startswith('text/html'):
-            policy="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+            policy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
             if self.path.startswith('/reader/'):
                 policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; frame-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'none'"
             self.send_header('Content-Security-Policy',policy)

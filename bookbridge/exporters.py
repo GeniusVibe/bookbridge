@@ -356,13 +356,40 @@ def layout_pdf(document,translations,output,c):
     return {'pages':pages,'audit':ts.audit,'reflowed':False,'continuation_pages':added,'original_page_map':page_map}
 
 
-EPUB_VERSION='2'
+EPUB_VERSION='3'
 
 def epub_token(c):
     """Кэш готовых для чтения книг: меняется вместе с алгоритмом сборки EPUB и правилами глав."""
     return digest([EPUB_VERSION,(c.get('formats') or {}).get('chapters')])
 
 def esc(text):return html.escape(re.sub('[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]','',text))
+
+def _distribute_html(source_html,translated):
+    """Put translated words back into the original inline tags (proportional
+    by word count), so cross-format translation keeps strong/em/links."""
+    segments=re.split(r'(<[^>]+>)',source_html)
+    text_idx=[i for i,s in enumerate(segments) if s and not s.startswith('<')]
+    if not text_idx:return esc(translated)
+    weights=[len(segments[i].split()) or 1 for i in text_idx];total=sum(weights)
+    words=translated.split(' ');out=[];pos=0
+    for k,i in enumerate(text_idx):
+        take=len(words) if k==len(text_idx)-1 else max(1,round(len(words)*weights[k]/total))
+        take=min(take,len(words)-pos)
+        out.append(esc(' '.join(words[pos:pos+take])));pos+=take
+    result=[];ti=0
+    for i,s in enumerate(segments):
+        if i in text_idx:result.append(out[ti]);ti+=1
+        else:result.append(s)
+    return ''.join(result)
+
+def _fb2_fragment(source_html):
+    """Convert our sanitized HTML fragment to FictionBook inline markup."""
+    text=re.sub(r'<br\s*/?>',' ',source_html)
+    text=re.sub(r'<(/?)(em|strong|s|code)>',lambda m:'<'+m.group(1)+{'em':'emphasis','strong':'strong','s':'strikethrough','code':'code'}[m.group(2)]+'>',text)
+    text=re.sub(r'</?(sup|sub)>','',text)
+    text=re.sub(r'<a href="([^"]+)">',r'<a l:href="\1">',text)
+    text=re.sub(r'<a>|</a>','',text) if '<a ' not in text else text
+    return text
 
 def heading_label(texts):
     out=''
@@ -374,9 +401,11 @@ def epub_sections(parts,images,title,split):
     files=[[title,[]]];toc=[]
     def html_of(p):
         if p[0]=='image':return f'<p><img alt="" src="images/{p[1]}{Path(images[p[1]]).suffix}"/></p>'
-        content=esc(p[1])
-        if p[2].get('bold'):content='<strong>'+content+'</strong>'
-        elif p[2].get('italic'):content='<em>'+content+'</em>'
+        if len(p)>5 and p[5]:content=p[5]
+        else:
+            content=esc(p[1])
+            if p[2].get('bold'):content='<strong>'+content+'</strong>'
+            elif p[2].get('italic'):content='<em>'+content+'</em>'
         return '<p>'+content+'</p>'
     for cid,run in itertools.groupby(parts,lambda p:p[4] if p[0]=='text' else None):
         run=list(run)
@@ -465,8 +494,16 @@ def export(document,translations,mode,fmt,output,c):
         for b in document['blocks']:
             if b.get('kind')=='image':images.append(b['image']);parts.append(('image',len(images)-1));continue
             val=translations.get(str(b['id']),b['text']);style=b.get('style',{})
-            texts=[b['text'],bracket(val)] if mode=='bilingual' and val!=b['text'] else [val]
-            for text in texts:parts.append(('text',text,style,b.get('heading') if split else None,b.get('chapter') if split else None))
+            markup=b.get('html')
+            if mode=='bilingual' and val!=b['text']:
+                parts.append(('text',b['text'],style,b.get('heading') if split else None,b.get('chapter') if split else None,markup))
+                parts.append(('text',bracket(val),style,None,b.get('chapter') if split else None))
+            elif markup and val==b['text']:
+                parts.append(('text',val,style,b.get('heading') if split else None,b.get('chapter') if split else None,markup))
+            elif markup and val!=b['text']:
+                parts.append(('text',val,style,b.get('heading') if split else None,b.get('chapter') if split else None,_distribute_html(markup,val)))
+            else:
+                parts.append(('text',val,style,b.get('heading') if split else None,b.get('chapter') if split else None))
         for image in document.get('extra_images',[]):images.append(image);parts.append(('image',len(images)-1))
         if fmt=='fb2':
             ns=FB;tree=E.Element('{'+ns+'}FictionBook',nsmap={None:ns,'l':'http://www.w3.org/1999/xlink'});desc=E.SubElement(tree,'{'+ns+'}description');info=E.SubElement(desc,'{'+ns+'}title-info');E.SubElement(info,'{'+ns+'}genre').text='other';E.SubElement(info,'{'+ns+'}book-title').text=document['title'];E.SubElement(info,'{'+ns+'}lang').text=language;body=E.SubElement(tree,'{'+ns+'}body');section=E.SubElement(body,'{'+ns+'}section')
@@ -474,9 +511,13 @@ def export(document,translations,mode,fmt,output,c):
                 if part[0]=='image':E.SubElement(section,'{'+ns+'}image',{'{http://www.w3.org/1999/xlink}href':'#im'+str(part[1])})
                 else:
                     p=E.SubElement(section,'{'+ns+'}p');style=part[2]
-                    if style.get('bold'):p=E.SubElement(p,'{'+ns+'}strong')
-                    elif style.get('italic'):p=E.SubElement(p,'{'+ns+'}emphasis')
-                    p.text=part[1]
+                    if len(part)>5 and part[5]:
+                        fragment=E.fromstring('<root xmlns="'+ns+'" xmlns:l="http://www.w3.org/1999/xlink">'+_fb2_fragment(part[5])+'</root>')
+                        p.text=fragment.text
+                        for child in fragment:p.append(child)
+                    elif style.get('bold'):strong=E.SubElement(p,'{'+ns+'}strong');strong.text=part[1]
+                    elif style.get('italic'):em=E.SubElement(p,'{'+ns+'}emphasis');em.text=part[1]
+                    else:p.text=part[1]
             for i,im in enumerate(images):
                 import mimetypes
                 E.SubElement(tree,'{'+ns+'}binary',{'id':'im'+str(i),'content-type':mimetypes.guess_type(im)[0] or 'image/png'}).text=base64.b64encode(Path(im).read_bytes()).decode()

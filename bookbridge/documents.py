@@ -36,6 +36,43 @@ def text_nodes(node,docx=False):
 
 def node_text(node,docx=False):return ''.join(getattr(n,a) or '' for n,a in text_nodes(node,docx)).strip()
 
+def _inline_html(node,kind):
+    """Serialize a block's inline markup (allowlist) so cross-format exports
+    keep strong/em/code/links instead of flattening to plain text."""
+    from html import escape
+    parts=[]
+    def inner(n):
+        if n.text:parts.append(escape(n.text))
+        for child in n:
+            element(child)
+            if child.tail:parts.append(escape(child.tail))
+    def element(n):
+        if not isinstance(n.tag,str):return
+        tag=local(n)
+        if tag in ('script','style','binary','image','img'):return
+        if kind=='fb2':
+            mapped={'emphasis':'em','strong':'strong','strikethrough':'s','code':'code','sup':'sup','sub':'sub'}.get(tag)
+            if tag=='a':
+                href=n.get('{http://www.w3.org/1999/xlink}href') or n.get('href') or ''
+                if href.startswith(('#','http://','https://')):
+                    parts.append(f'<a href="{escape(href,quote=True)}">');inner(n);parts.append('</a>')
+                else:inner(n)
+                return
+            if mapped:parts.append(f'<{mapped}>');inner(n);parts.append(f'</{mapped}>');return
+            inner(n);return
+        mapped={'strong':'strong','b':'strong','em':'em','i':'em','code':'code','sup':'sup','sub':'sub','s':'s','strike':'s'}.get(tag)
+        if tag=='br':parts.append('<br/>');return
+        if tag=='a':
+            href=n.get('href') or ''
+            if href.startswith(('#','http://','https://')):
+                parts.append(f'<a href="{escape(href,quote=True)}">');inner(n);parts.append('</a>')
+            else:inner(n)
+            return
+        if mapped:parts.append(f'<{mapped}>');inner(n);parts.append(f'</{mapped}>');return
+        inner(n)
+    inner(node)
+    return ''.join(parts).strip()
+
 def distribute(nodes,text):
     """Keep each original XML run/style and allocate complete words proportionally."""
     if not nodes:return
@@ -410,7 +447,9 @@ def extract(path,work,name=None):
                     if not tag or tag in ('script','style','head'):return
                     if tag in candidates and not any(local(child) in candidates for child in n.iterdescendants()):
                         flush();text=node_text(n)
-                        if text:add(text,part=name,xpath=root.getpath(n),style={'bold':tag.startswith('h'),'size':12})
+                        if text:
+                            markup=_inline_html(n,'epub');extra={'html':markup} if '<' in markup else {}
+                            add(text,part=name,xpath=root.getpath(n),style={'bold':tag.startswith('h'),'size':12},**extra)
                         return
                     if tag in regions:flush()
                     if n.text:slots.append((n,'text'))
@@ -431,6 +470,9 @@ def extract(path,work,name=None):
                     if kind=='docx':
                         style['bold'],style['italic']=docx_toggle(node,'b'),docx_toggle(node,'i')
                     row=add(text,part=name,xpath=root.getpath(node),style=style)
+                    if kind=='fb2':
+                        markup=_inline_html(node,'fb2')
+                        if '<' in markup:row['html']=markup
                     level,key=(docx_level(node,levels),row['id']) if kind=='docx' and name=='word/document.xml' else fb2_level(node) if kind=='fb2' else (None,None)
                     if level and rules['enabled']:row.update(heading=level,chapter=titles.setdefault(key,len(titles)))
             if kind=='fb2':
