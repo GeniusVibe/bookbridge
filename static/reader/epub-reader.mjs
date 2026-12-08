@@ -200,7 +200,7 @@ try {
   // Content hook: attach guarded handlers inside each sandboxed chapter document; detach on unload.
   // EPUB.js titles its chapter iframes "EPUB.js"; browsers show that as a
   // tooltip over open drawers. The name has no descriptive value, so drop it.
-  function stripFrameTitle(contents){contents.window.frameElement?.removeAttribute('title');}
+  function stripFrameTitle(contents){contents.window?.frameElement?.removeAttribute?.('title');}
   function hookContent(contents) {
     const win = contents.window, doc = contents.document;
     stripFrameTitle(contents);
