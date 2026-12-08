@@ -5,7 +5,7 @@ export function install(ctx){
   const doc=slot.ownerDocument,win=doc.defaultView,{api,node,toast}=ctx,cfg=()=>ctx.config().sources;
   const say=(key,values)=>win.BookBridge.text(cfg().labels,key,values),all=()=>win.BookBridge.message('all_books');
   const css=doc.createElement('link');css.rel='stylesheet';css.href='/plugins/sources.css';doc.head.append(css);
-  let dialog,heading,views,foot,list,status,timer,seenChanges,wasRunning=false,form={},found,drawn,confirming=false,picker,menu,menuRows,empty=false,map={},gone=new Set(),total=0,last={connections:[]};
+  let dialog,heading,views,foot,list,status,timer,seenChanges,wasRunning=false,form={},found,drawn,confirming=false,picker={path:''},menu,menuRows,empty=false,map={},gone=new Set(),total=0,last={connections:[]};
   let scope=remembered();
 
   function remembered(){try{return win.localStorage.getItem(SCOPE_KEY)||ALL;}catch{return ALL;}}
@@ -130,9 +130,9 @@ export function install(ctx){
     const box=node('section'),crumbs=node('nav',undefined,'sources-crumbs'),rows=node('div',undefined,'group'),note=node('p','','hint'),here=node('p','','hint sources-here'),other=node('details',undefined,'sources-details');
     crumbs.setAttribute('aria-label',say('open_title'));here.setAttribute('role','status');other.append(node('summary',say('other_ways')),adder());box.append(crumbs,rows,note,other);
     async function open(){
-      const r=await api('/api/sources/add',{type:'folder',fields:{path:picker.path}});dialog.close();apply(r);await choose(r.connections.at(-1).id);
+      const r=await api('/api/sources/add',{type:'folder',fields:{path:picker?.path||''}});dialog.close();apply(r);await choose(r.connections.at(-1).id);
     }
-    const pick=act(say('browse_open'),()=>open().catch(e=>{here.textContent=e.message;here.classList.add('sources-error');}),'primary');foot.append(here,pick);
+    const pick=act(say('browse_open'),()=>open().catch(e=>{here.textContent=e.message;here.classList.add('sources-error');}),'primary');pick.hidden=true;foot.append(here,pick);
     function drawFolder(v){
       picker=v;here.classList.remove('sources-error');here.textContent=v.path?(v.connected?say('connected'):say('browse_here',{count:v.books})):say('browse_pick');pick.hidden=!v.path||v.connected;
       crumbs.replaceChildren(...[{name:say('browse_root'),path:''},...v.crumbs].map(c=>act(c.name,()=>go(c.path),'quiet')));crumbs.scrollLeft=crumbs.scrollWidth;
