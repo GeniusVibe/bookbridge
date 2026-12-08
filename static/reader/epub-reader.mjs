@@ -46,7 +46,7 @@ try {
   function spreadsOk() {return (Array.isArray(cfg.spreads) ? cfg.spreads : []).some(s => s && s.id === result.spread);}
   let curMode = result.mode, curSpread = result.spread, savedM = curMode, savedS = curSpread;
 
-  const {mSel,sSel,tocPanel,tocItems,vc}=setupReaderUI({labels:L,modes:cfg.modes,spreads:cfg.spreads,mode:curMode,spread:curSpread,pageLabel:L.section,hostActions:cfg.host_actions,onError:showErr});
+  const {mSel,sSel,tocPanel,tocItems,vc,footnoteItems,footnotesSection,footnotesTitle}=setupReaderUI({labels:L,modes:cfg.modes,spreads:cfg.spreads,mode:curMode,spread:curSpread,pageLabel:L.section,hostActions:cfg.host_actions,onError:showErr});
 
   // Single search results container inside the existing options dialog.
   const searchResults = document.createElement('div');
@@ -115,7 +115,7 @@ try {
   // Until the text index is ready the scrubber walks chapters, so it never waits.
   const scrubTarget=value=>indexed?book.locations.cfiFromPercentage(value/cfg.navigation.progress_steps):book.spine.spineItems[value]?.href;
   const preview=()=>pagePreview??=createPagePreview({book,host:progress.surface,limit:{width:cfg.navigation.preview_width,height:cfg.navigation.preview_height},prepare:view=>{
-    view.hooks.content.register(contents=>{window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentStyle,{detail:{root:contents.document.body,fixed:fixedLayout}}));if(!fixedLayout)return liftBackdrops(contents.document);});applyTheme(view);
+    view.hooks.content.register(contents=>{stripFrameTitle(contents);window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentStyle,{detail:{root:contents.document.body,fixed:fixedLayout}}));if(!fixedLayout)return liftBackdrops(contents.document);});applyTheme(view);
   },layout:()=>{const pane=vc,inner=$('viewer');return {outer:{width:pane.offsetWidth,height:pane.offsetHeight},inner:{left:inner.offsetLeft,top:inner.offsetTop,width:inner.offsetWidth,height:inner.offsetHeight},spread:paper?.columns===2?'always':'none',theme:document.documentElement.dataset.readerTheme,font};}});
   let pagePreview=null;
   const progress=createReaderProgress({reader:cfg,onError:showErr,navigate:value=>{lastCfi=null;return rendition.display(scrubTarget(value));},
@@ -150,7 +150,8 @@ try {
     settle:()=>session.set('zoom',Math.round(paper.zoom*100)/100),
     reset:()=>{const box=vc.getBoundingClientRect();paper.zoomTo(1,box.left,box.top);session.set('zoom',null);syncTouch();}});
   zoom.bind($('readingSurface'));
-  const syncZoom=configureReaderZoom({label:L.font_size,choices:Array.from({length:Math.floor((EP.font_max-EP.font_min)/EP.font_step)+1},(_,i)=>{const n=EP.font_min+i*EP.font_step;return [String(n),n+' '+L.pixels];}),value:font,format:n=>n+' '+L.pixels,change:value=>setFont(Number(value)),resetLabel:L.reset_view,reset:()=>{setFont(EP.font_default);session.set('font_size',null);session.set('zoom',null);paper?.reset();syncTouch();},onError:showErr});
+  const resetView=()=>{setFont(EP.font_default);session.set('font_size',null);session.set('zoom',null);paper?.reset();syncTouch();};
+  const syncZoom=configureReaderZoom({label:L.font_size,choices:Array.from({length:Math.floor((EP.font_max-EP.font_min)/EP.font_step)+1},(_,i)=>{const n=EP.font_min+i*EP.font_step;return [String(n),n+' '+L.pixels];}),value:font,format:n=>n+' '+L.pixels,change:value=>setFont(Number(value)),resetLabel:L.reset_view,reset:resetView,onError:showErr});
   function setFont(value){const next=clampFont(value);if(next!==font){font=next;if(rendition)rendition.themes.fontSize(font*(paper?.scale||1)+'px');session.set('font_size',font);paper?.refresh(true);}syncFontControls();}
   function syncFontControls(){syncZoom(font);$('smaller').disabled=font<=EP.font_min;$('larger').disabled=font>=EP.font_max;}
   syncFontControls();
@@ -187,7 +188,7 @@ try {
     const p = dir < 0 ? rendition.prev() : rendition.next();
     if (p && typeof p.catch === 'function') p.catch(showErr);
   }
-  const bindInput=createReaderInput({gestures:cfg.gestures,canTurn:()=>!!rendition,canSwipe:()=>curMode!=='vertical'&&!!rendition&&!zoom.busy&&(paper?.zoom||1)<=1,canWheel:()=>curMode==='horizontal'&&!!rendition&&(paper?.zoom||1)<=1,hasSelection:()=>!!selText,step});
+  const bindInput=createReaderInput({gestures:cfg.gestures,canTurn:()=>!!rendition,canSwipe:()=>curMode!=='vertical'&&!!rendition&&!zoom.busy&&(paper?.zoom||1)<=1,canWheel:()=>curMode==='horizontal'&&!!rendition&&(paper?.zoom||1)<=1,hasSelection:()=>!!selText,step,zoomIn:()=>setFont(clampFont(font+EP.font_step)),zoomOut:()=>setFont(clampFont(font-EP.font_step)),zoomReset:resetView});
   bindInput($('readingSurface'),['pointerdown','pointercancel','pointerup','wheel']);
   bindInput(document,['keydown']);
 
@@ -197,8 +198,12 @@ try {
     return {text:String(selection||''),range,root:contents.document?.body,scope:'epub:'+contents.sectionIndex,frame:contents.window.frameElement};
   }
   // Content hook: attach guarded handlers inside each sandboxed chapter document; detach on unload.
+  // EPUB.js titles its chapter iframes "EPUB.js"; browsers show that as a
+  // tooltip over open drawers. The name has no descriptive value, so drop it.
+  function stripFrameTitle(contents){contents.window.frameElement?.removeAttribute('title');}
   function hookContent(contents) {
     const win = contents.window, doc = contents.document;
+    stripFrameTitle(contents);
     window.dispatchEvent(new CustomEvent(window.BookBridge.events.contentReady,{detail:{...selectionDetail(contents),fixed:fixedLayout}}));
     const unbindInput=bindInput(doc),unbindZoom=zoom.bind(doc,win.frameElement);doc.documentElement.style.touchAction=touch();
     const onSelect = () => {
@@ -412,6 +417,23 @@ try {
   } catch (err) {
     tocItems.textContent = L.toc + ': ' + ((err && err.message) || String(err));
   }
+  try {
+    const fr = await fetch(`/api/reader/footnotes?id=${encodeURIComponent(bookId)}&kind=source`);
+    if (fr.ok) {
+      const notes = (await fr.json()).footnotes || [];
+      if (notes.length && footnoteItems) {
+        footnotesSection.hidden = false;
+        footnotesTitle.textContent = L.footnotes;
+        renderReaderToc(notes, footnoteItems, {
+          label: n => n.text || n.id,
+          target: n => n.href,
+          children: () => [],
+          navigate: async href => { lastCfi = null; await rendition.display(book.spine.getCfiFromHref(href)); tocPanel.close(); },
+          onError: showErr
+        });
+      }
+    }
+  } catch { /* footnotes are optional enrichment; the drawer stays TOC-only */ }
 
   vc.dataset.readingMode = curMode;
   paper=configureReaderPaper({reader:cfg,session,getSpread:()=>curSpread,reflow:!fixedLayout,measure:()=>fixedLayout?0:(Number(document.documentElement.dataset.readerMeasure)||0)*font,onChange:()=>rendition&&!tornDown?rebuild():undefined,onError:showErr});

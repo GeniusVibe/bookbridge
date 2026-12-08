@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         if download:self.send_header('Content-Disposition','attachment; filename="'+download+'"')
         if cookie:self.send_header('Set-Cookie',f'bb_session={TOKEN}; HttpOnly; SameSite=Strict; Path=/')
         if content_type.startswith('text/html'):
-            policy="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+            policy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
             if self.path.startswith('/reader/'):
                 policy="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; frame-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'none'"
             self.send_header('Content-Security-Policy',policy)
@@ -87,7 +87,9 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):pass
         except Exception as e:
             from .settings import RemoteError
-            logging.warning('GET failed (%s)',type(e).__name__);self.result({'error':str(e) if isinstance(e,RemoteError) else 'Не удалось выполнить действие. Проверьте подключение.'},400)
+            if isinstance(e,RemoteError):logging.warning('GET failed (%s)',type(e).__name__)
+            else:logging.exception('GET failed')
+            self.result({'error':str(e) if isinstance(e,RemoteError) else 'Не удалось выполнить действие. Проверьте подключение.'},400)
     def drain(self):
         # Windows resets a socket closed with unread input, which hides the 403 from the client.
         try:self.rfile.read(min(max(int(self.headers.get('Content-Length','0')),0),65536))
@@ -104,7 +106,8 @@ class Handler(BaseHTTPRequestHandler):
         except PermissionError as e:self.drain();self.result({'error':str(e)},403)
         except Exception as e:
             from .settings import RemoteError
-            logging.warning('POST failed (%s)',type(e).__name__)
+            if isinstance(e,(ValueError,RemoteError)):logging.warning('POST failed (%s)',type(e).__name__)
+            else:logging.exception('POST failed')
             self.result({'error':str(e) if isinstance(e,(ValueError,RemoteError)) else 'Не удалось выполнить действие. Проверьте введённые настройки.'},409 if isinstance(e,ConfigConflict) else 400)
 
 def main():

@@ -9,7 +9,7 @@ from .documents import extract,parse
 from .exporters import export,epub_token
 from .settings import DATA, config, digest, file_sha256 as _sha256, format_names, replace_file
 
-VERSION='7'  # 7: a converted book carries its own title (not 'original') and DOCX chapters found by text rules
+VERSION='8'  # 8: converted books carry footnote asides so in-text note links resolve
 LOCK=threading.Lock()
 CSP=("default-src 'none'; script-src 'none'; connect-src 'none'; img-src blob: data:; "
      "style-src 'unsafe-inline' blob:; font-src blob: data:; frame-src 'none'; object-src 'none'; "
@@ -200,3 +200,29 @@ def prepare(identity,kind='source'):
             if not isinstance(e,ValueError):logging.warning('Reader prepare failed (%s)',type(e).__name__)
             raise
 
+
+
+def footnotes(path):
+    """Footnote index of a prepared EPUB: [{id, text, href}] in spine order."""
+    out=[]
+    with zipfile.ZipFile(path) as z:
+        container=parse(z.read('META-INF/container.xml'))
+        opf=container.xpath('//*[local-name()="rootfile"]')[0].get('full-path')
+        base=Path(opf).parent
+        tree=parse(z.read(opf))
+        manifest={n.get('id'):n.get('href') for n in tree.xpath('//*[local-name()="manifest"]/*')}
+        for item in tree.xpath('//*[local-name()="spine"]/*[local-name()="itemref"]'):
+            href=manifest.get(item.get('idref'))
+            if not href:continue
+            name=str(base/href)
+            if name not in z.namelist():continue
+            doc=parse(z.read(name))
+            for aside in doc.xpath('//*[local-name()="aside"]'):
+                kinds=(aside.get('{http://www.idpf.org/2007/ops}type') or '').split()
+                if 'footnote' not in kinds and 'endnote' not in kinds:continue
+                fid=aside.get('id')
+                if not fid:continue
+                text=' '.join(''.join(aside.itertext()).split())[:400]
+                out.append({'id':fid,'text':text,'href':f'{href}#{fid}'})
+                if len(out)>=500:return out
+    return out

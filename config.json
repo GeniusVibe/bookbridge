@@ -929,6 +929,7 @@
         "fullscreen": "На весь экран",
         "exit_fullscreen": "Выйти из полного экрана",
         "toc": "Оглавление",
+        "footnotes": "Сноски",
         "empty_toc": "В книге нет оглавления",
         "opening": "Открываю книгу…",
         "error": "Не удалось открыть книгу: ",
@@ -1082,6 +1083,20 @@
             "empty": "Закладок пока нет",
             "remove": "Удалить",
             "error": "Не удалось выполнить действие с закладкой"
+          }
+        },
+        {
+          "id": "footnotes",
+          "label": "Сноски",
+          "enabled": true,
+          "module": "footnotes.mjs",
+          "engines": [
+            "epub"
+          ],
+          "labels": {
+            "title": "Сноска",
+            "toggle": "Сноски всплывающей панелью",
+            "error": "Не удалось открыть сноску"
           }
         },
         {
@@ -1313,6 +1328,28 @@
               "border": "#2e2e33",
               "page_filter": "invert(.93) hue-rotate(180deg)",
               "desk": "#050608"
+            },
+            {
+              "id": "gray",
+              "label": "Серый",
+              "dark": false,
+              "surface": "#e8e8ea",
+              "ink": "#232326",
+              "muted": "#6e6e73",
+              "border": "#cfcfd4",
+              "page_filter": "none",
+              "desk": "#d9d9de"
+            },
+            {
+              "id": "night-red",
+              "label": "Красная ночь",
+              "dark": true,
+              "surface": "#1c0a08",
+              "ink": "#f0c8b8",
+              "muted": "#b98a7a",
+              "border": "#3d1a14",
+              "page_filter": "sepia(.5) hue-rotate(335deg) brightness(.75) saturate(1.2)",
+              "desk": "#120605"
             }
           ],
           "fonts": [
@@ -1603,23 +1640,7 @@
         "sheet_padding_block_compact_px": 12,
         "default_fixed": "screen"
       },
-      "host_actions": [
-        {
-          "id": "library",
-          "icon": "library",
-          "label": "Библиотека"
-        },
-        {
-          "id": "notes",
-          "icon": "notes",
-          "label": "Все заметки"
-        },
-        {
-          "id": "settings",
-          "icon": "settings",
-          "label": "Настройки"
-        }
-      ],
+      "host_actions": [],
       "zoom": {
         "min": 0.5,
         "max": 3,
@@ -2252,6 +2273,7 @@
           "static/reader/ui.mjs",
           "static/reader/annotation-manager.mjs",
           "static/reader/bookmarks.mjs",
+        "static/reader/footnotes.mjs",
           "static/reader/navigation.mjs",
           "static/reader/annotations.mjs",
           "static/reader/anchors.mjs",

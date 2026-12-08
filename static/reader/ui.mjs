@@ -31,10 +31,14 @@ export function setupReaderUI({labels:L,modes,spreads,mode,spread,pageLabel=L.pa
     for(const row of rows){const option=document.createElement('option');option.value=row.id;option.textContent=row.label;select.append(option);}
     select.value=value;
   }
-  const fs=$('fullscreen'),updateFullscreen=()=>{window.BookBridge.icon(fs,document.fullscreenElement?'restore':'fullscreen',document.fullscreenElement?L.exit_fullscreen:L.fullscreen);};
+  const fs=$('fullscreen'),updateFullscreen=()=>{window.BookBridge.icon(fs,document.fullscreenElement?'restore':'fullscreen',document.fullscreenElement?L.exit_fullscreen:L.fullscreen);fs.append(document.createTextNode(document.fullscreenElement?L.exit_fullscreen:L.fullscreen));};
   fs.hidden=!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=='function';updateFullscreen();
   fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();updateFullscreen();}catch(e){onError(e);}};
   document.addEventListener('fullscreenchange',updateFullscreen);
+  // Fullscreen lives with the other view actions in the options drawer,
+  // keeping the reading bar to page turns + appearance + contents.
+  document.querySelector('#readerOptions .dialog-content').prepend(fs);
+  fs.classList.remove('icon-button');
   for(const [id,label,target] of [['optionsToggle',L.options,'readerOptions'],['tocToggle',L.toc,'tocPanel']]){
     window.BookBridge.icon($(id),id==='optionsToggle'?'grid':'toc',label);$(id).onclick=()=>{const host=$(id).closest('dialog');if(host?.open)host.close();$(target).showModal();};
   }
@@ -42,7 +46,7 @@ export function setupReaderUI({labels:L,modes,spreads,mode,spread,pageLabel=L.pa
     window.BookBridge.icon($(id),'close',window.BookBridge.message('close'));$(id).onclick=()=>$(target).close();
   }
   $('tocTitle').textContent=L.toc;$('readingModeLabel').textContent=L.mode;$('spreadModeLabel').textContent=L.spread;
-  return {mSel,sSel,tocPanel,tocItems,vc};
+  return {mSel,sSel,tocPanel,tocItems,vc,footnoteItems:document.getElementById('footnoteItems'),footnotesSection:document.getElementById('footnotesSection'),footnotesTitle:document.getElementById('footnotesTitle')};
 }
 
 // Engine callbacks supply locations/previews; this component owns scrub state, the preview panel and the bounded cache.
@@ -112,7 +116,7 @@ export function configureReaderZoom({label,choices,value,change,onError,format=S
 }
 
 // One input policy for PDF, the EPUB viewport and sandboxed chapter documents.
-export function createReaderInput({gestures,canTurn,canSwipe,canWheel=()=>false,hasSelection,step,first,last}){
+export function createReaderInput({gestures,canTurn,canSwipe,canWheel=()=>false,hasSelection,step,first,last,zoomIn,zoomOut,zoomReset}){
   let start=null,wheeled=0;
   const handlers={
     keydown(e){
@@ -120,7 +124,11 @@ export function createReaderInput({gestures,canTurn,canSwipe,canWheel=()=>false,
       if(e.ctrlKey||e.metaKey||e.altKey||t?.matches?.('input,select,textarea')||t?.isContentEditable||t?.ownerDocument?.querySelector('dialog[open]')||t?.closest?.('.selection-menu')||!canTurn())return;
       // Space and Shift+Space turn pages as in Apple Books: a MacBook keyboard has no PageUp/PageDown. A focused button keeps Space for itself.
       if(e.key===' '&&t?.closest?.('button,a,summary,[role="button"]'))return;
-      const direction=['ArrowLeft','PageUp'].includes(e.key)||e.key===' '&&e.shiftKey?-1:['ArrowRight','PageDown',' '].includes(e.key)?1:0;
+      // Layout-independent WASD + arrows: W/↑/+ zooms in, S/↓/− out, 0 resets; A/D turn pages.
+      if(zoomIn&&(e.key==='ArrowUp'||e.code==='KeyW'||e.key==='+'||e.key==='=')){e.preventDefault();zoomIn();return;}
+      if(zoomOut&&(e.key==='ArrowDown'||e.code==='KeyS'||e.key==='-')){e.preventDefault();zoomOut();return;}
+      if(zoomReset&&e.code==='Digit0'){e.preventDefault();zoomReset();return;}
+      const direction=['ArrowLeft','PageUp'].includes(e.key)||e.code==='KeyA'||e.key===' '&&e.shiftKey?-1:['ArrowRight','PageDown',' '].includes(e.key)||e.code==='KeyD'?1:0;
       const action=direction?()=>step(direction):e.key==='Home'?first:e.key==='End'?last:null;
       if(action){e.preventDefault();action();}
     },

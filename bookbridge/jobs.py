@@ -1,7 +1,7 @@
 import sqlite3,json,uuid,time,threading,re,hashlib,concurrent.futures,copy,logging,shutil
 from pathlib import Path
 from .settings import DATA,config,atomic_json,digest,ensure_space,fill_missing,read_json,is_id
-from .documents import extract
+from .documents import DOCUMENT_SCHEMA,extract
 from .exporters import export
 from . import extensions,providers
 DB=DATA/'library.sqlite3';ACTIVE={};LOCK=threading.RLock();POOL=concurrent.futures.ThreadPoolExecutor(max_workers=config()['app']['max_parallel_jobs'])
@@ -117,6 +117,17 @@ def document(identity):
     if old:raw=raw.replace(old.group(1)+identity,json.dumps(str(directory))[1:-1])
     doc=json.loads(raw)
     if (directory/LINK_FILE).is_file():doc['original_path' if 'original_path' in doc else 'path']=str(original(identity))
+    if doc.get('schema')!=DOCUMENT_SCHEMA:
+        try:
+            source=original(identity)
+            fresh=extract(source,directory/'parsed',name=given_name(identity,source))
+            # A hand-made or older title that does not come from the file name
+            # is user data: keep it across regeneration.
+            if doc.get('title') and doc['title'] not in (source.stem,fresh.get('title')):fresh['title']=doc['title']
+            if doc.get('author') and not fresh.get('author'):fresh['author']=doc['author']
+            atomic_json(directory/'document.json',fresh);doc=fresh
+        except Exception:
+            pass  # keep the cached document usable rather than failing the read
     return doc
 
 def getjob(identity):

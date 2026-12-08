@@ -152,7 +152,6 @@ legend { padding: 0; margin: 0 var(--space-4) var(--space-2); color: var(--color
 .settings-nav { flex: 1; min-height: 0; overflow: auto; padding: var(--space-4); overscroll-behavior: contain; background: var(--color-background); border-top: 1px solid var(--color-border); }
 #settingsBack { margin-inline-start: calc(-1 * var(--space-2)); }
 .stack > h3.settings-heading { margin: 0 var(--space-1); color: var(--color-ink); font-size: var(--font-size-heading); font-weight: 700; letter-spacing: -.03em; }
-.settings-heading:focus-visible { outline: 0; }
 .cabinet-row > span:first-child { flex-shrink: 0; }
 .cabinet-row .value { flex: 1 1 auto; min-width: 0; margin-inline-start: var(--space-3); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--color-muted); font-size: var(--font-size-small); text-align: end; }
 .settings-message { flex-shrink: 0; margin: 0; padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--color-surface); border-top: 1px solid var(--color-border); color: var(--color-success); font-size: var(--font-size-small); line-height: 1.6; overflow-wrap: anywhere; }

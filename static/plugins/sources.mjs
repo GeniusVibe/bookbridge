@@ -5,7 +5,7 @@ export function install(ctx){
   const doc=slot.ownerDocument,win=doc.defaultView,{api,node,toast}=ctx,cfg=()=>ctx.config().sources;
   const say=(key,values)=>win.BookBridge.text(cfg().labels,key,values),all=()=>win.BookBridge.message('all_books');
   const css=doc.createElement('link');css.rel='stylesheet';css.href='/plugins/sources.css';doc.head.append(css);
-  let dialog,heading,views,foot,list,status,timer,seenChanges,wasRunning=false,form={},found,drawn,confirming=false,picker,menu,menuRows,empty=false,map={},gone=new Set(),total=0,last={connections:[]};
+  let dialog,heading,views,foot,list,status,timer,seenChanges,wasRunning=false,form={},found,drawn,confirming=false,picker={path:''},menu,menuRows,empty=false,map={},gone=new Set(),total=0,last={connections:[]};
   let scope=remembered();
 
   function remembered(){try{return win.localStorage.getItem(SCOPE_KEY)||ALL;}catch{return ALL;}}
@@ -132,14 +132,14 @@ export function install(ctx){
     async function open(){
       const r=await api('/api/sources/add',{type:'folder',fields:{path:picker.path}});dialog.close();apply(r);await choose(r.connections.at(-1).id);
     }
-    const pick=act(say('browse_open'),()=>open().catch(e=>{here.textContent=e.message;here.classList.add('sources-error');}),'primary');foot.append(here,pick);
+    const pick=act(say('browse_open'),()=>open().catch(e=>{here.textContent=e.message;here.classList.add('sources-error');}),'primary');pick.hidden=true;foot.append(here,pick);
     function drawFolder(v){
       picker=v;here.classList.remove('sources-error');here.textContent=v.path?(v.connected?say('connected'):say('browse_here',{count:v.books})):say('browse_pick');pick.hidden=!v.path||v.connected;
       crumbs.replaceChildren(...[{name:say('browse_root'),path:''},...v.crumbs].map(c=>act(c.name,()=>go(c.path),'quiet')));crumbs.scrollLeft=crumbs.scrollWidth;
       rows.replaceChildren(...v.folders.map(f=>{const b=act('',()=>go(f.path),'nav-row');b.append(node('span',f.name),node('span',f.books?String(f.books):'','value'));return b;}));
       note.textContent=v.more?say('browse_more',{count:v.folders.length}):v.folders.length?'':say('browse_empty');
     }
-    async function go(path){try{drawFolder(await api('/api/sources/browse',path?{path}:{}));}catch(e){here.textContent=e.message;here.classList.add('sources-error');}}
+    async function go(path){pick.hidden=true;try{drawFolder(await api('/api/sources/browse',path?{path}:{}));}catch(e){here.textContent=e.message;here.classList.add('sources-error');}}
     box.go=go;return box;
   }
 
