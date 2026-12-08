@@ -1,0 +1,23 @@
+{
+  "name": "bookbridge-cloudflare",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create bookbridge-db",
+    "db:migrate:local": "wrangler d1 migrations apply bookbridge-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply bookbridge-db --remote",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-auth": "^1.2.0",
+    "drizzle-orm": "^0.42.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.0.0"
+  }
+}

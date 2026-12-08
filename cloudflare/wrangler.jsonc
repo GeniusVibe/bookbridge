@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bookbridge",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bookbridge-db",
+      "database_id": "REPLACE_AFTER_RUNNING_WRANGLER_D1_CREATE",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BOOKS",
+      "bucket_name": "bookbridge-books"
+    }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://bookbridge.example.com"
+  }
+}
