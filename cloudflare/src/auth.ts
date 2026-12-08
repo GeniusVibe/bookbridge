@@ -23,6 +23,8 @@ export interface Env extends MailEnv {
   /** Google OAuth credentials (Workers secret). Google sign-in stays off until both are set. */
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  /** Per-user R2 storage quota in bytes (default 2 GiB). */
+  MAX_USER_STORAGE_BYTES?: string;
 }
 
 /**
@@ -67,6 +69,8 @@ export function createAuth(env: Env) {
     },
     emailAndPassword: {
       enabled: true,
+      minPasswordLength: 12,
+      maxPasswordLength: 128,
       // Off by default so a first self-hosted run is not locked out before
       // the sending domain is onboarded; set REQUIRE_EMAIL_VERIFICATION=
       // true in production once mail delivery is verified end to end.

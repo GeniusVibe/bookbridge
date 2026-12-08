@@ -41,6 +41,7 @@ import { cabinetConfig, cabinetPage } from "./cabinet";
  */
 
 const MAX_BOOK_BYTES = 100 * 1024 * 1024;
+const DEFAULT_MAX_USER_STORAGE_BYTES = 2 * 1024 * 1024 * 1024;
 const MAX_TEXT_BYTES = 256 * 1024;
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const LIST_LIMIT = 1000;
@@ -92,7 +93,12 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const db = env.DB;
 
   if (path === "/api/health" && method === "GET") {
-    return json({ ok: true, service: "bookbridge-cloudflare" });
+    try {
+      await db.prepare("SELECT 1").first();
+      return json({ ok: true, service: "bookbridge-cloudflare", db: true });
+    } catch {
+      return json({ ok: false, service: "bookbridge-cloudflare", db: false }, 503);
+    }
   }
   // The cabinet page is public HTML (it renders sign-in or the account
   // from the session itself) and lives on the auth origin so cookies and
@@ -209,6 +215,10 @@ async function handle(request: Request, env: Env): Promise<Response> {
       const digest = await crypto.subtle.digest("SHA-256", bytes);
       const actual = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
       if (actual !== book.sha256) return fail("File content does not match the registered sha256.", 409);
+      const quotaRaw = Number(env.MAX_USER_STORAGE_BYTES ?? "");
+      const quota = Number.isFinite(quotaRaw) && quotaRaw > 0 ? quotaRaw : DEFAULT_MAX_USER_STORAGE_BYTES;
+      const used = await db.prepare("SELECT COALESCE(SUM(size_bytes),0) AS used FROM books WHERE user_id = ? AND id != ?").bind(userId, bookId).first<{ used: number }>();
+      if ((used?.used ?? 0) + bytes.byteLength > quota) return fail("Storage quota exceeded.", 413);
       await env.BOOKS.put(key, bytes);
       await db.prepare("UPDATE books SET size_bytes = ?, updated_at = ? WHERE user_id = ? AND id = ?").bind(bytes.byteLength, ts, userId, bookId).run();
       return json({ key, size: bytes.byteLength });
