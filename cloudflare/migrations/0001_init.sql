@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS reading_state (
 );
 
 CREATE TABLE IF NOT EXISTS annotations (
-  id TEXT PRIMARY KEY,
+  id TEXT NOT NULL,
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
   book_id TEXT NOT NULL,
   anchor_json TEXT NOT NULL,
@@ -96,23 +96,25 @@ CREATE TABLE IF NOT EXISTS annotations (
   note TEXT NOT NULL DEFAULT '',
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
-  deleted_at INTEGER
+  deleted_at INTEGER,
+  PRIMARY KEY (user_id, id)
 );
 CREATE INDEX IF NOT EXISTS annotations_user_book_idx ON annotations(user_id, book_id);
 
 CREATE TABLE IF NOT EXISTS bookmarks (
-  id TEXT PRIMARY KEY,
+  id TEXT NOT NULL,
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
   book_id TEXT NOT NULL,
   location_json TEXT NOT NULL,
   label TEXT NOT NULL DEFAULT '',
   created_at INTEGER NOT NULL,
-  deleted_at INTEGER
+  deleted_at INTEGER,
+  PRIMARY KEY (user_id, id)
 );
 CREATE INDEX IF NOT EXISTS bookmarks_user_book_idx ON bookmarks(user_id, book_id);
 
 CREATE TABLE IF NOT EXISTS trainer_cards (
-  id TEXT PRIMARY KEY,
+  id TEXT NOT NULL,
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
   term TEXT NOT NULL,
   context TEXT NOT NULL DEFAULT '',
@@ -123,19 +125,35 @@ CREATE TABLE IF NOT EXISTS trainer_cards (
   due_at INTEGER,
   last_review_at INTEGER,
   created_at INTEGER NOT NULL,
-  updated_at INTEGER NOT NULL
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, id)
 );
 CREATE INDEX IF NOT EXISTS trainer_cards_user_idx ON trainer_cards(user_id);
 
 CREATE TABLE IF NOT EXISTS trainer_reviews (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
-  card_id TEXT NOT NULL REFERENCES trainer_cards(id) ON DELETE CASCADE,
+  card_id TEXT NOT NULL,
   rating INTEGER NOT NULL,
   reviewed_at INTEGER NOT NULL,
-  mode TEXT NOT NULL DEFAULT ''
+  mode TEXT NOT NULL DEFAULT '',
+  FOREIGN KEY (user_id, card_id) REFERENCES trainer_cards(user_id, id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS trainer_reviews_user_idx ON trainer_reviews(user_id);
+
+-- Per-writer receipts for reading positions, mirroring the local server's
+-- location_writers design: seq is monotonic PER WRITER, the applied row in
+-- reading_state is whichever valid write arrived last.
+CREATE TABLE IF NOT EXISTS location_writers (
+  user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+  book_id TEXT NOT NULL,
+  writer TEXT NOT NULL,
+  seq INTEGER NOT NULL,
+  location TEXT,
+  progress REAL NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, book_id, writer)
+);
 
 -- Settings documents (mirrors the local config-revision flow).
 CREATE TABLE IF NOT EXISTS user_settings (

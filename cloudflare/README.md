@@ -3,6 +3,9 @@
 Stage 1 scaffold: Better Auth user accounts on Cloudflare Workers + D1,
 book files in R2, and a D1 schema that mirrors the local server's model
 (progress, highlights, bookmarks, trainer cards, settings) scoped per user.
+The trainer sync subset intentionally carries only the core card fields
+(term/context/FSRS state); the local server's richer card metadata stays
+local until the importer stage defines the mapping.
 
 The local Python server stays the canonical backend for now. A simpler
 setup that already syncs every device today is exposing that server via a
@@ -36,7 +39,7 @@ propagate to other devices instead of resurrecting.
 | `src/index.ts` | Worker entry: `/api/health`, `/api/auth/*` (stage 1) |
 | `src/auth.ts` | Better Auth instance (email/password, 30-day sessions) |
 | `src/db/schema.ts` | Drizzle schema (auth + app tables) |
-| `schema.sql`, `migrations/0001_init.sql` | Same schema as D1 migration SQL |
+| `migrations/0001_init.sql` | The schema (single source of truth; `src/db/schema.ts` holds only the Better Auth tables) |
 | `package.json` | `better-auth`, `drizzle-orm`, `wrangler` |
 
 ## Deploy
@@ -72,10 +75,12 @@ npm run dev                # wrangler dev on http://localhost:8787
 
 ## Roadmap
 
-1. **Stage 1 (this PR):** auth + schema + health endpoint, deployable.
-2. **Stage 2:** book/sync API endpoints (R2 upload/download, reading_state,
-   annotations, bookmarks, trainer, settings) + importer from the local
-   server's SQLite (`data/library.sqlite3`) and `/api/state`.
+1. **Stage 1:** auth + schema + health endpoint, deployable.
+2. **Stage 2 (this PR):** session-guarded sync API — book metadata + R2
+   file upload/download with per-user sha256 dedupe, `reading_state`
+   (writer+seq), annotations/bookmarks with tombstones, trainer
+   cards/reviews, revision-checked settings. Still TODO: the importer
+   from the local server's SQLite (`data/library.sqlite3`).
 3. **Stage 3:** serve the existing PWA against this API (custom domain +
    Cloudflare Access optional), retire the tunnel.
 
@@ -87,3 +92,14 @@ npm run dev                # wrangler dev on http://localhost:8787
   locally, git-ignored).
 - Until stage 2, do not expose this Worker as a public service — it is a
   scaffold; the tunnel + Access setup remains the production path.
+- Public sign-up is disabled by default (`ALLOW_SIGNUP` env, unset = off);
+  enable it only behind Cloudflare Access/WAF rate limits, and set
+  `BETTER_AUTH_SECRET` via `wrangler secret put`.
+- **Do not tunnel the local Python server by whitelisting its Host.** The
+  local server treats loopback clients as trusted (device pairing is only
+  enforced for non-loopback peers), and `cloudflared` connects from
+  loopback — whitelisting the tunnel hostname would silently mark every
+  internet visitor as the owner. Until the server verifies a Cloudflare
+  Access JWT (or an explicit tunnel-host setting) itself, the tunnel path
+  is acceptable only with Access strictly in front AND no Host rewriting/
+  whitelisting in the Python app.

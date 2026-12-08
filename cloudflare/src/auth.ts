@@ -8,6 +8,8 @@ export interface Env {
   BOOKS: R2Bucket;
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
+  /** Public self-registration is OFF unless this is exactly "true". */
+  ALLOW_SIGNUP?: string;
 }
 
 /**
@@ -18,6 +20,9 @@ export interface Env {
  * client-supplied ids). Email/password is enabled out of the box; add
  * OAuth providers (Google, GitHub, ...) in `socialProviders` when ready.
  */
+const SESSION_TTL_SEC = 60 * 60 * 24 * 30;
+const SESSION_UPDATE_AGE_SEC = 60 * 60 * 24;
+
 export function createAuth(env: Env) {
   const db = drizzle(env.DB);
   return betterAuth({
@@ -31,13 +36,37 @@ export function createAuth(env: Env) {
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: false,
+      // Closed by default: the owner creates accounts (or flips
+      // ALLOW_SIGNUP=true for self-service deployments behind Access/WAF).
+      disableSignUp: env.ALLOW_SIGNUP !== "true",
+    },
+    rateLimit: {
+      enabled: true,
+      window: 60,
+      max: 100,
+      customRules: {
+        "/sign-up/email": { window: 60, max: 5 },
+        "/sign-in/email": { window: 60, max: 10 },
+      },
     },
     session: {
-      expiresIn: 60 * 60 * 24 * 30, // 30 days
-      updateAge: 60 * 60 * 24, // refresh daily
+      expiresIn: SESSION_TTL_SEC,
+      updateAge: SESSION_UPDATE_AGE_SEC,
     },
     trustedOrigins: [env.BETTER_AUTH_URL],
   });
 }
 
 export type Auth = ReturnType<typeof createAuth>;
+
+// One Better Auth (and Drizzle) instance per isolate/env instead of
+// rebuilding both on every call site of every request.
+const cache = new WeakMap<Env, Auth>();
+export function getAuth(env: Env): Auth {
+  let auth = cache.get(env);
+  if (!auth) {
+    auth = createAuth(env);
+    cache.set(env, auth);
+  }
+  return auth;
+}
